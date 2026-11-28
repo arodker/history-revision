@@ -4122,12 +4122,12 @@
    },
    {
     "p": 2,
-    "gap": "4,500km",
+    "gap": "ICBM",
     "alt": [],
     "d": [
-     "450km",
-     "45,000km",
-     "1,500km"
+     "bomber",
+     "satellite",
+     "cruise missile"
     ]
    }
   ]
