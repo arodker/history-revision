@@ -4950,6 +4950,7 @@ const BAND_DETAIL = [
   // bonus 20 Weimar Berlin: neon sign bars
   (P,t)=>{ const on=t%4<2; P(20,4,14,3,on?'#ff5a8a':'#8a2a4a');P(40,4,14,3,on?'#5ae0ff':'#2a6a8a');P(60,4,14,3,on?'#ffd060':'#8a7a2a') }
 ];
+const BAND_FREEZE_T = 2; const bgbBandCache = {};
 function bgbPaintTall(cv, i) {
   if (!bgbTallC) { bgbTallC = document.createElement('canvas'); bgbTallC.width = 320; bgbTallC.height = 180; }
   const sx = bgbTallC.getContext('2d');
@@ -4973,9 +4974,19 @@ function bgbPaintTall(cv, i) {
   const SC = 225;
   x.fillStyle = sk; x.fillRect(0, fy, 100, SC);
   x.drawImage(bgbTallC, 0, 0, 80, 180, 0, fy, 100, SC);
-  x.drawImage(bgbTallC, 0, 0, 320, 60, 0, 0, 100, BAND);
+  // Frozen top band: painted once per level at a fixed time, so it never moves.
+  const bandC = bgbBandCache[i] || (bgbBandCache[i] = (() => {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 60;
+    const bx2 = c.getContext('2d'); const full = document.createElement('canvas'); full.width = 320; full.height = 180;
+    const fx = full.getContext('2d');
+    const rr = (a, b, w, h, col) => { fx.fillStyle = col; fx.fillRect(a, b, w, h); };
+    try { GCSE_BORDERS.D[i](rr, BAND_FREEZE_T, 320, 180); } catch (e) {}
+    bx2.drawImage(full, 0, 0, 320, 60, 0, 0, 320, 60);
+    return c;
+  })());
+  x.drawImage(bandC, 0, 0, 320, 60, 0, 0, 100, BAND);
   const P = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w, h); };
-  if (BAND_DETAIL[i]) BAND_DETAIL[i](P, BG.bt);
+  if (BAND_DETAIL[i]) BAND_DETAIL[i](P, BAND_FREEZE_T);
 }
 function bgbTick() { if (document.hidden || !document.body.classList.contains('bg-on')) return; BG.bt++; bgbPaint(); }
 function bgbRender() {
