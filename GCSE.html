@@ -1021,6 +1021,11 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
 
 @keyframes bossenter{0%{transform:translateX(260px) rotate(14deg) scale(1.25);opacity:0}15%{opacity:1}35%{transform:translateX(-30px) rotate(-12deg) scale(.95)}50%{transform:translateX(70px) rotate(9deg) scale(1.05)}62%{transform:translateX(-14px) rotate(-6deg) scale(.98)}75%{transform:translateX(20px) rotate(4deg)}85%{transform:translateX(-6px) rotate(-2deg)}93%{transform:translateX(3px) rotate(1deg)}100%{transform:none}}
 .boss-enter{animation:bossenter 2.2s cubic-bezier(.2,.8,.3,1)}
+.boss-spot{position:fixed;inset:0;z-index:9000;background:var(--card);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.boss-spot-in{display:flex;flex-direction:column;align-items:center;gap:.6rem;transform-origin:center}
+.boss-spot-em{font-size:7rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.boss-spot-nm{font-size:1.4rem;font-weight:800;color:var(--text);text-align:center}
+.boss-spot-tag{font-size:.9rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C0392B}
 .boss-intro{position:absolute;right:1.1rem;top:.2rem;font-weight:800;font-size:.8rem;color:#C0392B;animation:bossdmg 1.8s ease-out forwards;pointer-events:none}
 
 @keyframes bossdie{0%{transform:none;filter:none}12%{transform:translateX(-10px) rotate(-14deg) scale(1.15);filter:brightness(3)}26%{transform:translateX(10px) rotate(12deg) scale(1.2);filter:brightness(3) saturate(0)}40%{transform:translateX(-8px) rotate(-8deg) scale(1.1);filter:brightness(2.2)}55%{transform:translateY(-8px) scale(1.3);filter:brightness(3) saturate(0);opacity:1}100%{transform:translateY(70px) rotate(220deg) scale(.1);opacity:0;filter:grayscale(1)}}
@@ -6260,23 +6265,42 @@ function bossDeath() {
   }
   ARC.t = setTimeout(() => { if (ARC.g === g) { g.dying = false; bossAdvance(); } }, 2000);
 }
+/* Boss entrance: the boss appears large with its name underneath, then shrinks into its place in the arena */
+function bossSpot(B, tag) {
+  try {
+    const target = document.getElementById('boss-em');
+    if (!target || !B) return;
+    const ov = document.createElement('div');
+    ov.className = 'boss-spot';
+    ov.innerHTML = '<div class="boss-spot-in">' + (tag ? '<div class="boss-spot-tag">' + tag + '</div>' : '') +
+      '<div class="boss-spot-em">' + B[1] + '</div><div class="boss-spot-nm">' + B[0] + '</div></div>';
+    document.body.appendChild(ov);
+    const inner = ov.querySelector('.boss-spot-in'), big = ov.querySelector('.boss-spot-em');
+    setTimeout(() => {
+      const tr = target.getBoundingClientRect(), ir = inner.getBoundingClientRect(), br = big.getBoundingClientRect();
+      if (!tr.width || !br.width) { ov.remove(); return; }
+      const dx = (tr.left + tr.width / 2) - (ir.left + ir.width / 2);
+      const dy = (tr.top + tr.height / 2) - (ir.top + ir.height / 2);
+      const sc = tr.width / br.width;
+      inner.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }],
+        { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, delay: 450, fill: 'forwards' });
+      setTimeout(() => ov.remove(), 900);
+    }, 1300);
+  } catch (e) {}
+}
 function bossFinalIntro() {
   const g = ARC.g, B = BOSSES[BOSSES.length - 1];
   g.phase = 'intro';
   arcFrame('<div class="bf"><div class="bf-warn">FINAL BOSS</div><div class="bf-em">' + B[1] + '</div></div>', '');
-  const blk = document.createElement('div');
-  blk.className = 'bf-black';
-  blk.innerHTML = '<div class="bf-warn">FINAL BOSS</div><div class="bf-em">' + B[1] + '</div><div class="bf-name">' + B[0] + '</div>';
-  document.body.appendChild(blk);
-  setTimeout(() => { blk.classList.add('bf-out'); setTimeout(() => blk.remove(), 450); }, 2500);
   clearTimeout(ARC.t);
   ARC.t = setTimeout(() => {
     if (ARC.g !== g) return;
     bossNext();
-    const em = document.getElementById('boss-em'), bb = document.querySelector('.boss-box');
-    if (em) em.classList.add('boss-enter');
+    const bb = document.querySelector('.boss-box');
+    bossSpot(B, 'Final boss');
     if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Fight!'; bb.appendChild(d); }
-  }, 2800);
+  }, 300);
 }
 function bossAdvance() {
   const g = ARC.g;
@@ -6284,8 +6308,8 @@ function bossAdvance() {
   arcSetHS('boss', g.score);
   if (g.lv + 1 >= BOSSES.length - 1) { bossFinalIntro(); return; }
   bossNext();
-  const em = document.getElementById('boss-em'), bb = document.querySelector('.boss-box');
-  if (em) em.classList.add('boss-enter');
+  const bb = document.querySelector('.boss-box');
+  bossSpot(BOSSES[g.lv % BOSSES.length], '');
   if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Next up: ' + BOSSES[g.lv % BOSSES.length][0] + (g.healed ? ' · +1 ❤️' : ''); bb.appendChild(d); }
 }
 function bossWin() {
