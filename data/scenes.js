@@ -633,28 +633,42 @@ var mm=t*Math.PI/3;for(var s2=1;s2<14;s2++)r(32+Math.round(Math.sin(mm)*s2),18-M
 r(24,34,16,2,'#334');r(26,35,12,1,'#223');r(29,33,6,1,'#445');
 };
 
-/* 16 Antarctic (Endurance in pack ice) */
+/* 16 Antarctic (Endurance crushed in pack ice) */
 S[16].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
-f(0,18,'#0b1a2e');
-for(var k=0;k<5;k++){r(0,2+k*2,64,1,'rgba(90,220,160,.'+(2+k)+')')}
+f(0,20,'#0b1a2e');
+for(var k=0;k<4;k++){r(0,2+k*2,64,1,'rgba(90,220,160,.'+(2+k)+')')}
 for(var x=0;x<64;x+=2){var yy=3+Math.round(Math.sin((x+t*2)/6)*2);r(x,yy,2,1,'#5ee0a0')}
-for(var k2=0;k2<24;k2++)r((k2*23)%64,(k2*11)%14,1,1,'#fff');
-r(-4,14,24,12,'#2a4a6a');r(14,10,20,16,'#34587a');r(40,14,26,12,'#2a4a6a');r(48,9,12,7,'#34587a');
-r(14,10,6,1,'#7ab0d0');r(48,9,6,1,'#7ab0d0');
-f(26,14,'#dcecf6');
-r(0,26,64,1,'#c8e6f6');
-for(var x=0;x<64;x+=9)r(x,28+(x%5),5,1,'#b8dbec');
-r(14,26,36,2,'#9ac8e0');
-r(18,24,30,3,'#5a3a1e');r(19,27,28,3,'#3a2410');r(20,30,26,2,'#2a1a0a');
-for(var k3=0;k3<3;k3++){var sx=22+[0,8,16][k3];r(sx-2,11,7,13,'#e8e0cc');r(sx-1,23,5,1,'#c9bfa8');r(sx+1,11,1,13,'#f8f2e2')}
-r(24,6,1,20,'#6b4a2a');r(32,4,1,22,'#6b4a2a');r(40,8,1,16,'#6b4a2a');
-r(33,4,6,3,'#c0392b');r(35,5,2,1,'#e8c030');
-r(3,30,1,8,'#c9c3b0');r(3,30,4,3,'#c0392b');
-r(48,33,10,6,'#eee');r(49,33,8,2,'#c0392b');
-ci(60,31,2,'#fff');
-r(((t)%64),8+(t%3),1,1,'#fff');
+for(var k2=0;k2<22;k2++)r((k2*23)%64,(k2*11)%12,1,1,'#fff');
+r(-4,15,26,11,'#2a4a6a');r(40,14,28,12,'#2a4a6a');r(14,11,22,15,'#34587a');
+r(14,11,6,1,'#7ab0d0');r(40,14,6,1,'#7ab0d0');
+f(25,15,'#dcecf6');r(0,25,64,1,'#c8e6f6');
+var sq=(t%6<3)?0:1;
+/* pack-ice slabs squeezing in from both sides */
+function slab(x,y,w,h,c){for(var k=0;k<h;k++){var inset=(k<3?0:(k-3)>>1);r(x+inset,y+k,w-inset,1,c)}r(x,y,w,1,'#ffffff')}
+/* open lead of dark water between the floes */
+r(18,31,30,2,'#0e2a44');r(18,31,30,1,'#1a4a6a');
+/* hull, bowed and tilted down to the stern */
+for(var x=14;x<50;x++){var bulge=Math.round(3*Math.sin(Math.PI*(x-14)/36)*(1+sq*0.3));var top=25+Math.round((x-14)/36*4)-bulge;r(x,top,1,6,'#6b4a2a');r(x,top,1,1,'#8a6a40');r(x,top+5,1,1,'#3a2410')}
+for(var x=16;x<49;x+=3){var tp=25+Math.round((x-14)/36*4)-Math.round(3*Math.sin(Math.PI*(x-14)/36));r(x,tp+1,1,4,'#3a2410')}
+/* crushed ice pressing the hull in from both sides */
+slab(4-sq,24,14,10,'#dcecf6');slab(-4,31,14,9,'#b8dbec');
+slab(44+sq,22,22,12,'#dcecf6');slab(46,31,20,9,'#b8dbec');
+r(14,33,12,1,'#8ab8d0');r(46,33,10,1,'#8ab8d0');
+/* hull crack where the ice has split the planks */
+line(r,30,26,34,31,'#1a0e06');line(r,34,31,33,35,'#1a0e06');
+r(31,27,2,1,'#c9a03a');r(35,30,2,1,'#c9a03a');
+/* broken masts with rigging, the foremast snapped and leaning */
+r(26,8,1,18,'#4a2a10');line(r,26,8,21,18,'#4a2a10');r(21,18,2,1,'#4a2a10');
+r(38,11,1,15,'#4a2a10');
+line(r,26,10,40,12,'#8a7a5a');line(r,38,12,28,25,'#8a7a5a');
+r(19,8+(t%2),5,2,'#c0392b');r(20,8+(t%2),3,1,'#e8c030');
+/* heavy ice ridge pressing on the bow */
+/* spreading cracks in the ice */
+line(r,22,35,12,39,'#2a4a6a');line(r,44,35,56,39,'#2a4a6a');
+/* falling snow */
+for(var k3=0;k3<4;k3++){var sx=(k3*17+t*2)%64;r(sx,(t*2+k3*9)%26,1,1,'#ffffff')}
 };
-S[16].x=function(g,t){var r=g.r;var x0=((t*2)%80)-10;r(x0,18,6,1,'#ffffff');r(x0+12,19,3,1,'#ffffff')};
+S[16].x=function(g,t){var r=g.r;var x0=((t*2)%80)-10;r(x0,20,6,1,'#ffffff');r(x0+12,21,3,1,'#ffffff')};
 
 /* 17 Spanish Armada */
 S[17].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
@@ -677,24 +691,39 @@ for(var k2=0;k2<3;k2++){var pp=(t+k2*4)%12;r(20+k2*14,30-pp,2,2,'rgba(230,230,23
 };
 S[17].x=function(g,t){var r=g.r;for(var k=0;k<3;k++){var p=(t+k*4)%12;r(14+k*12,20-p,2,2,'#dddddd')}};
 
-/* 18 Cold War (Sputnik over the rocket pad) */
+/* 18 Cold War (nuclear blast on the horizon, Sputnik overhead) */
 S[18].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
-f(0,14,'#0a0f1e');
-var a=t/3;for(var k=0;k<40;k++){var ang=k*0.3+a;r(32+Math.round(Math.cos(ang)*26),14+Math.round(Math.sin(ang)*6),1,1,'#3a4a6a')}
-for(var k2=0;k2<26;k2++)r((k2*29)%64,(k2*13)%11,1,1,'#fff');
-var sx=32+Math.round(Math.cos(a)*24),sy=10+Math.round(Math.sin(a)*5);
-ci(sx,sy,2,'#ddd');ci(sx,sy,1,'#fff');r(sx-4,sy,1,1,'#aaa');r(sx+4,sy,1,1,'#aaa');r(sx,sy-4,1,1,'#aaa');r(sx,sy+4,1,1,'#aaa');
+var flash=(t%12<2);
+f(0,26,flash?'#4a3a3a':'#0a0f1e');
+var a=t/3;for(var k=0;k<36;k++){var ang=k*0.3+a;r(32+Math.round(Math.cos(ang)*27),10+Math.round(Math.sin(ang)*5),1,1,'#3a4a6a')}
+for(var k2=0;k2<22;k2++)r((k2*29)%64,(k2*13)%9,1,1,'#fff');
+var sx=32+Math.round(Math.cos(a)*24),sy=6+Math.round(Math.sin(a)*3);
+ci(sx,sy,1,'#fff');
+/* blast: fireball, stem and cap, growing with t */
+var grow=t%16;
+ci(36,25,6+(grow>>2),'#ff8a2a');
+ci(36,25,4+(grow>>3),'#ffd060');
+ci(36,25,2,'#fff3c0');
+var cap=8+(grow>>2);
+r(33,14,6,12,'#c9a07a');r(34,14,4,12,'#dcb890');r(35,14,1,12,'#fff0d0');
+ci(36,11,cap-3,'#8a5a3a');
+ci(36,10,cap-4,'#b8906a');
+ci(28,12,3,'#b8906a');ci(44,12,3,'#b8906a');ci(36,6,3,'#c9a07a');
+r(24,16,24,1,'#5a3a2a');r(26,14,20,1,'#5a3a2a');
+ci(36,13,2,'#e8b890');
+/* ground, buildings and rocket pad in the foreground */
 r(0,26,64,14,'#2a2a30');r(0,26,64,1,'#4a4a52');
 for(var x=0;x<64;x+=8)r(x,30,6,1,'#3a3a40');
-r(40,8,2,20,'#8a8a92');r(40,8,1,20,'#b8b8c0');r(40,4,2,4,'#c33');
-r(38,26,6,4,'#555');r(37,22,8,4,'#666');
-ci(44,5,1,'#fff');
+r(42,8,2,20,'#8a8a92');r(42,8,1,20,'#b8b8c0');r(42,4,2,4,'#c33');
+r(40,26,6,4,'#555');r(39,22,8,4,'#666');
 r(11,20,6,8,'#444');r(12,16,4,4,'#555');r(14,14,1,2,'#888');
 for(var y=22;y<28;y+=2)r(12,y,4,1,'#333');
-r(18,24,4,4,'#333');r(4,26,6,6,'#333');
-var on=t%4<2;r(40,6,2,1,on?'#ff4a4a':'#400');
+r(18,24,4,4,'#333');r(4,26,6,6,'#333');r(56,24,6,8,'#333');
+var on=t%4<2;r(42,6,2,1,on?'#ff4a4a':'#400');
 };
-S[18].x=function(g,t){var r=g.r;var on=t%6<3;r(41,3,1,1,on?'#ff4a4a':'#400')};
+S[18].x=function(g,t){var r=g.r;
+for(var k=0;k<3;k++){var p=(t*1+k*7)%20;r(10+k*20+(p%3),p,1,1,'#9a9aa0')}
+};
 
 /* 19 Windrush arrival (ship and quay) */
 S[19].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
