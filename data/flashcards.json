@@ -581,9 +581,9 @@
   "fill": [
    {
     "p": 1,
-    "gap": "the Ruhr",
+    "gap": "Ruhr",
     "alt": [
-     "Ruhr"
+     "the Ruhr"
     ],
     "d": [
      "the Rhineland",
@@ -615,12 +615,12 @@
    },
    {
     "p": 1,
-    "gap": "December 1922",
+    "gap": "France and Belgium",
     "alt": [],
     "d": [
-     "January 1919",
-     "November 1923",
-     "June 1920"
+     "Britain and Italy",
+     "Poland and Czechoslovakia",
+     "Austria and Hungary"
     ]
    },
    {
@@ -712,7 +712,7 @@
   "unit": "Unit 1 – Weimar Republic",
   "front": "How did Stresemann stabilise Germany's economy?",
   "p1": "1923: Rentenmark introduced to replace the worthless mark and end hyperinflation. Later strengthened to Reichsmark.",
-  "p2": "1924: Dawes Plan — reparations reduced to £50 million/year; loan of 800 million marks (about $200 million), largely from US banks; Weimar recovery begins.",
+  "p2": "1924: Dawes Plan — reparations repayments made more manageable; loan of 800 million marks (about $200 million), largely from US banks; Weimar recovery begins.",
   "p3": "1929: Young Plan reduced total reparations to £2 billion and extended the deadline to 1988.",
   "hints": [
    "Rentenmark",
@@ -767,22 +767,22 @@
    },
    {
     "p": 2,
-    "gap": "£50 million/year",
+    "gap": "US banks",
     "alt": [],
     "d": [
-     "£5 million/year",
-     "£500 million/year",
-     "£5 billion/year"
+     "British banks",
+     "French banks",
+     "Swiss banks"
     ]
    },
    {
     "p": 3,
-    "gap": "1988",
+    "gap": "£2 billion",
     "alt": [],
     "d": [
-     "1958",
-     "1968",
-     "1998"
+     "£20 billion",
+     "£200 million",
+     "£2 million"
     ]
    }
   ]
@@ -2261,12 +2261,22 @@
   "fill": [
    {
     "p": 1,
-    "gap": "permitted content",
+    "gap": "newspapers",
     "alt": [],
     "d": [
-     "approved headlines",
-     "editorial staff",
-     "printing costs"
+     "radio stations",
+     "cinemas",
+     "schools"
+    ]
+   },
+   {
+    "p": 1,
+    "gap": "shut down",
+    "alt": [],
+    "d": [
+     "fined",
+     "licensed",
+     "nationalised"
     ]
    },
    {
@@ -2281,12 +2291,12 @@
    },
    {
     "p": 3,
-    "gap": "Mendelssohn",
+    "gap": "Jazz",
     "alt": [],
     "d": [
-     "Mozart",
-     "Handel",
-     "Brahms"
+     "Opera",
+     "Folk songs",
+     "Church music"
     ]
    },
    {
