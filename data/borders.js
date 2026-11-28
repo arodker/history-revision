@@ -69,10 +69,23 @@ window.GCSE_BORDERS=window.GCSE_BORDERS||{};window.GCSE_BORDERS.D=D;window.GCSE_
 var G=window.GCSE_BORDERS,u=G._u,D=G.D,ci=u.ci,ln=u.ln,bx=u.bx,wave=u.wave,glow=u.glow,flame=u.flame,star=u.star,night=u.night;
 function fr(r,c,top,bot){r(0,0,80,180,c);r(240,0,80,180,c);r(0,0,320,12,top);r(0,164,320,16,bot)}
 function keep(x,y){return x<80||x>=240||y<12}
-D[10]=function(r,t){fr(r,'#0f1830','#888','#3b2f22');star(r,t,'#fff',320,180,keep);r(0,100,80,64,'#3b2f22');r(240,100,80,64,'#3b2f22');
-for(var y=104;y<164;y+=12)for(var x=0;x<80;x+=24){var o=((y/12|0)%2)*12;bx(r,x+o-8,y,22,11,'#8a7a4a','#a89a68','#6a5a30','#2a2010')}ln(r,56,100,30,52,'#6b4a2a');ln(r,57,100,31,52,'#6b4a2a');r(28,48,3,6,'#ccc');bx(r,22,40,24,10,'#4a5a3a','#6a7a5a','#3a4a2a');r(16,49,36,3,'#4a5a3a');bx(r,60,64,4,38,'#6b4a2a','#8a6a40','#3a2810');bx(r,58,60,8,6,'#9ab','#cde','#567');bx(r,58,98,8,5,'#9ab','#cde','#567');
-for(var y=104;y<150;y+=22){bx(r,246,y-20,4,50,'#6b4a2a','#8a6a40',null);bx(r,304,y-20,4,50,'#6b4a2a','#8a6a40',null)}for(var x=250;x<306;x+=8){ci(r,x+3,108+(x%3),3,'#888');ci(r,x+3,108+(x%3),1,'#0f1830');ci(r,x+3,134+(x%4),3,'#888');ci(r,x+3,134+(x%4),1,'#0f1830');r(x,100+(x%6),1,4,'#888');r(x+6,136,1,4,'#888')}
-var fy=(t*2)%90;glow(r,40,20+fy,6,3,'255,247,176');ci(r,40,20+fy,3,'#fff7b0');glow(r,282,50+((fy+40)%80),6,3,'255,247,176');ci(r,282,50+((fy+40)%80),3,'#fff7b0');for(var k=0;k<26;k++){var rx=(k*13+t*2)%320,ry=(k*29+t*5)%180;if(rx<80||rx>=240)r(rx,ry,1,3,'#5a6a8a')}
+D[10]=function(r,t){fr(r,'#0f1830','#888','#3b2f22');star(r,t,'#fff',320,180,keep);
+/* trench walls: earth in shaded bands with a lit lip along the top */
+for(var wx=0;wx<320;wx+=240){r(wx,100,80,64,'#3b2f22');r(wx,100,80,2,'#5a4a30');r(wx,102,80,1,'#24190e');for(var y=106;y<164;y+=6)r(wx,y,80,1,'#2e2418')}
+/* sandbag parapet on the left, outlined */
+for(var y=104;y<164;y+=12)for(var x=0;x<80;x+=24){var o=((y/12|0)%2)*12;bx(r,x+o-8,y,22,11,'#8a7a4a','#a89a68','#6a5a30','#2a2010')}
+/* duckboard posts and barbed wire on the right */
+for(var y=104;y<150;y+=22){bx(r,246,y-20,4,50,'#6b4a2a','#8a6a40',null);bx(r,304,y-20,4,50,'#6b4a2a','#8a6a40',null)}
+for(var x=250;x<306;x+=8){ci(r,x+3,108+(x%3),3,'#888');ci(r,x+3,108+(x%3),1,'#0f1830');ci(r,x+3,134+(x%4),3,'#888');ci(r,x+3,134+(x%4),1,'#0f1830');r(x,100+(x%6),1,4,'#888');r(x+6,136,1,4,'#888')}
+/* two illumination flares, each on its own timing: they rise bright, drift down under a parachute and fade */
+var fl=0;
+for(var k=0;k<2;k++){var ph=((t+k*45)%90)/90;var fx=k?282:38,fy2=14+Math.round(ph*ph*60);var bright=ph<0.15?ph/0.15:(ph>0.85?(1-ph)/0.15:1);
+  if(bright>fl)fl=bright;
+  if(ph<0.9){ln(r,fx-5,fy2-9,fx,fy2-14,'#b8b8c0');ln(r,fx+5,fy2-9,fx,fy2-14,'#b8b8c0');r(fx-5,fy2-15,11,2,'#e8e0c8');r(fx-4,fy2-16,9,1,'#fff8e0')}
+  glow(r,fx,fy2,8,3,'255,247,176');ci(r,fx,fy2,3,'#fff7b0');ci(r,fx,fy2,2,'#ffffff')}
+/* the flare light falls on the trench floor and the parapets */
+if(fl>0){var la='rgba(255,240,180,'+(0.10*fl).toFixed(2)+')';r(0,100,80,64,la);r(240,100,80,64,la)}
+for(var k2=0;k2<26;k2++){var rx=(k2*13+t*2)%320,ry=(k2*29+t*5)%180;if(rx<80||rx>=240)r(rx,ry,1,3,'#5a6a8a')}
 for(var x=0;x<320;x+=12){bx(r,x,168,10,4,'#6b4a2a','#8a6a40',null)}for(var x=0;x<320;x+=12)r(x+4,12,2,6,'#888')};
 D[11]=function(r,t){fr(r,'#0a0f1e','#0a0f1e','#0f1420');star(r,t,'#9fb0d0',320,180,keep);
 bx(r,10,128,40,24,'#334','#556',null);ci(r,40,100,14,'#24140a');ci(r,40,100,12,'#556');ci(r,40,100,8,'#cfe');var a=Math.sin(t/4)*0.5;for(var i=0;i<90;i++){var bxp=40+Math.round(Math.sin(a)*i*0.7),byp=100-i;r(bxp-(i>>3),byp,4+(i>>2),1,'rgba(180,200,240,.28)')}
