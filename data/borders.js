@@ -343,7 +343,7 @@ function ridge(r,x0,x1,base,amp,c,seed){for(var x=x0;x<x1;x++){var h=Math.round(
 function aurora(r,t,y0,amp){var cs=['#3ad08a','#5ae0b0','#2ab0a0','#7a6ae0'];for(var k=0;k<4;k++){for(var x=0;x<320;x+=2){if(x>80&&x<240)continue;var yy=y0+k*6+Math.round(Math.sin((x+t*4+k*50)/18)*amp);r(x,yy,2,4,cs[k]);r(x,yy+4,2,2,'rgba(60,200,160,.25)')}}}
 D[16]=function(r,t){
 /* Shackleton. Left panel (x 0-80, the phone view and the desktop left panel): the Endurance is caught between two bergs,
-   crushed and sinks; the camp and a lifeboat follow. Right panel (x 240-320): a penguin colony on the ice. */
+   crushed and sinks; the camp is set up on the ice and a lifeboat leaves. Right panel (x 240-320): a penguin colony on the ice. */
 var p=(t%150)/150;
 var lerp=function(a,b,u){return a+(b-a)*Math.max(0,Math.min(1,u))};
 var cl=function(u){return Math.max(0,Math.min(1,u))};
@@ -398,9 +398,23 @@ if(sinkU>0.5&&p<0.6)for(var bb=0;bb<6;bb++){var by4=WL-((t*2+bb*9)%14);r(sx-12+b
 if(p>=0.56){
   var cd=Math.round((p-0.56)*8);
   floe(10+cd,152,64,8);
-  var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
-  tent(20+cd,151,16,11);tent(42+cd,151,14,9);
+  /* canvas tents: pale fabric, dark outline, a dark doorway opening at the front */
+  var tent=function(tx,ty,w,h){
+    for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}
+    r(tx,ty+1,w+2,1,'#08080c');
+    var dx=tx+Math.floor(w/2)-2;
+    r(dx,ty-3,4,3,'#1a120a');r(dx+1,ty-4,2,1,'#1a120a');
+    r(dx-1,ty,1,1,'#08080c');r(dx+4,ty,1,1,'#08080c');
+  };
+  tent(18+cd,151,18,13);tent(42+cd,151,15,10);
   r(55+cd,136,1,16,'#4a3a2a');var fl=(t%4<2)?0:1;r(56+cd,136,6+fl,4,'#c33');
+}
+/* the lifeboat leaves the camp: it is pushed out onto the sea and sails right, out of the left panel */
+if(p>=0.64){
+  var lx=Math.round(12+(p-0.64)*260),lyb=WL-4;
+  rr(lx,lyb,14,4,'#2a1a0a');rr(lx,lyb,14,1,'#e8e0cc');
+  for(var j4=0;j4<12;j4++)pix(lx+6,lyb-j4,'#6b4a2a');
+  for(var j3=0;j3<8;j3++)rr(lx+7,lyb-11+j3,8-j3,1,'#f4f0e6');
 }
 /* the bergs: in front of the hull, closing from either side, pressing in and holding */
 var berg=function(x,base,w,h){for(var j=0;j<h;j++){var f3=j/h;var hw=Math.max(1,Math.round((w/2)*(0.45+0.55*Math.sqrt(f3))));var y=base-h+j;
