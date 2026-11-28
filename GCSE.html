@@ -4873,7 +4873,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128n';
+  sc.src = 'data/borders.js?v=20261128o';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4909,7 +4909,11 @@ function bgbPaintTall(cv, i) {
   x.clearRect(0, 0, 100, 450);
   x.drawImage(bgbTallC, 0, 0, 80, 180, 0, 0, 100, 225);
   x.drawImage(bgbTallC, 240, 0, 80, 180, 0, 225, 100, 225);
-  x.fillStyle = 'rgba(246,243,236,0.88)'; x.fillRect(12, 0, 76, 450);
+  // Cover only the menu: from the top of the page down to the bottom of the active screen.
+  const scr = document.querySelector('.screen.active');
+  const menuBottom = scr ? scr.getBoundingClientRect().bottom + window.scrollY + 16 : 0;
+  const coverU = Math.max(0, Math.min(450, Math.round(menuBottom * 100 / innerWidth)));
+  x.fillStyle = 'rgba(246,243,236,0.88)'; x.fillRect(12, 0, 76, coverU);
 }
 function bgbTick() { if (document.hidden || !document.body.classList.contains('bg-on')) return; BG.bt++; bgbPaint(); }
 function bgbRender() {
