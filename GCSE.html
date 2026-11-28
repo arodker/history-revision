@@ -1023,7 +1023,9 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
 .boss-enter{animation:bossenter 2.2s cubic-bezier(.2,.8,.3,1)}
 .boss-spot{position:fixed;inset:0;z-index:9000;background:var(--card);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .boss-spot-in{display:flex;flex-direction:column;align-items:center;gap:.6rem;transform-origin:center}
-.boss-spot-em{font-size:7rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.boss-spot-em{font-size:7rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:bossBob .5s ease-in-out infinite alternate;display:inline-block}
+@keyframes bossBob{0%{transform:translateY(0) rotate(-6deg) scale(1)}100%{transform:translateY(-10px) rotate(6deg) scale(1.06)}}
+.boss-spot-taunt{max-width:20rem;text-align:center;font-size:1rem;font-style:italic;color:var(--text);opacity:.85;line-height:1.35;margin-top:.2rem}
 .boss-spot-nm{font-size:1.4rem;font-weight:800;color:var(--text);text-align:center}
 .boss-spot-tag{font-size:.9rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C0392B}
 .boss-intro{position:absolute;right:1.1rem;top:.2rem;font-weight:800;font-size:.8rem;color:#C0392B;animation:bossdmg 1.8s ease-out forwards;pointer-events:none}
@@ -5931,6 +5933,7 @@ function bossStart() {
   if (pool.length < 10) { arcShort('Not enough questions for this paper yet.'); return; }
   ARC.g = {type:'boss', pool, i:0, lives:3, lv:0, max:BOSS_HP[0], hp:BOSS_HP[0], score:0, phase:'ask', typed:'', hints:BOSS_HINTS, hintQ:null};
   bossAsk();
+  bossSpot(BOSSES[0], 'First boss', BOSS_TAUNTS[0][0]); /* the first boss gets the same entrance spotlight as the rest */
 }
 function bossQ() { const g = ARC.g; if (g.i >= g.pool.length) { g.pool = shuffle(g.pool); g.i = 0; } return g.pool[g.i]; }
 // ----- typed answer marking -----
@@ -6284,14 +6287,14 @@ function bossDeath() {
   ARC.t = setTimeout(() => { if (ARC.g === g) { g.dying = false; bossAdvance(); } }, 2000);
 }
 /* Boss entrance: the boss appears large with its name underneath, then shrinks into its place in the arena */
-function bossSpot(B, tag) {
+function bossSpot(B, tag, taunt) {
   try {
     const target = document.getElementById('boss-em');
     if (!target || !B) return;
     const ov = document.createElement('div');
     ov.className = 'boss-spot';
     ov.innerHTML = '<div class="boss-spot-in">' + (tag ? '<div class="boss-spot-tag">' + tag + '</div>' : '') +
-      '<div class="boss-spot-em">' + B[1] + '</div><div class="boss-spot-nm">' + B[0] + '</div></div>';
+      '<div class="boss-spot-em">' + B[1] + '</div><div class="boss-spot-nm">' + B[0] + '</div>' + (taunt ? '<div class="boss-spot-taunt">\u201c' + taunt + '\u201d</div>' : '') + '</div>';
     document.body.appendChild(ov);
     const inner = ov.querySelector('.boss-spot-in'), big = ov.querySelector('.boss-spot-em');
     setTimeout(() => {
@@ -6316,7 +6319,7 @@ function bossFinalIntro() {
     if (ARC.g !== g) return;
     bossNext();
     const bb = document.querySelector('.boss-box');
-    bossSpot(B, 'Final boss');
+    bossSpot(B, 'Final boss', BOSS_TAUNTS[BOSSES.length - 1][0]);
     if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Fight!'; bb.appendChild(d); }
   }, 300);
 }
@@ -6327,7 +6330,7 @@ function bossAdvance() {
   if (g.lv + 1 >= BOSSES.length - 1) { bossFinalIntro(); return; }
   bossNext();
   const bb = document.querySelector('.boss-box');
-  bossSpot(BOSSES[g.lv % BOSSES.length], '');
+  bossSpot(BOSSES[g.lv % BOSSES.length], 'Next boss', BOSS_TAUNTS[g.lv % BOSSES.length][0]);
   if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Next up: ' + BOSSES[g.lv % BOSSES.length][0] + (g.healed ? ' · +1 ❤️' : ''); bb.appendChild(d); }
 }
 function bossWin() {
