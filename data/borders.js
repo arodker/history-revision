@@ -197,22 +197,46 @@ for(var k=0;k<14;k++){var rxw=wcx-15+((k*7+t*3)%30);var ryw=14+((k*13+t*5)%48);r
 r(wcx,14,1,48,'#6b5f4c');r(wcx-16,30,32,1,'#6b5f4c');r(wcx-20,62,40,3,'#8a7a62');r(wcx-20,65,40,1,'#5a4a38');glow(r,wcx,40,12,5,'190,215,235')};
 D[12]=function(r,t){
 function ell(x,y,rx,ry,c){for(var dy=-ry;dy<=ry;dy++){var w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));if(w>0)r(x-w,y+dy,2*w,1,c)}}
-// LEFT PANEL: mushroom cloud, the flash repeats every 24 ticks
-var f=t%24, cy=122;
+// LEFT PANEL: mushroom cloud, 40-tick loop
+var f=t%40, base=150;
 r(0,0,80,100,'#1b0f08');
 var hz=['#2a1608','#3a1e0a','#4e2a0e','#653612','#7e4416','#96541c'];
 for(var k=0;k<6;k++)r(0,100+k*10,80,10,hz[k]);
+// warm tint from the blast, fades out after tick 28
+var warm=f<8?0.4+0.6*(f/8):(f<28?1-(f-8)/20*0.3:Math.max(0,0.7*(1-(f-28)/12)));
+if(f>=1&&warm>0)r(0,0,80,180,'rgba(255,120,40,'+Math.min(0.55,(warm*0.45)).toFixed(2)+')');
+// flash
 if(f<2)r(0,0,80,180,f?'#fff3c0':'#ffffff');
-for(var x=0;x<80;x+=6){var h=6+((x*5)%11);r(x,152-h,5,h+28,'#0a0604')}
+// city silhouette, windows burning briefly
+for(var x=0;x<80;x+=6){var h=6+((x*5)%11);r(x,152-h,5,h+28,'#0a0604');if(f>=2&&f<14&&((x*3+f)%4)===0)r(x+2,150-h+3,1,1,'#ffb020')}
 r(0,152,80,28,'#0a0604');
-if(f>=2){
-  var g=Math.min(1,(f-2)/6), R=Math.round(6+22*g);
-  if(f<12){var rr=(f-2)*5+6;for(var a=0;a<24;a++){var ax=40+Math.round(rr*Math.cos(a*Math.PI/12)),ay=112+Math.round(rr*0.35*Math.sin(a*Math.PI/12));r(ax,ay,2,1,'rgba(255,230,170,.7)')}}
-  var hgt=Math.min(70,(f-4)*7);
-  for(var y=cy-hgt;y<cy&&hgt>0;y++){var w=5+Math.round(((y-(cy-hgt))/hgt)*5);r(40-(w>>1),y,w,1,'#8a5a34')}
-  ell(40,cy,R,Math.round(R*0.9),'#c2441a');ell(40,cy,Math.round(R*0.8),Math.round(R*0.72),'#ff7a1a');
-  ell(40,cy,Math.round(R*0.55),Math.round(R*0.48),'#ffd23a');ell(40,cy,Math.round(R*0.25),Math.round(R*0.2),'#fff6c8');
-  if(hgt>=40){var capY=cy-hgt-6,cr=Math.round(14+8*g);ell(40,capY,cr,Math.round(cr*0.45),'#7a4a2a');ell(40,capY+2,cr-3,Math.max(1,Math.round(cr*0.3)),'#a8703e')}
+// heat glow along the horizon
+if(f>=1&&f<16)r(0,base-2,80,3,'rgba(255,160,60,'+(0.8*(1-f/16)).toFixed(2)+')');
+if(f>=1){
+  var grow=Math.min(1,(f-1)/7);
+  var cy=122-Math.min(16,Math.max(0,f-8)*0.9);
+  var R=Math.round(4+30*grow);
+  // dust surge spreading along the ground
+  if(f>=2&&f<18){var rd=(f-2)*3;r(40-rd,base-1,rd*2,2,'rgba(190,130,80,.55)');r(40-rd+2,base-3,rd*2-4,2,'rgba(190,130,80,.3)')}
+  // shockwave ring
+  if(f<14){var rr=(f-1)*4.5+6;for(var a=0;a<28;a++){var ax=40+Math.round(rr*Math.cos(a*Math.PI/14)),ay=cy+Math.round(rr*0.4*Math.sin(a*Math.PI/14));if(ax>=0&&ax<80&&ay>=0&&ay<180)r(ax,ay,2,1,'rgba(255,235,180,.75)')}}
+  // stem rising from the ground, with a slight wobble
+  var stemH=Math.min(74,Math.max(0,(f-4)*5)), top=cy-stemH;
+  if(stemH>0)for(var y=Math.round(top);y<base;y++){var fr=(base-y)/Math.max(1,base-top),w=6+Math.round(fr*3),ox=Math.round(Math.sin((y+t)/3)*1.2);r(40-(w>>1)+ox,y,w,1,f<24?'#b8783e':'#7a5030')}
+  // fireball cools from white-hot to red as it rises
+  if(f<24){ell(40,cy,R,Math.round(R*0.9),'#8a1a0a');ell(40,cy,Math.round(R*0.82),Math.round(R*0.74),'#ff5a14');ell(40,cy,Math.round(R*0.58),Math.round(R*0.5),'#ffb020');ell(40,cy,Math.round(R*0.3),Math.round(R*0.25),'#fff6c8')}
+  // mushroom cap with billowing edges, lit on top and shaded below
+  if(stemH>=30){
+    var capY=Math.round(top-6), capR=Math.round(10+26*Math.min(1,(f-10)/12)), ry=Math.max(3,Math.round(capR*0.42));
+    var lit=f<24?'#e89a5a':'#9a6a44', dark=f<24?'#7a4422':'#5a3c26';
+    for(var dy=-ry;dy<=ry;dy++){
+      var half=capR*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry)))+Math.sin(dy*1.3+t*0.5)*1.6;
+      var w2=Math.max(1,Math.round(half));
+      r(40-w2,capY+dy,2*w2,1,dy<0?lit:dark);
+    }
+    // smoke puffs drifting off the cap
+    for(var p=0;p<5;p++){var px=Math.round(40+Math.sin(p*2.1+t*0.2)*(capR*0.8)),py=capY+Math.round(ry*0.6)+p%2;ell(px,py,3+(p%2),2,'rgba(90,60,40,.75)')}
+  }
 }
 // RIGHT PANEL: the Berlin Wall, night, 9 November 1989
 var sky=['#070a16','#0a0f1f','#0d1426','#101a30','#14203a','#18264a','#1b2c52','#1f3258','#243a60','#2a4168','#33496f','#3d5378','#4a5d82','#5a6b8c','#6c7a96','#7f8ba0','#939ba9','#a8aeb4'];
