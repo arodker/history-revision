@@ -297,6 +297,11 @@ st(r,70,97,'#fff');st(r,30,53,'#9ac8e0');
 aurora(r,t,14,3);
 // distant ridge
 ridge(r,0,320,116,18,'#1c3a58',9);ridge(r,0,320,116,10,'#26486a',6);
+/* icebergs on the horizon, outlined and shaded: a sunlit face and a blue shadow side */
+var berg=function(x,base,w,h){for(var j=0;j<h;j++){var f=j/h;var hw=Math.max(1,Math.round((w/2)*(0.45+0.55*Math.sqrt(f))));var y=base-h+j;
+  r(x-hw,y,hw*2,1,j<2?'#ffffff':(j<h*0.6?'#e4f2fa':'#b8d6e8'));r(x-hw-1,y,1,1,'#5a7a92');r(x+hw,y,1,1,'#5a7a92');if(hw>2)r(x+hw-2,y,2,1,'#8fb4cc')}
+  r(x-(w/2|0)-1,base,w+2,1,'#5a7a92')};
+berg(72,116,16,14);berg(246,116,22,18);berg(296,116,14,11);
 // ice plain
 for(var y=116;y<180;y++){var f=(y-116)/64;r(0,y,320,1,f<0.5?'#dcecf6':'#c4dcec')}
 for(var i=0;i<26;i++){var sx=(i*31)%320,sy=118+(i*7)%56;r(sx,sy,10+(i%5)*2,1,'#a8c8dc');r(sx+3,sy+2,6,1,'#f4fbff')}
@@ -349,6 +354,15 @@ if(sink>0.15){for(var k2=0;k2<5;k2++)pix(56+k2*2,118-((t*2+k2*3)%6),'#cfe9ff')}
 if(sink>0.2){for(var k3=0;k3<4;k3++)pix(30+k3*6+((t+k3)%3),118-((t*2+k3*3)%8),'#cfe9ff')}
 if(sink>=1){rr(6,118,68,8,'#dcecf6')}
 if(p>=0.78){for(var k2=0;k2<6;k2++){var hw=k2;r(17-hw,110+k2,hw*2+1,1,'#c9b890')} r(60,108,10,10,'#e8dcc0')}
+/* penguins waddling on the ice, one group on each panel; the feet alternate */
+var peng=function(x,y,k){var st=(t+k)%2;var c='#15151c';
+  r(x+1,y-8,4,1,c);r(x,y-7,6,5,c);r(x+1,y-6,4,3,'#f4f4f4');r(x+2,y-4,2,2,'#f4f4f4');r(x+6,y-5,2,1,'#e8a030');
+  r(x+1,y-2,2,2-st,c);r(x+3,y-2,2,1+st,c);r(x+1,y,2,1,'#e8a030');r(x+3,y,2,1,'#e8a030')};
+peng(8+((t>>3)%2),146,0);peng(22,140,1);peng(36+((t>>3)%2),148,2);peng(54,138,3);
+peng(252,150,4);peng(266+((t>>3)%2),144,5);peng(280,152,6);
+/* snow storm: slanted flakes and a faint haze over the whole scene */
+r(0,0,320,180,'rgba(220,236,246,0.10)');
+for(var k=0;k<70;k++){var sx=((k*37+t*5-k%4*3)%340)-10,sy=((k*53+t*7)%190)-6;var fz=k%3;r(sx,sy,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx-3,sy-1,3,1,'rgba(255,255,255,.4)')}
 };
 D[17]=function(r,t){
 for(var y=0;y<100;y++){var f=y/100;var c=f<0.45?'#1a2a50':(f<0.75?'#5a3a6a':(f<0.9?'#b8546a':'#f0844a'));r(0,y,320,1,c)}
