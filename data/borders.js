@@ -364,6 +364,12 @@ wallBlock(240);wallBlock(0);
 for(var k2=0;k2<5;k2++){var sy2=108-((t*2+k2*9)%30);ci(r,14+k2*12,sy2,2+(k2%2),'rgba(220,220,230,.4)')}
 r(38,42,4,2,(t%2)?'#f33':'#600');
 ci(r,40,36,2+(t%2),'rgba(255,226,122,.5)');
+// left: nuclear detonation over the pad, repeating (flash, fireball, stem, cap)
+var q=(t%48)/48;
+if(q<0.08)r(0,0,80,180,'rgba(255,255,240,'+(0.9-q*8).toFixed(2)+')');
+if(q>=0.04){var fr2=Math.min(16,Math.round((q-0.04)*60));ci(r,40,110,fr2,'#ff8a2a');ci(r,40,108,Math.round(fr2*0.6),'#ffe060')}
+if(q>=0.1){var sh=Math.min(56,Math.round((q-0.1)*160));r(37,110-sh,6,sh,'#c9a07a')}
+if(q>=0.2){var cr=Math.min(18,Math.round((q-0.2)*50));ci(r,40,52,cr,'#d9893a');ci(r,40,50,Math.round(cr*0.7),'#ffb060');ci(r,40,52,Math.max(0,cr-6),'#ffd080')}
 };
 D[19]=function(r,t){
 for(var y=0;y<110;y++){var f=y/110;var c=f<0.4?'#e8a870':(f<0.7?'#f4c890':'#fbe4bc');r(0,y,320,1,c)}
@@ -402,31 +408,23 @@ r(304,144,8,10,'#eee');r(304,144,8,2,'#c0392b');
 for(var k=0;k<3;k++)ci(r,246+k*26,172,1,'#222');
 };
 D[20]=function(r,t){
-for(var y=0;y<120;y++){var f=y/120;var c=f<0.5?'#140e26':(f<0.85?'#2a1438':'#3a1a3a');r(0,y,320,1,c)}
-st(r,40,71,'#fff');
-// Zeppelin
-var zx=((t*1)%360)-40;bx(r,zx+200,20,36,8,'#8a8a94','#a8a8b4','#4a4a54');r(zx+196,22,6,4,'#6a6a74');r(zx+232,18,5,4,'#6a6a74');r(zx+208,28,22,2,'#6a6a74');
-// Berlin skyline
-for(var x=0;x<320;x+=10){var h=20+((x*17)%34);if(x>80&&x<240&&x%30)continue;r(x,120-h,9,h,'#1a1420')}
-for(var k=0;k<7;k++){var wx=6+k*12;var tw=14+((k*9)%12);r(wx,120-tw-22,4,22+tw,'#2a2030');r(wx-2,120-tw-22,8,2,'#2a2030')}
-r(268,62,8,58,'#2a2030');ci(r,272,58,6,'#2a2030');r(270,44,4,18,'#2a2030');ci(r,272,44,2,'#ffe27a');
-for(var y=86;y<120;y+=4)for(var x=266;x<280;x+=3)if((t+x+y)%7<2)r(x,y,1,2,'#ffd060');
-// searchlight beams
-var b=(t%60)/60;ln(r,30,116,30+Math.round(Math.sin(b*6)*40),10,'rgba(255,240,200,.18)');ln(r,290,116,290-Math.round(Math.sin(b*6)*50),10,'rgba(255,240,200,.15)');
-// left: tenement with balconies and neon
-r(0,88,80,92,'#2a2030');
-for(var y=94;y<176;y+=12)for(var x=6;x<78;x+=16){var on=((t+x+y)%6)<4;r(x,y,8,8,on?'#ffb050':'#3a2a30')}
-for(var x=4;x<80;x+=16){r(x-1,118,10,1,'#4a3a40');r(x-1,118,1,6,'#4a3a40');r(x+8,118,1,6,'#4a3a40')}
-bx(r,8,88,64,8,'#ff3a8a','#ff7ab0','#a0124a');r(12,91,6,2,'#fff');r(24,91,10,2,'#fff');r(40,91,8,2,'#fff');
-r(4,140,72,1,'#5a4a50');
-for(var x=0;x<80;x+=8){r(x,172,6,4,'#1a1420')}
-// right: Bauhaus block with ribbon windows and a tram
-bx(r,246,96,64,56,'#e8e0d0','#fff8ec','#b8ae9a');
-for(var y=104;y<146;y+=12){r(250,y,56,6,'#3a4a5a');r(250,y,56,1,'#6a7a8a')}
-r(246,94,64,3,'#c9c0ae');ci(r,278,132,2,'#3a4a5a');
-r(300,108,10,44,'#d8d0c0');for(var y=112;y<148;y+=8)r(302,y,6,4,(t+y)%5<3?'#ffd060':'#3a4a5a');
-r(240,152,80,28,'#3a3040');r(240,156,80,1,'#5a4a60');
-var tr=((t*3)%130)-30;bx(r,240+tr,152,36,12,'#c0392b','#e05040','#7a1a10');for(var k=0;k<5;k++)r(242+tr+k*7,154,4,4,'#ffd060');r(240+tr+2,164,6,4,'#222');r(240+tr+26,164,6,4,'#222');r(240+tr,147,36,1,'#e8c030');
-ln(r,240,150,320,150,'#888');
-};
+r(0,0,320,180,'#1a1210');
+for(var y=0;y<60;y++){r(0,y,320,1,y<30?'#1c1412':'#2a1a14')}
+for(var k=0;k<14;k++)r((k*29)%320,6+(k*7)%30,1,1,'#fff');
+r(0,150,320,30,'#2a2624');
+/* left: west wing with columns, windows and flames over the roof */
+r(0,84,80,66,'#8a7f70'); r(0,80,80,5,'#6a6058');
+for(var x=4;x<80;x+=9)r(x,94,3,54,'#b5aa98');
+for(var y2=98;y2<146;y2+=24)for(var x2=6;x2<76;x2+=12)r(x2,y2,6,10,((t+x2+y2)%5<3)?'#ff7a2a':'#3a2a20');
+for(var k2=0;k2<8;k2++){var fh=8+((t+k2*3)%6)*3;r(6+k2*9,80-fh,4,fh,'#ff7a2a');r(7+k2*9,80-fh+2,2,fh-3,'#ffe060')}
+for(var k3=0;k3<4;k3++){var sy=60-((t*2+k3*11)%40);ci(r,20+k3*16,sy,3+(k3%2),'rgba(60,55,55,.5)')}
+/* right: the dome with fire inside and smoke from the top */
+r(240,88,80,62,'#8a7f70'); r(240,84,80,5,'#6a6058');
+for(var y3=62;y3<88;y3++){var hw=Math.round(Math.sqrt(26*26-(88-y3)*(88-y3)));r(280-hw,y3,hw*2,1,'#9a9080')}
+r(276,50,8,14,'#7a7068');
+for(var y4=96;y4<144;y4+=24)for(var x4=248;x4<316;x4+=12)r(x4,y4,6,10,((t+x4+y4)%4<2)?'#ff7a2a':'#3a2a20');
+for(var k4=0;k4<6;k4++){var fh2=6+((t+k4*2)%5)*4;r(262+k4*7,62-fh2,4,fh2,'#ff7a2a');r(263+k4*7,62-fh2+2,2,fh2-3,'#ffe060')}
+for(var k5=0;k5<4;k5++){var sy2=40-((t*2+k5*9)%34);ci(r,272+k5*12,sy2,4,'rgba(60,55,55,.45)')}
+r(0,140,320,40,'rgba(255,120,40,.10)');
+}
 })();
