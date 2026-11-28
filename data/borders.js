@@ -33,36 +33,54 @@ glow(r,38,164,10+(t%4<2?1:0),3);glow(r,282,164,10+(t%4<2?1:0),3);bison(r,18,26);
 (function(x,y,c){r(x,y,18,7,c);r(x+14,y-7,4,9,c);r(x+16,y-10,7,4,c);r(x+22,y-8,2,2,c);r(x+2,y+7,2,9,c);r(x+6,y+7,2,9,c);r(x+12,y+7,2,9,c);r(x+16,y+7,2,9,c);r(x-2,y+1,3,3,c);ln(r,x+17,y-10,x+13,y-20,c);ln(r,x+19,y-10,x+23,y-20,c);ln(r,x+15,y-15,x+11,y-17,c);ln(r,x+21,y-15,x+25,y-17,c)})(250,36,'#d8a060');(function(x,y,c){r(x,y,12,5,c);r(x+9,y-5,3,7,c);r(x+10,y-7,5,3,c);r(x+1,y+5,2,6,c);r(x+9,y+5,2,6,c);ln(r,x+11,y-7,x+9,y-13,c);ln(r,x+13,y-7,x+15,y-13,c)})(276,70,'#d8a060');for(var k=0;k<5;k++){ln(r,248+k*10,16+(k%2)*4,252+k*10,22-(k%2)*4,'#d8a060')}bison(r,262,74);hnd(r,298,100);hnd(r,250,110);
 for(var sk2=0;sk2<4;sk2++){var sa=(t*1.5+sk2*15)%60;var sxa=38+Math.round(Math.sin((t+sk2*5)/4)*3)+(sa>>3);ci(r,sxa,150-sa,2+(sa/15|0),'rgba(150,140,140,'+(0.35-sa/200).toFixed(2)+')');var sxb=282+Math.round(Math.sin((t+sk2*5)/4)*3)+(sa>>3);ci(r,sxb,150-sa,2+(sa/15|0),'rgba(150,140,140,'+(0.35-sa/200).toFixed(2)+')')}flame(r,38,164,t,0,2);flame(r,282,164,t,1,2);for(var k=0;k<6;k++){r(28+((t*2+k*5)%24),130-((t+k*3)%9)*6,1,1,'#ffd060');r(272+((t*2+k*7)%24),130-((t+k*2)%9)*6,1,1,'#ffd060')}
 for(var k=0;k<2;k++){var x=((t*4+k*140)%360)-20,y=3+((t+k)%2)*3;r(x,y,4,3,'#3a2a48');r(x-6,y-2,6,2,'#3a2a48');r(x+4,y-2,6,2,'#3a2a48')}};
-D[1]=function(r,t){var sold=function(ox,px,y,ph){var lg=ph%2;
- r(ox+px,y-1,4,1,'#c33');
- r(ox+px-1,y,8,2,'#24140a');r(ox+px,y,6,1,'#c9c9d0');
- r(ox+px+1,y+2,4,3,'#e8b890');r(ox+px+2,y+3,1,1,'#24140a');
- r(ox+px,y+5,6,6,'#24140a');r(ox+px+1,y+5,4,5,'#c33');r(ox+px+1,y+5,1,5,'#e0605a');
- r(ox+px-3,y+6,3,6,'#24140a');r(ox+px-2,y+6,1,5,'#e8c060');
- r(ox+px+1,y+11,2,3-lg,'#24140a');r(ox+px+3,y+11,2,3+lg,'#24140a');
- r(ox+px+7,y-5,1,19,'#6a4a2a');r(ox+px+6,y-6,3,2,'#c9c9d0')};
+D[1]=function(r,t){
+/* Roman aqueduct: a dawn sky with a low sun, distant hills and cypresses, a stone channel carried on arches with
+   coursed masonry, keystones and moss, water flowing and dripping from the channel, and grass with a stone path. */
+var sky=['#2e5f9e','#4a7fc0','#6c9fd6','#9cc4e6','#cfe3ef','#f2e2bd','#f6cf95'];
 var wl=function(ox){
- /* sky in bands with a low sun and clouds */
- var bands=['#4f8fcc','#6aa8dc','#8cc2e6','#b4d8ec','#eadcb8','#f3d3a4'];
- for(var b=0;b<6;b++)r(ox,b*7,80,7,bands[b]);
- ci(r,ox+60,11,8,'#fff1b8');ci(r,ox+60,11,6,'#fffbe0');
- r(ox+6,20,16,2,'#fbf6ea');r(ox+9,18,8,2,'#fbf6ea');r(ox+38,15,12,2,'#f8f2e2');r(ox+41,13,6,2,'#f8f2e2');
- /* aqueduct: a water channel on top, carried on arches with dark voids */
- r(ox,44,80,8,'#c9bca2');r(ox,44,80,1,'#5a4a38');
- r(ox,47,80,4,'#2f78c4');
- for(var x=0;x<80;x++){if((((x-t)%6)+6)%6===0)r(ox+x,47,2,1,'#9fd4f5')}
- r(ox,51,80,1,'#1a4a7a');r(ox,52,80,1,'#5a4a38');
- for(var k=0;k<4;k++){var bx0=ox+k*20;
-   r(bx0+6,58,14,96,'#3a4a5a');
-   for(var i=0;i<14;i++){var hh=Math.round(Math.sqrt(Math.max(0,49-(i-6.5)*(i-6.5))));var yy=65-hh;r(bx0+6+i,yy,1,160-yy,'#3a4a5a');r(bx0+6+i,yy-1,1,1,'#5a4a38')}
-   r(bx0+6,58,1,96,'#5a4a38');r(bx0+19,58,1,96,'#5a4a38');
-   r(bx0,52,6,102,'#b9a88a');r(bx0+4,52,2,102,'#8e7e62');r(bx0,52,6,1,'#e6dac0');
- }
- /* water spills down through each arch from the channel, in falling drops */
- for(var k2=0;k2<4;k2++){var dxw=ox+k2*20+12;for(var j=0;j<3;j++){var dyw=52+((t*3+j*34+k2*11)%96);r(dxw,dyw,1,3,'#9fd4f5')}}
- /* the arches open on to the valley floor */
- r(ox,150,80,4,'#4e5e2a');r(ox,154,80,26,'#5a6a30');r(ox,154,80,1,'#7a8a40');
- for(var g=0;g<80;g+=7){r(ox+g,156+(g%3),2,1,'#7a8a40');r(ox+g+3,160,1,1,'#4a5a24')}
+  for(var b=0;b<7;b++)r(ox,b*16,80,16,sky[b]);
+  /* low sun with a soft halo */
+  glow(r,ox+62,22,12,4,'255,236,170');
+  ci(r,ox+62,22,8,'#fff1b8');ci(r,ox+62,22,6,'#fffbe0');
+  /* drifting clouds */
+  for(var c=0;c<2;c++){var cx=ox+((t*0.25+c*45)%100)-12,cy=14+c*12;r(cx,cy,16,2,'#fbf6ea');r(cx+3,cy-2,8,2,'#fbf6ea');r(cx+12,cy+1,6,1,'#f0e8d4')}
+  /* swallows crossing the sky */
+  for(var k=0;k<3;k++){var bx=ox+((t*0.9+k*31)%100)-10,by=34+k*7+(k%2);ln(r,bx-2,by-1,bx,by,'#2b2118');ln(r,bx,by,bx+2,by-1,'#2b2118')}
+  /* distant hills, then nearer ridge */
+  for(var x=0;x<80;x++){var h=Math.round(14+7*Math.sin(x/9)+4*Math.sin(x/3.7));r(ox+x,108-h,1,h+2,'#7d9c7a');var h2=Math.round(9+5*Math.sin((x+11)/7)+2*Math.sin(x/2.3));r(ox+x,118-h2,1,h2+2,'#5f7f57')}
+  /* cypresses, swaying from the top */
+  var cyp=function(x,base,h){for(var j=0;j<h;j++){var w=Math.max(1,Math.round(2.6*(1-j/h)+0.5));var sw=Math.round(Math.sin((t+j)/7)*(j/h)*1.2);r(x-w+sw,base-j,w*2,1,j%3?'#2f4f30':'#3d6a3a')}};
+  /* channel: stone coping, water flowing left to right, a dark joint beneath */
+  r(ox,40,80,3,'#e6dcc2');r(ox,43,80,1,'#8a7a5a');
+  r(ox,44,80,4,'#2f78c4');
+  for(var x=0;x<80;x++){if((((x-t*1.5)%8)+8)%8===0)r(ox+x,45,3,1,'#9fd4f5');if((((x-t*2.2)%11)+11)%11===0)r(ox+x,47,2,1,'#6fb6ea')}
+  r(ox,48,80,2,'#8a7a5a');r(ox,50,80,1,'#4a3a28');
+  /* arches and piers */
+  for(var k=0;k<4;k++){var bx0=ox+k*20;
+    /* opening: distant sky and hill seen through the arch */
+    for(var i=0;i<14;i++){var hh=Math.round(Math.sqrt(Math.max(0,49-(i-6.5)*(i-6.5))));var yy=65-hh;r(bx0+6+i,yy,1,152-yy,'#9cc4e6');r(bx0+6+i,128,1,24,'#6f8f6e')}
+    r(bx0+6,128,14,24,'#6f8f6e');
+    /* shadow under the arch */
+    r(bx0+6,146,14,6,'rgba(30,22,14,.28)');
+    /* pier, coursed masonry with lit left edge and shaded right edge */
+    r(bx0,52,6,100,'#b9a88a');
+    for(var y=52;y<152;y+=7){r(bx0,y,6,1,'#8e7e62');var vj=((y/7|0)%2)?2:4;r(bx0+vj,y+1,1,5,'#a09070')}
+    r(bx0,52,1,100,'#e6dac0');r(bx0+5,52,1,100,'#7a6a52');
+    /* arch ring of voussoirs and a keystone */
+    for(var i2=0;i2<14;i2++){var hh2=Math.round(Math.sqrt(Math.max(0,49-(i2-6.5)*(i2-6.5))));r(bx0+6+i2,65-hh2-1,1,1,'#e6dac0')}
+    r(bx0+6,65,1,88,'#8e7e62');r(bx0+19,65,1,88,'#8e7e62');
+    r(bx0+8,57,3,5,'#e6dac0');r(bx0+8,57,3,1,'#fff6e0');
+    /* moss near the base */
+    r(bx0+1,120,1,1,'#5f8a3a');r(bx0+3,132,1,1,'#5f8a3a');r(bx0+1,144,1,1,'#4f7a2a');
+    /* a drip falling from the channel through the arch */
+    var dyw=52+((t*3+k*23)%80);r(bx0+12,dyw,1,3,'#9fd4f5');
+  }
+  /* ground: grass with a stone path and small flowers */
+  r(ox,152,80,4,'#4e5e2a');r(ox,156,80,24,'#5a6a30');r(ox,156,80,1,'#7a8a40');
+  for(var g=0;g<80;g+=5){var gs=(((t+g)%6)<3)?0:1;r(ox+g+gs,154+(g%3),1,2,'#7a8a40');r(ox+g+3,160,1,1,'#4a5a24')}
+  cyp(ox+2,158,40);cyp(ox+77,158,34);
+  r(ox+6,172,68,4,'#b8ab8a');for(var j2=0;j2<68;j2+=9)r(ox+6+j2,172,1,4,'#8e8266');
+  r(ox+14,168,1,1,'#f0e08a');r(ox+41,166,1,1,'#e8a0b0');r(ox+63,169,1,1,'#f0e08a');
 };
 wl(0);wl(240);
 };
