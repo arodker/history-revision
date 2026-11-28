@@ -874,7 +874,7 @@ body.bg-full #bg-scene{opacity:1}
 #bg-border{position:fixed;z-index:-1;pointer-events:none;display:none;opacity:1;transition:opacity .7s ease}
 body.bg-on #bg-border{display:block}
 body.bg-full #bg-border{opacity:0}
-@media (max-width:899px){body.bg-on{box-sizing:border-box;padding:10vw 14px 24vw!important}}
+@media (max-width:899px){body.bg-on{box-sizing:border-box;padding:12px 14px!important}#bg-border{position:absolute;top:0;left:0;width:100%;height:auto;bottom:auto;right:auto}}
 @media (min-width:900px){body.bg-on{box-sizing:border-box;padding-left:30vw!important;padding-right:30vw!important}}
 body.bg-intro .screen.active{opacity:0;pointer-events:none}
 .screen.active{transition:opacity .7s ease}
@@ -4873,7 +4873,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128m';
+  sc.src = 'data/borders.js?v=20261128n';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4885,16 +4885,31 @@ function bgbDims() {
 function bgbPaint() {
   const cv = document.getElementById('bg-border'), i = bgIndex();
   if (!cv || i < 0 || !window.GCSE_BORDERS) return;
-  const d = bgbDims(), x = cv.getContext('2d');
+  const d = bgbDims();
+  if (d.m === 'P') return bgbPaintTall(cv, i);
+  const x = cv.getContext('2d');
   if (cv.width !== d.W || cv.height !== d.H) { cv.width = d.W; cv.height = d.H; }
   x.clearRect(0, 0, d.W, d.H);
   const sh = d.m === 'D' ? 320 - d.W : 0;
   const r = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(sh && a >= 160 ? a - sh : a, b, w, h); };
   try { GCSE_BORDERS[d.m][i](r, BG.bt, d.W, d.H); } catch (e) {}
   if (d.m === 'D') { x.clearRect(81, 0, d.W - 162, d.H); return; }
-  // Phone: full-width top and bottom bands only; the middle is cleared for the menu.
-  const TOP = 10, BOT = 24;
-  x.clearRect(0, TOP, d.W, d.H - TOP - BOT);
+}
+let bgbTallC = null;
+// Phone: one tall image per level, scrolling with the page. Left desktop panel above right panel.
+function bgbPaintTall(cv, i) {
+  if (!bgbTallC) { bgbTallC = document.createElement('canvas'); bgbTallC.width = 320; bgbTallC.height = 180; }
+  const sx = bgbTallC.getContext('2d');
+  sx.clearRect(0, 0, 320, 180);
+  const r = (a, b, w, h, c) => { sx.fillStyle = c; sx.fillRect(a, b, w, h); };
+  try { GCSE_BORDERS.D[i](r, BG.bt, 320, 180); } catch (e) {}
+  cv.width = 100; cv.height = 450; cv.style.height = (innerWidth * 4.5) + 'px';
+  const x = cv.getContext('2d');
+  x.imageSmoothingEnabled = false;
+  x.clearRect(0, 0, 100, 450);
+  x.drawImage(bgbTallC, 0, 0, 80, 180, 0, 0, 100, 225);
+  x.drawImage(bgbTallC, 240, 0, 80, 180, 0, 225, 100, 225);
+  x.fillStyle = 'rgba(246,243,236,0.88)'; x.fillRect(12, 0, 76, 450);
 }
 function bgbTick() { if (document.hidden || !document.body.classList.contains('bg-on')) return; BG.bt++; bgbPaint(); }
 function bgbRender() {
