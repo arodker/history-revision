@@ -4852,7 +4852,7 @@ function bgLoad(cb) {
   if (BG.loading) return;
   BG.loading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/scenes.js?v=20261128n';
+  sc.src = 'data/scenes.js?v=20261128o';
   sc.onload = () => { BG.data = {scenes: window.GCSE_SCENES}; const q = BG.q; BG.q = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.loading = false; };
   document.head.appendChild(sc);

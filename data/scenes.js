@@ -635,40 +635,46 @@ r(24,34,16,2,'#334');r(26,35,12,1,'#223');r(29,33,6,1,'#445');
 
 /* 16 Antarctic (Endurance crushed in pack ice) */
 S[16].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
+/* 60-tick loop: crushed by ice (0 to 0.4), sinks under the lead (0.5 to 0.8), then the lead refreezes and the cycle restarts */
+var p=(t%60)/60;
+var bend=Math.min(1,p/0.4);
+var sink=p<0.5?0:Math.min(1,(p-0.5)/0.3);
+var s=Math.round(sink*24);
+var snap=p>0.22?Math.min(1,(p-0.22)/0.2):0;
+var drop=Math.round(snap*6);
+var sq=Math.round(bend*2);
 f(0,20,'#0b1a2e');
 for(var k=0;k<4;k++){r(0,2+k*2,64,1,'rgba(90,220,160,.'+(2+k)+')')}
 for(var x=0;x<64;x+=2){var yy=3+Math.round(Math.sin((x+t*2)/6)*2);r(x,yy,2,1,'#5ee0a0')}
 for(var k2=0;k2<22;k2++)r((k2*23)%64,(k2*11)%12,1,1,'#fff');
 r(-4,15,26,11,'#2a4a6a');r(40,14,28,12,'#2a4a6a');r(14,11,22,15,'#34587a');
 r(14,11,6,1,'#7ab0d0');r(40,14,6,1,'#7ab0d0');
-f(25,15,'#dcecf6');r(0,25,64,1,'#c8e6f6');
-var sq=(t%6<3)?0:1;
-/* pack-ice slabs squeezing in from both sides */
+f(25,15,'#dcecf6');
+/* the lead of dark water the ship sinks into */
+r(16,27,32,6,'#0e2a44');r(16,27,32,1,'#1a4a6a');
+/* ice floes, pressing closer as the ice tightens */
 function slab(x,y,w,h,c){for(var k=0;k<h;k++){var inset=(k<3?0:(k-3)>>1);r(x+inset,y+k,w-inset,1,c)}r(x,y,w,1,'#ffffff')}
-/* open lead of dark water between the floes */
-r(18,31,30,2,'#0e2a44');r(18,31,30,1,'#1a4a6a');
-/* Endurance: black-hulled three-masted barquentine (square foremast, fore-and-aft main and mizzen), listing and crushed */
-var hy=21+(t%2===0?0:0);
-for(var x=15;x<49;x++){var top=21+Math.round((x-15)/34*3)+(x>40?0:0);var bulge=Math.round(2*Math.sin(Math.PI*(x-15)/34)*(1+sq*0.5));top-=bulge;r(x,top,1,7,'#16181c');r(x,top,1,1,'#7a6a5a')}
-for(var x=18;x<47;x+=4){var tp=21+Math.round((x-15)/34*3);r(x,tp+2,2,2,'#3a3a40')}
-r(46,19,3,2,'#16181c');r(47,17,2,2,'#16181c');r(14,22,2,2,'#16181c');
-r(29,24,3,1,'#8a6a40');r(31,25,2,1,'#8a6a40');r(28,26,1,1,'#c9a03a');
-r(15,20,1,2,'#7a6a5a');
-/* foremast: square-rigged, yards and furled canvas */
-r(22,4,1,18,'#4a3a2a');r(16,6,13,1,'#5a4a3a');r(17,7,11,5,'#d8d2c0');r(17,9,11,1,'#b8b0a0');r(18,13,9,3,'#c8c0b0');r(17,15,11,1,'#8a8070');
-/* mainmast: fore-and-aft gaff sail */
-r(34,2,1,21,'#4a3a2a');for(var y=4;y<17;y++){var w=Math.round((y-4)/12*7)+2;r(35,y,w,1,'#d8d2c0')}
-line(r,35,17,43,17,'#5a4a3a');r(35,4,1,13,'#b8b0a0');
-/* mizzen: smaller gaff sail aft */
-r(43,9,1,13,'#4a3a2a');for(var y=10;y<19;y++){var w2=Math.round((y-10)/8*4)+1;r(44,y,w2,1,'#d8d2c0')}
-/* rigging */
-line(r,22,4,34,2,'#6a5a4a');line(r,34,2,43,8,'#6a5a4a');line(r,22,4,46,18,'#6a5a4a');
-/* crushed ice pressing the hull in from both sides */
-slab(4-sq,24,14,10,'#dcecf6');slab(-4,31,14,9,'#b8dbec');
-slab(44+sq,22,22,12,'#dcecf6');slab(46,31,20,9,'#b8dbec');
-r(14,33,12,1,'#8ab8d0');r(46,33,10,1,'#8ab8d0');
-r(31,25,1,6,'#0a0a0c');line(r,31,25,33,30,'#0a0a0c');
-/* spreading cracks in the ice */
+slab(2-sq,22,14,8,'#dcecf6');slab(-4,30,16,10,'#b8dbec');
+slab(44+sq,20,22,9,'#dcecf6');slab(46,29,20,11,'#b8dbec');
+/* Endurance: hull buckles upward amidships as the ice closes in, planks split */
+for(var x=15;x<49;x++){var bulge=Math.round(2*Math.sin(Math.PI*(x-15)/34)*(1+bend*2));var top=21+Math.round((x-15)/34*3)-bulge+s;r(x,top,1,7,'#16181c');r(x,top,1,1,'#7a6a5a')}
+for(var x2=18;x2<47;x2+=4){var tp=21+Math.round((x2-15)/34*3)+s;r(x2,tp+2,2,2,'#3a3a40')}
+r(46,19+s,3,2,'#16181c');r(47,17+s,2,2,'#16181c');r(14,22+s,2,2,'#16181c');
+if(bend>0.5){for(var k3=0;k3<4;k3++){var sx=24+k3*5;r(sx,24+s-(k3%2),2,2,'#c9a03a');r(sx+1,25+s,1,1,'#0a0a0c')}}
+/* foremast: square-rigged, snapping near the top */
+r(22,4+drop+s,1,18-drop,'#4a3a2a');r(16,6+drop+s,13,1,'#5a4a3a');r(17,7+drop+s,11,5,'#d8d2c0');r(17,9+drop+s,11,1,'#b8b0a0');r(18,13+drop+s,9,3,'#c8c0b0');
+if(snap>0.6){line(r,22,4+s,30,11+s,'#4a3a2a');r(27,9+s,6,2,'#d8d2c0')}
+/* mainmast and mizzen: fore-and-aft gaff sails */
+r(34,2+s,1,21,'#4a3a2a');for(var y=4;y<17;y++){var w=Math.round((y-4)/12*7)+2;r(35,y+s,w,1,'#d8d2c0')}
+line(r,35,17+s,43,17+s,'#5a4a3a');
+r(43,9+s,1,13,'#4a3a2a');for(var y2=10;y2<19;y2++){var w2=Math.round((y2-10)/8*4)+1;r(44,y2+s,w2,1,'#d8d2c0')}
+line(r,22,4+drop+s,34,2+s,'#6a5a4a');line(r,34,2+s,43,8+s,'#6a5a4a');
+/* ice lip at the water line: hides the hull as the ship goes under */
+r(16,27,32,1,'#dcecf6');r(14,28,36,1,'#b8dbec');
+/* the flooded lead and bubbles after the hull goes under */
+if(sink>0.2){for(var k4=0;k4<4;k4++){r(24+k4*4+((t+k4)%3),26-((t*2+k4*3)%8),1,1,'#cfe9ff')}}
+/* ice bridges across the crack once the ship is gone */
+if(sink>=1){r(16,27,32,6,'#dcecf6');r(20,30,24,1,'#b8dbec');r(18,32,30,1,'#8ab8d0')}
 line(r,22,35,12,39,'#2a4a6a');line(r,44,35,56,39,'#2a4a6a');
 /* sled with supply bags, on the ice to the right */
 r(45,33,14,1,'#8a6a40');r(46,33,1,2,'#8a6a40');r(57,33,1,2,'#8a6a40');
@@ -685,8 +691,6 @@ function peng(px,py,face){r(px,py,2,1,'#111');r(px,py+1,2,2,'#111');r(px+1,py+1,
 var wd=(t%4<2)?0:1;
 peng(24+wd,31,1);peng(31,33-wd,1);peng(39+wd,32,0);
 peng(50-((t/3|0)%6),35,0);
-
-
 };
 S[16].x=function(g,t){var r=g.r;
 r(0,8,64,30,'rgba(220,235,250,.12)');for(var k=0;k<60;k++){var sx=((k*11)+t*4)%72-4,sy=((k*7)+t*3)%38;r(sx,sy,4,1,'rgba(240,248,255,.95)');r(sx-1,sy+1,2,1,'rgba(240,248,255,.7)');r(sx-2,sy+2,1,1,'rgba(240,248,255,.4)')}
