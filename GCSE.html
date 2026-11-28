@@ -886,8 +886,8 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
 .bgp-h button{border:none;background:none;color:var(--text);font-size:1.2rem;cursor:pointer;padding:.2rem .4rem}
 .bgp-sub{font-size:.8rem;color:var(--muted);margin-bottom:.7rem}
 .bgp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.bgp-tile{position:relative;border:2px solid var(--border2);border-radius:12px;padding:0;overflow:hidden;height:104px;cursor:pointer;font-family:inherit;background:var(--surface)}
-.bgp-tile canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.bgp-tile{position:relative;border:2px solid var(--border2);border-radius:12px;padding:0;overflow:hidden;height:200px;cursor:pointer;font-family:inherit;background:var(--surface)}
+.bgp-tile canvas{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:72/160;image-rendering:pixelated}
 .bgp-tile.sel{border-color:#378ADD;box-shadow:0 0 0 2px #378ADD}
 .bgp-tile.lock{cursor:default;background:var(--subtle)!important}
 .bgp-tile.off{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;font-weight:700}
@@ -4860,7 +4860,7 @@ function bgLoad(cb) {
   document.head.appendChild(sc);
 }
 let bgIntroC = null;
-function bgPaint(cv, i, t, W, H) {
+function bgPaint(cv, i, t, W, H, panel) {
   const x = cv.getContext('2d'), sc = BG.data.scenes[i];
   /* Intro: the same art as the page's background, stretched to fill the screen (phone: left panel, as at the bottom) */
   if (window.GCSE_BORDERS && GCSE_BORDERS.D[i]) {
@@ -4869,7 +4869,7 @@ function bgPaint(cv, i, t, W, H) {
     ix.clearRect(0, 0, 320, 180);
     try { GCSE_BORDERS.D[i]((a, b, w, h, c) => { ix.fillStyle = c; ix.fillRect(a, b, w, h); }, t, 320, 180); } catch (e) {}
     x.imageSmoothingEnabled = false;
-    if (bgbDims().m === 'P') x.drawImage(bgIntroC, 0, 0, 80, 180, 0, 0, W, H);
+    if (panel || bgbDims().m === 'P') x.drawImage(bgIntroC, 0, 0, 80, 180, 0, 0, W, H);
     else x.drawImage(bgIntroC, 0, 0, 320, 180, 0, 0, W, H);
     return;
   }
@@ -4998,7 +4998,7 @@ function bgPickerRender() {
     BG.data.scenes.map((s, i) => {
       const lock = bgIsLocked(i), L = XP_LEVELS[i] || {xp:0};
       return '<button class="bgp-tile' + (i === cur ? ' sel' : '') + (lock ? ' lock' : '') + '" ' + (lock ? 'disabled aria-label="Locked. Reach level ' + (i + 1) + ' to unlock"' : 'onclick="bgPick(' + i + ')" aria-label="' + s.n + '"') +
-        ' style="background:' + (lock ? '' : s.sky) + '">' + (lock ? '' : '<canvas width="72" height="40" data-i="' + i + '" aria-hidden="true"></canvas>') + '<span class="bgp-l">' + (lock ? (bgBonusDef(i) ? '🔒 ' + bgBonusDef(i).how : '🔒 Level ' + (i + 1) + ' · ' + L.xp.toLocaleString() + ' XP') : (bgBonusDef(i) ? '★ ' : (i + 1) + ' · ') + s.n) + '</span></button>';
+        ' style="background:' + (lock ? '' : s.sky) + '">' + (lock ? '' : '<canvas width="72" height="160" data-i="' + i + '" aria-hidden="true"></canvas>') + '<span class="bgp-l">' + (lock ? (bgBonusDef(i) ? '🔒 ' + bgBonusDef(i).how : '🔒 Level ' + (i + 1) + ' · ' + L.xp.toLocaleString() + ' XP') : (bgBonusDef(i) ? '★ ' : (i + 1) + ' · ') + s.n) + '</span></button>';
     }).join('');
   const o = document.createElement('div');
   o.id = 'bg-pick'; o.className = 'bgp-back';
@@ -5006,7 +5006,7 @@ function bgPickerRender() {
   o.innerHTML = '<div class="bgp-card" role="dialog" aria-label="Background"><div class="bgp-h"><b>Background</b><button onclick="bgClose()" aria-label="Close">✕</button></div>' +
     '<div class="bgp-sub">Every level unlocks a new scene for the main menu. You have ' + (top + 1) + ' of ' + XP_LEVELS.length + ', plus bonus scenes for beating Mr Rodker and mastering each paper.</div><div class="bgp-grid">' + tiles + '</div></div>';
   document.body.appendChild(o);
-  o.querySelectorAll('canvas').forEach(c => bgPaint(c, +c.dataset.i, 2, 72, 40));
+  o.querySelectorAll('canvas').forEach(c => bgPaint(c, +c.dataset.i, 2, 72, 160, true));
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') bgClose(); });
 window.addEventListener('resize', () => { bgFit(); clearTimeout(BG.rz); BG.rz = setTimeout(() => { BG.bkey = ''; bgApply(); }, 200); });
