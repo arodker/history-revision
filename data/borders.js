@@ -394,20 +394,20 @@ r(0,WL,320,8,'#1f5a80');r(0,WL,320,1,'#5a9ac0');
 for(var w=0;w<40;w++){var wx=(w*29+t*2)%320;r(wx,WL+3+(w%3),6,1,'#4a86b0')}
 /* bubbles rise from where she went down */
 if(sinkU>0.5&&p<0.6)for(var bb=0;bb<6;bb++){var by4=WL-((t*2+bb*9)%14);r(sx-12+bb*5,by4,1,1,'rgba(230,245,255,.8)')}
-/* the camp floe, drifting, once she is gone */
+/* the camp floe, drifting, once she is gone: a larger floe, two tents and a flag, all inside the left panel */
 if(p>=0.56){
-  var cd=Math.round((p-0.56)*12);
-  floe(40+cd,114,40,7);
+  var cd=Math.round((p-0.56)*8);
+  floe(10+cd,114,64,8);
   var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
-  tent(48+cd,112,12,9);tent(62+cd,112,10,7);
-  r(70+cd,94,1,18,'#4a3a2a');var fl=(t%4<2)?0:1;r(71+cd,94,6+fl,4,'#c33');
+  tent(20+cd,110,16,11);tent(42+cd,110,14,9);
+  r(55+cd,94,1,16,'#4a3a2a');var fl=(t%4<2)?0:1;r(56+cd,94,6+fl,4,'#c33');
 }
-/* the lifeboat is lowered from the floe onto the sea, then pulls away to the edge of the left panel */
+/* the lifeboat is lowered from the camp onto the sea, then pulls clear to the right of the sinking site */
 if(p>=0.64){
-  var lx=Math.min(76,50+Math.round((p-0.64)*120)),ly=WL-3;
-  rr(lx,ly,10,3,'#2a1a0a');rr(lx,ly,10,1,'#e8e0cc');
-  pix(lx+5,ly-8,'#6b4a2a');pix(lx+5,ly-7,'#6b4a2a');
-  for(var j3=0;j3<6;j3++)rr(lx+6,ly-8+j3,6-j3,1,'#f4f0e6');
+  var lx=Math.min(60,30+Math.round((p-0.64)*200)),lyb=WL-4;
+  rr(lx,lyb,14,4,'#2a1a0a');rr(lx,lyb,14,1,'#e8e0cc');
+  for(var j4=0;j4<12;j4++)pix(lx+6,lyb-j4,'#6b4a2a');
+  for(var j3=0;j3<8;j3++)rr(lx+7,lyb-11+j3,8-j3,1,'#f4f0e6');
 }
 /* the bergs: in front of the hull, closing from either side, pressing in and holding */
 var berg=function(x,base,w,h){for(var j=0;j<h;j++){var f3=j/h;var hw=Math.max(1,Math.round((w/2)*(0.45+0.55*Math.sqrt(f3))));var y=base-h+j;
