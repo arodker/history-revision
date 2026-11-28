@@ -4897,7 +4897,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128B';
+  sc.src = 'data/borders.js?v=20261128C';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4962,6 +4962,9 @@ function bgbPaintTall(cv, i) {
   const x = cv.getContext('2d');
   x.imageSmoothingEnabled = false;
   x.clearRect(0, 0, 100, H);
+  // Fill the middle with this level's sky colour so the page does not show white between the top and bottom bands.
+  const sk = (BG.data && BG.data.scenes && BG.data.scenes[i]) ? BG.data.scenes[i].sky : '#f8f7f4';
+  x.fillStyle = sk; x.fillRect(0, 0, 100, H);
   x.drawImage(bgbTallC, 0, 0, 320, 60, 0, 0, 100, BAND);
   x.drawImage(bgbTallC, 0, 120, 320, 60, 0, H - BAND, 100, BAND);
   const P = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w, h); };
