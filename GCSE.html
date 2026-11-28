@@ -1399,12 +1399,6 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
         </div>
         <div id="fd-unit-breakdown" style="flex:1;font-size:.72rem;margin-top:.1rem"></div>
       </div>
-      <!-- Same course-position setting as the hub slider, so it can be changed without going back -->
-      <div class="up-card up-col" id="fd-up-card" style="margin-top:.9rem;padding:.7rem .9rem">
-        <div class="up-head" style="cursor:default"><span class="up-title">How much you have studied</span><span class="up-pos" id="fd-up-pos"></span></div>
-        <div style="position:relative;margin-top:.6rem"><input type="range" id="fd-up-range" min="1" max="15" step="1" value="15" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="How much you have studied" style="position:relative;width:100%"></div>
-        <div class="up-ticks" id="fd-up-ticks"></div>
-      </div>
     </div>
 
     <!-- Drill state -->
@@ -4601,6 +4595,9 @@ function hubRender2(p) {
     '<div class="hub-start-row"><button class="hub-start" style="background:' + col + '" onclick="hubGo(\'flip\')">📖 Flip and learn' + (hubSel.all ? '' : '<small>' + nSel + ' unit' + (nSel > 1 ? 's' : '') + '</small>') + '</button>' +
     '<button class="hub-start" style="background:' + col + ';position:relative" onclick="hubGo(\'fill\')">' + (gapTried() ? '' : '<span class="gap-new-pill">NEW</span>') + '🧩 Fill the gaps' + (hubSel.all ? '' : '<small>' + nSel + ' unit' + (nSel > 1 ? 's' : '') + '</small>') + '</button></div>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap">' + (pins ? '<button class="hub-link" onclick="goToPinnedReview()">📌 Review ' + pins + ' pinned (all papers)</button>' : '') + '<button class="hub-link" onclick="hubPrint()">🖨️ Print cards as PDF</button></div>';
+  /* study-progress slider at the bottom of the card; same setting and ids as the hub slider, so every copy stays in sync */
+  document.getElementById('hub-fc').insertAdjacentHTML('beforeend', '<div class="up-card up-col" id="fd-up-card" style="margin-top:.9rem;padding:.7rem .9rem"><div class="up-head" style="cursor:default"><span class="up-title">How much you have studied</span><span class="up-pos" id="fd-up-pos"></span></div><div style="position:relative;margin-top:.6rem"><input type="range" id="fd-up-range" min="1" max="15" step="1" value="' + uptoPos() + '" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="How much you have studied" style="position:relative;width:100%"></div><div class="up-ticks" id="fd-up-ticks"></div></div>');
+  uptoRender();
 }
 let hubSel = {paper:'', all:true, set:[]};
 function hubAll() { hubSel.all = true; hubSel.set = []; hubRender(); }
