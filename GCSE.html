@@ -4596,7 +4596,7 @@ function hubRender2(p) {
     '<button class="hub-start" style="background:' + col + ';position:relative" onclick="hubGo(\'fill\')">' + (gapTried() ? '' : '<span class="gap-new-pill">NEW</span>') + '🧩 Fill the gaps' + (hubSel.all ? '' : '<small>' + nSel + ' unit' + (nSel > 1 ? 's' : '') + '</small>') + '</button></div>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap">' + (pins ? '<button class="hub-link" onclick="goToPinnedReview()">📌 Review ' + pins + ' pinned (all papers)</button>' : '') + '<button class="hub-link" onclick="hubPrint()">🖨️ Print cards as PDF</button></div>';
   /* study-progress slider at the bottom of the card; same setting and ids as the hub slider, so every copy stays in sync */
-  document.getElementById('hub-fc').insertAdjacentHTML('beforeend', '<div class="up-card up-col" id="fd-up-card" style="margin-top:.9rem;padding:.7rem .9rem"><div class="up-head" style="cursor:default"><span class="up-title">How much you have studied</span><span class="up-pos" id="fd-up-pos"></span></div><div style="position:relative;margin-top:.6rem"><input type="range" id="fd-up-range" min="1" max="15" step="1" value="' + uptoPos() + '" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="How much you have studied" style="position:relative;width:100%"></div><div class="up-ticks" id="fd-up-ticks"></div></div>');
+  document.getElementById('hub-fc').insertAdjacentHTML('beforeend', '<div class="up-card up-col" id="fd-up-card" style="margin-top:.9rem;padding:.7rem .9rem"><div class="up-head" style="cursor:default"><span class="up-title">How much you have studied</span><span class="up-pos" id="fd-up-pos"></span></div><div style="position:relative;margin-top:.9rem"><div id="fd-up-mock" aria-hidden="true" style="position:absolute;top:-.85rem;bottom:0;width:0;border-left:1px dashed rgba(220,38,38,.55);pointer-events:none;z-index:1"><span style="position:absolute;top:0;right:4px;transform:translateY(-2px);font-size:.56rem;font-weight:500;color:rgba(220,38,38,.7);white-space:nowrap;line-height:1">Y11 mocks</span></div><input type="range" id="fd-up-range" min="1" max="15" step="1" value="' + uptoPos() + '" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="How much you have studied" style="position:relative;width:100%"></div><div class="up-ticks" id="fd-up-ticks"></div></div>');
   uptoRender();
 }
 let hubSel = {paper:'', all:true, set:[]};
@@ -4684,6 +4684,8 @@ function uptoRender() {
   if (pp) pp.textContent = uptoLabel(uptoPos());
   const mk = document.getElementById('up-mock');
   if (mk) mk.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
+  const fmk = document.getElementById('fd-up-mock');
+  if (fmk) fmk.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
   uptoPaint(uptoPos());
   ['up-ticks', 'pv-ticks', 'fd-up-ticks'].forEach(id => {
     const t = document.getElementById(id);
@@ -4718,6 +4720,8 @@ function uptoPreview(v) {
 function uptoSave(v) {
   localStorage.setItem(LS_UPTO, String(parseInt(v, 10)));
   uptoRender();
+  /* the flashcard card's unit list shows locks from the course position, so redraw it to unlock or lock units straight away */
+  if (document.getElementById('hub-fc') && typeof hubRender === 'function') { try { hubRender(); } catch (e) {} }
   if (typeof buildKPool === 'function' && currentPaper) buildKPool();
   try { const ps = document.getElementById('pv-setup'); if (ps && ps.style.display !== 'none' && typeof parentShowSetup === 'function' && !(PV && PV.midRound)) parentShowSetup(); } catch (e) {}
 }
