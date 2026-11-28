@@ -616,8 +616,9 @@ select.sel-p3{background:#E6F1FB;color:#185FA5;border-color:#378ADD}
 .fd-card-inner.slide-in { transform:translateX(0) !important; opacity:1; }
 .fd-card-inner.from-right { transform:translateX(110%); opacity:0; }
 .fd-card-inner.from-left  { transform:translateX(-110%); opacity:0; }
-.fd-front { display:block; background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem 1.5rem 1.5rem; border-left-width:4px; box-sizing:border-box; transition:background .25s; }
-.fd-back  { display:none; background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem 1.5rem 1.5rem; border-left-width:4px; box-sizing:border-box; }
+.fd-cardno { position:absolute; top:10px; right:14px; font-size:.7rem; font-weight:600; color:#bbb; pointer-events:none; }
+.fd-front { position:relative; display:block; background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem 1.5rem 1.5rem; border-left-width:4px; box-sizing:border-box; transition:background .25s; }
+.fd-back  { display:none; position:relative; background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem 1.5rem 1.5rem; border-left-width:4px; box-sizing:border-box; }
 .fd-card-inner.flipped .fd-front { display:none; }
 .fd-card-inner.flipped .fd-back  { display:block; }
 
@@ -1425,12 +1426,14 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
         <div class="fd-card-inner" id="fd-card-inner">
           <div class="fd-front" id="fd-front">
             <div class="fd-tag" id="fd-tag"></div>
+            <div class="fd-cardno" id="fd-no"></div>
             <div class="fd-question" id="fd-question"></div>
             <div class="fd-hint-chips" id="fd-hint-chips" style="display:none"></div>
             <div class="fd-tap-hint" id="fd-tap-hint">Tap to reveal answer</div>
           </div>
           <div class="fd-back" id="fd-back">
             <div class="fd-tag" id="fd-tag-back"></div>
+            <div class="fd-cardno" id="fd-no-back"></div>
             <ul class="fd-points" id="fd-points"></ul>
           </div>
           <div class="fd-stamp" id="fd-stamp" aria-hidden="true"></div>
@@ -3806,6 +3809,7 @@ function fdNext() {
   document.getElementById('fd-tag').textContent = tag;
   document.getElementById('fd-tag-back').className = 'fd-tag ' + (tagClasses[cardPaper] || '');
   document.getElementById('fd-tag-back').textContent = tag;
+  ['fd-no','fd-no-back'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = fdCurrent.no != null ? '#' + fdCurrent.no : ''; });
 
   // Show 📌 on cards that are outstanding (previously missed in an earlier session)
   const outstandingCheck = fdGetOutstanding();
