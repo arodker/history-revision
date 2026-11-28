@@ -4911,7 +4911,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128AH';
+  sc.src = 'data/borders.js?v=20261128AI';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4941,19 +4941,15 @@ function bgbPaintTall(cv, i) {
   const r = (a, b, w, h, c) => { sx.fillStyle = c; sx.fillRect(a, b, w, h); };
   try { GCSE_BORDERS.D[i](r, BG.bt, 320, 180); } catch (e) {}
   // Phone: a static scene pinned to the bottom of the screen. The menu scrolls over it; nothing is painted above it.
-  // the canvas covers the whole screen: the scene's sky above, and only the lower part of the art (about 45% of the screen) pinned at the bottom
-  const sk = (BG.data && BG.data.scenes && BG.data.scenes[i]) ? BG.data.scenes[i].sky : '#8cc2e6';
-  const fullPx = innerWidth * 225 / 100;
-  const showPx = Math.min(fullPx, innerHeight * 0.45);
-  const frac = showPx / fullPx;
-  const srcRows = Math.round(180 * frac), artH = Math.round(225 * frac);
-  const totalH = Math.round(innerHeight * 100 / innerWidth), skyH = Math.max(0, totalH - artH);
+  // the canvas covers the whole screen and holds the full scene, anchored to the bottom and static; the menu scrolls over it
+  const totalH = Math.max(1, Math.round(innerHeight * 100 / innerWidth));
   cv.width = 100; cv.height = totalH; cv.style.height = innerHeight + 'px';
   const x = cv.getContext('2d');
   x.imageSmoothingEnabled = false;
   x.clearRect(0, 0, 100, totalH);
+  const sk = (BG.data && BG.data.scenes && BG.data.scenes[i]) ? BG.data.scenes[i].sky : '#8cc2e6';
   x.fillStyle = sk; x.fillRect(0, 0, 100, totalH);
-  x.drawImage(bgbTallC, 0, 180 - srcRows, 80, srcRows, 0, skyH, 100, artH);
+  x.drawImage(bgbTallC, 0, 0, 80, 180, 0, totalH - 225, 100, 225);
 }
 function bgbTick() { if (document.hidden || !document.body.classList.contains('bg-on')) return; BG.bt++; bgbPaint(); }
 function bgbRender() {
