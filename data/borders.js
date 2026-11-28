@@ -284,17 +284,44 @@ r(304,122,4,8,'#6b3d1a');r(306,118,6,4,'#8a5a2a');
 for(var d=0;d<2;d++){var dx=256+d*18;r(dx,140,10,6,'#e8e8e8');r(dx+8,137,4,4,'#e8e8e8');r(dx+9,138,1,1,'#222');r(dx-2,146,2,4,'#e8e8e8');r(dx+8,146,2,4,'#e8e8e8')}
 ci(r,310,162,4,'#fff');ci(r,312,160,2,'#fff');r(309,163,2,2,'#222');r(313,165,3,1,'#c0392b');
 
-/* Endurance on the left panel: crushed by the ice, then sinks under the lead, then an ice camp (same timing as the intro) */
+/* Endurance on the left panel: crushed by the ice, the bow dips and she sinks under the lead, then an ice camp.
+   Drawn with the same outlined, banded hull and striped sails as the Viking longship. */
 var p=((t*2.4)%60)/60, bend=Math.min(1,p/0.4), sink=p<0.5?0:Math.min(1,(p-0.5)/0.3), s=Math.round(sink*26), sq=Math.round(bend*2);
+var tilt=sink*0.35;
+var pix=function(x,y,c){if(y>=0&&y<118)r(x,y,1,1,c)};
 var rr=function(x,y,w,h,c){var hh=Math.min(h,118-y);if(hh>0)r(x,y,w,hh,c)};
-r(0,120,14-sq,12,'#dcecf6'); r(0,120,14-sq,1,'#ffffff'); r(66+sq,116,14,16,'#dcecf6'); r(66+sq,116,14,1,'#ffffff');
-for(var x=16;x<64;x++){var u=(x-16)/48,bulge=Math.round(2*Math.sin(Math.PI*u)*(1+bend*2)),top=108+Math.round(u*3)-bulge+s;rr(x,top,1,8,'#16181c');rr(x,top,1,1,'#7a6a5a')}
-rr(28,84+s,1,26,'#4a3a2a'); rr(22,86+s,13,1,'#5a4a3a'); rr(23,88+s,11,8,'#d8d2c0'); rr(23,91+s,11,1,'#b8b0a0');
-rr(48,78+s,1,32,'#4a3a2a'); for(var y=80;y<104;y++){var w=Math.round((y-80)/24*8)+2;rr(49,y+s,w,1,'#d8d2c0')}
-r(6,118,68,10,'#0e2a44'); r(6,118,68,1,'#1a4a6a');
-r(6,118,68,1,'#dcecf6');
-if(sink>0.2){for(var k=0;k<4;k++)r(30+k*6+((t+k)%3),118-((t*2+k*3)%8),1,1,'#cfe9ff')}
-if(sink>=1){r(6,118,68,8,'#dcecf6')}
+var dy=function(x){return Math.round(tilt*(x-40))+s};
+var EH={rim:'#8a8478',h1:'#5e5a54',h2:'#4a4642',h3:'#3a3632',h4:'#2a2622',ol:'#15130f',a1:'#f4efe4',a2:'#c8c0b0',b1:'#e0dccf',b2:'#9a9488',sp:'#c9b890',ice:'#dcecf6',iw:'#ffffff',ic:'#9cc4dc'};
+/* ice floes pressing in from both sides */
+rr(0,120,14-sq,12,EH.ice); rr(0,120,14-sq,1,EH.iw); rr(66+sq,116,14,16,EH.ice); rr(66+sq,116,14,1,EH.iw);
+/* hull: outlined, banded from the rim down, pointed bow to the right, crushed amidships */
+for(var x=14;x<=66;x++){var u=(x-14)/52;var depth=Math.max(3,Math.round(9*Math.sqrt(Math.sin(Math.PI*u))));var crush=Math.round(bend*3*Math.sin(Math.PI*u));var top=104+dy(x)-crush;
+  pix(x,top-1,EH.ol);
+  for(var k=0;k<depth;k++){pix(x,top+k,k==0?EH.rim:k<3?EH.h1:k<6?EH.h2:k<8?EH.h3:EH.h4)}
+  pix(x,top+depth,EH.ol);
+}
+/* bulwark rail and split planks as the ice closes */
+if(bend>0.4){for(var k4=0;k4<4;k4++){var cx=22+k4*11;pix(cx,108+dy(cx),EH.ol);pix(cx,109+dy(cx),EH.ol)}}
+/* masts with yards and striped sails, outlined like the longship */
+var mast=function(mx,top,h,sailW,sailTop){var base=top+dy(mx);
+  for(var k=0;k<h;k++){pix(mx-1,base-h+k,EH.ol);pix(mx,base-h+k,EH.sp);pix(mx+1,base-h+k,EH.ol)}
+  var sx=mx-(sailW>>1), sy=base-sailTop, sh=14;
+  for(var j=0;j<sh;j++)for(var i=0;i<sailW;i++){var c=((i>>2)%2)?EH.a1:EH.b1;if(i>=sailW-2)c=((i>>2)%2)?EH.a2:EH.b2;if(j==0||j==sh-1||i==0||i==sailW-1)c=EH.ol;pix(sx+i,sy+j,c)}
+  for(var q=sx-2;q<sx+sailW+2;q++)pix(q,sy-1,EH.sp);
+};
+mast(26,104,30,12,24);
+mast(46,104,38,9,30);
+mast(60,104,22,6,16);
+/* rigging from the mastheads to the bow and stern */
+if(sink<0.7){ln(r,26,104+dy(26)-30,66,104+dy(66),EH.sp);ln(r,46,104+dy(46)-38,14,104+dy(14)-4,EH.sp);ln(r,60,104+dy(60)-22,66,104+dy(66),EH.sp)}
+/* lead of dark water with ripples, matching the longship's wave colours */
+rr(6,118,68,10,'#0e2a44'); rr(6,118,68,1,'#2f78c4');
+for(var rp=0;rp<6;rp++)rr(8+rp*11+((t+rp)%3),121+(rp%2)*3,4,1,'#2f78c4');
+rr(6,118,68,1,'#dff0ff');
+/* bubbles at the bow as it dips, then rising bubbles */
+if(sink>0.15){for(var k2=0;k2<5;k2++)pix(56+k2*2,118-((t*2+k2*3)%6),'#cfe9ff')}
+if(sink>0.2){for(var k3=0;k3<4;k3++)pix(30+k3*6+((t+k3)%3),118-((t*2+k3*3)%8),'#cfe9ff')}
+if(sink>=1){rr(6,118,68,8,'#dcecf6')}
 if(p>=0.78){for(var k2=0;k2<6;k2++){var hw=k2;r(17-hw,110+k2,hw*2+1,1,'#c9b890')} r(60,108,10,10,'#e8dcc0')}
 };
 D[17]=function(r,t){
