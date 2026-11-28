@@ -408,23 +408,54 @@ r(304,144,8,10,'#eee');r(304,144,8,2,'#c0392b');
 for(var k=0;k<3;k++)ci(r,246+k*26,172,1,'#222');
 };
 D[20]=function(r,t){
-r(0,0,320,180,'#1a1210');
-for(var y=0;y<60;y++){r(0,y,320,1,y<30?'#1c1412':'#2a1a14')}
-for(var k=0;k<14;k++)r((k*29)%320,6+(k*7)%30,1,1,'#fff');
+/* night sky with a red glow from the fire, stars */
+for(var y=0;y<120;y++){var f=y/120;r(0,y,320,1,f<0.5?'#140e10':(f<0.8?'#24161a':'#3a1e18'))}
+for(var k=0;k<22;k++)r((k*29+7)%320,4+(k*11)%34,1,1,(k%4)?'#ffffff':'#c8c0d8');
+/* street with cobbles and a fire reflection */
 r(0,150,320,30,'#2a2624');
-/* left: west wing with columns, windows and flames over the roof */
-r(0,84,80,66,'#8a7f70'); r(0,80,80,5,'#6a6058');
-for(var x=4;x<80;x+=9)r(x,94,3,54,'#b5aa98');
-for(var y2=98;y2<146;y2+=24)for(var x2=6;x2<76;x2+=12)r(x2,y2,6,10,((t+x2+y2)%5<3)?'#ff7a2a':'#3a2a20');
-for(var k2=0;k2<8;k2++){var fh=8+((t+k2*3)%6)*3;r(6+k2*9,80-fh,4,fh,'#ff7a2a');r(7+k2*9,80-fh+2,2,fh-3,'#ffe060')}
-for(var k3=0;k3<4;k3++){var sy=60-((t*2+k3*11)%40);ci(r,20+k3*16,sy,3+(k3%2),'rgba(60,55,55,.5)')}
-/* right: the dome with fire inside and smoke from the top */
+for(var cy=152;cy<180;cy+=5)for(var cx=((cy>>2)%2)*4;cx<320;cx+=8)r(cx,cy,7,4,(cx+cy)%3?'#3a3430':'#34302c');
+r(0,150,320,1,'#4a4440');
+/* left panel: west wing */
+r(0,84,80,66,'#8a7f70');
+for(var by=86;by<150;by+=8)for(var bx=((by>>3)%2)*5;bx<80;bx+=10)r(bx,by,9,1,'#7a6f60');
+r(0,80,80,5,'#6a6058'); r(0,79,80,1,'#9a9080');
+/* pediment over the centre bay */
+for(var py=60;py<80;py++){var pw=Math.round((py-60)*0.6);r(40-pw,py,pw*2,1,'#8a7f70');r(40-pw,py,1,1,'#a09484')}
+r(33,70,14,1,'#6a6058');
+for(var x=4;x<80;x+=9){r(x,94,3,54,'#b5aa98');r(x-1,93,5,2,'#d0c6b4');r(x-1,147,5,2,'#d0c6b4')}
+/* window bays: frame, glowing glass with broken panes */
+for(var y2=98;y2<146;y2+=24)for(var x2=6;x2<76;x2+=12){
+  r(x2-1,y2-1,8,12,'#3a342e');
+  var lit=((t+x2+y2)%5<3);
+  r(x2,y2,6,10,lit?'#ff7a2a':'#2a1e18');
+  if(lit){r(x2+1,y2+1,4,4,'#ffd060');r(x2+2,y2+6,2,3,'#c84a1a')}
+  if((x2+y2)%3===0)r(x2+4,y2+7,2,1,'#2a1e18');
+}
+/* left flames: three layers per tongue, moving */
+for(var k2=0;k2<8;k2++){var fh=8+((t+k2*3)%6)*3,fx=5+k2*9;
+  r(fx,80-fh,5,fh,'#c8401a');r(fx+1,80-fh+1,3,fh-2,'#ff7a2a');r(fx+2,80-fh+3,1,fh-6,'#ffe060');
+  r(fx+1,80-fh-2,2,2,'#ffd060');}
+/* sparks rising from the fire */
+for(var k3=0;k3<6;k3++){var sy=76-((t*3+k3*13)%44);r(8+k3*12+((t+k3)%3),sy,1,1,'#ffb040')}
+/* smoke, two layers */
+for(var k4=0;k4<4;k4++){var sy2=60-((t*2+k4*11)%40);ci(r,18+k4*17,sy2,3+(k4%2),'rgba(70,64,62,.5)')}
+for(var k5=0;k5<3;k5++){var sy3=44-((t+k5*15)%30);ci(r,30+k5*18,sy3,5,'rgba(50,46,44,.35)')}
+/* right panel: the dome with ribs, lantern and fire inside */
 r(240,88,80,62,'#8a7f70'); r(240,84,80,5,'#6a6058');
-for(var y3=62;y3<88;y3++){var hw=Math.round(Math.sqrt(26*26-(88-y3)*(88-y3)));r(280-hw,y3,hw*2,1,'#9a9080')}
-r(276,50,8,14,'#7a7068');
-for(var y4=96;y4<144;y4+=24)for(var x4=248;x4<316;x4+=12)r(x4,y4,6,10,((t+x4+y4)%4<2)?'#ff7a2a':'#3a2a20');
-for(var k4=0;k4<6;k4++){var fh2=6+((t+k4*2)%5)*4;r(262+k4*7,62-fh2,4,fh2,'#ff7a2a');r(263+k4*7,62-fh2+2,2,fh2-3,'#ffe060')}
-for(var k5=0;k5<4;k5++){var sy2=40-((t*2+k5*9)%34);ci(r,272+k5*12,sy2,4,'rgba(60,55,55,.45)')}
+for(var y3=62;y3<88;y3++){var hw=Math.round(Math.sqrt(26*26-(88-y3)*(88-y3)));r(280-hw,y3,hw*2,1,'#9a9080');r(280-hw,y3,1,1,'#b0a494');r(280+hw-1,y3,1,1,'#6a6058')}
+for(var rb=-20;rb<=20;rb+=5)r(280+rb,64,1,22,'#7a7068');
+r(268,60,24,3,'#c0b8a8');
+r(276,50,8,14,'#7a7068'); r(274,48,12,3,'#c0b8a8'); r(279,44,2,5,'#6a6058');
+for(var x4=248;x4<316;x4+=12)for(var y4=96;y4<144;y4+=24){
+  r(x4-1,y4-1,8,12,'#3a342e');
+  r(x4,y4,6,10,((t+x4+y4)%4<2)?'#ff7a2a':'#2a1e18');
+  if(((t+x4+y4)%4<2))r(x4+1,y4+1,4,4,'#ffd060');
+}
+/* fire inside the dome opening */
+for(var k6=0;k6<7;k6++){var fh2=6+((t+k6*2)%5)*4,fx2=264+k6*6;
+  r(fx2,62-fh2,4,fh2,'#c8401a');r(fx2+1,62-fh2+1,2,fh2-2,'#ff7a2a');r(fx2+1,62-fh2+3,1,fh2-5,'#ffe060')}
+for(var k7=0;k7<4;k7++){var sy4=40-((t*2+k7*9)%34);ci(r,270+k7*12,sy4,4,'rgba(60,55,55,.45)')}
+/* glow on the street */
 r(0,140,320,40,'rgba(255,120,40,.10)');
 }
 })();
