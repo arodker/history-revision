@@ -665,10 +665,27 @@ r(19,8+(t%2),5,2,'#c0392b');r(20,8+(t%2),3,1,'#e8c030');
 /* heavy ice ridge pressing on the bow */
 /* spreading cracks in the ice */
 line(r,22,35,12,39,'#2a4a6a');line(r,44,35,56,39,'#2a4a6a');
-/* falling snow */
-for(var k3=0;k3<4;k3++){var sx=(k3*17+t*2)%64;r(sx,(t*2+k3*9)%26,1,1,'#ffffff')}
+/* sled with supply bags, on the ice to the right */
+r(45,33,14,1,'#8a6a40');r(46,33,1,2,'#8a6a40');r(57,33,1,2,'#8a6a40');
+r(47,28,11,5,'#6b3d1a');r(47,28,11,1,'#8a5a30');r(49,30,7,1,'#4a2a10');
+r(48,25,4,3,'#c9b890');r(53,24,4,4,'#c9b890');r(48,25,4,1,'#e8dcc0');r(53,24,4,1,'#e8dcc0');
+r(56,26,1,6,'#4a2a10');r(56,25,3,1,'#c0392b');
+/* lifeboat, dragged onto the floe on the left */
+r(1,30,13,1,'#2a4a6a');r(0,31,15,3,'#3a5a7a');r(0,31,15,1,'#5a7a9a');r(2,34,11,1,'#1a2a3a');
+r(0,31,2,2,'#2a4a6a');r(13,30,2,1,'#2a4a6a');r(3,31,9,1,'#c0392b');
+r(7,26,1,5,'#4a2a10');line(r,7,26,12,31,'#4a2a10');
+/* penguins waddling on the ice in front of the ship */
+function peng(px,py,face){r(px,py,2,1,'#111');r(px,py+1,2,2,'#111');r(px+1,py+1,1,2,'#eee');
+  r(px+(face?2:-1),py,1,1,'#f5a030');r(px,py+3,1,1,'#f5a030');r(px+1,py+3,1,1,'#f5a030')}
+var wd=(t%4<2)?0:1;
+peng(24+wd,31,1);peng(31,33-wd,1);peng(39+wd,32,0);
+peng(50-((t/3|0)%6),35,0);
+
+
 };
-S[16].x=function(g,t){var r=g.r;var x0=((t*2)%80)-10;r(x0,20,6,1,'#ffffff');r(x0+12,21,3,1,'#ffffff')};
+S[16].x=function(g,t){var r=g.r;
+r(0,8,64,30,'rgba(220,235,250,.12)');for(var k=0;k<60;k++){var sx=((k*11)+t*4)%72-4,sy=((k*7)+t*3)%38;r(sx,sy,4,1,'rgba(240,248,255,.95)');r(sx-1,sy+1,2,1,'rgba(240,248,255,.7)');r(sx-2,sy+2,1,1,'rgba(240,248,255,.4)')}
+};
 
 /* 17 Spanish Armada */
 S[17].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
