@@ -77,6 +77,18 @@ var wl=function(ox){
   cyp(ox+2,158,40);cyp(ox+77,158,34);
   r(ox+6,172,68,4,'#b8ab8a');for(var j2=0;j2<68;j2+=9)r(ox+6+j2,172,1,4,'#8e8266');
   r(ox+14,168,1,1,'#f0e08a');r(ox+41,166,1,1,'#e8a0b0');r(ox+63,169,1,1,'#f0e08a');
+  /* life on the road: a donkey pulling a loaded cart, and a traveller with a staff, both walking the path */
+  var stp=Math.round(t/3)%2;
+  var cxp=ox+((t*0.5)%120)-24;
+  var wheel=function(wx){ci(r,wx,170,3,'#3a2a1a');ci(r,wx,170,2,'#8a6a40');for(var sp=0;sp<4;sp++){var sa=t*0.4+sp*Math.PI/2;r(wx+Math.round(Math.cos(sa)*2),170+Math.round(Math.sin(sa)*2),1,1,'#3a2a1a')}};
+  r(cxp-14,163,8,5,'#9a8a7a');r(cxp-17,160,4,4,'#9a8a7a');r(cxp-18,159,2,2,'#7a6a5a');r(cxp-16,159,1,1,'#3a2a1a');
+  r(cxp-13,168,1,5-stp,'#6a5a4a');r(cxp-10,168,1,5+stp,'#6a5a4a');r(cxp-6,168,1,5-stp,'#6a5a4a');r(cxp-3,168,1,5+stp,'#6a5a4a');
+  ln(r,cxp-6,164,cxp-14,166,'#5a3a1a');
+  r(cxp-5,159,14,5,'#8a5a2a');r(cxp-5,159,14,1,'#c09060');r(cxp-3,155,5,4,'#d8c890');r(cxp+4,155,4,4,'#c8b480');
+  wheel(cxp+1);wheel(cxp+8);
+  var px=ox+((t*0.35+30)%130)-25;var ws=Math.round(t/2)%2;
+  ci(r,px,160,2,'#e8b890');r(px-2,158,4,2,'#5a3a20');r(px-2,162,4,6,'#7a4a2a');r(px-2,162,1,6,'#5a3a20');
+  r(px-2,168,1,4+ws,'#3a2a20');r(px+1,168,1,4-ws,'#3a2a20');ln(r,px+4,157,px+4,173,'#6b4a2a');r(px+3,157,2,2,'#b8a880');
 };
 wl(0);wl(240);
 };
