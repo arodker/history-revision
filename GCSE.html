@@ -3005,7 +3005,7 @@ function renderQ() {
     const others = shuffle(DATES.filter(d => d.paper === currentPaper && d.event !== item.event)).slice(0, 3).map(d => d.event);
     const opts = shuffle([item.event, ...others]);
     const optsHtml = opts.map((o, i) => {
-      const formatted = o.replace(/^([^—–-]+)(—|–|-)/, '<strong>$1</strong>$2');
+      const formatted = /[—–-]/.test(o) ? o.replace(/^([^—–-]+)(—|–|-)/, '<strong>$1</strong>$2') : '<strong>' + o + '</strong>';
       return `<button class="opt" id="opt${i}" data-val="${esc(o)}" data-correct="${esc(item.event)}" onclick="checkAns(this)">${formatted}</button>`;
     }).join('');
     answerHtml = `<div class="opts">${optsHtml}</div><div class="quiz-fb" id="qfb"></div>`;
@@ -3058,7 +3058,7 @@ function renderHistoricalQ() {
     const others = hist.otherOpts || [];
     const allOpts = hist.allOpts || [item.event, ...others];
     const optsHtml = allOpts.map(o => {
-      const formatted = o.replace(/^([^—–-]+)(—|–|-)/, '<strong>$1</strong>$2');
+      const formatted = /[—–-]/.test(o) ? o.replace(/^([^—–-]+)(—|–|-)/, '<strong>$1</strong>$2') : '<strong>' + o + '</strong>';
       let cls = 'opt';
       if (o === item.event) cls += ' show-c';
       if (!hist.wasCorrect && o === hist.chosen) cls += ' wrong';
