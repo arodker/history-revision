@@ -1416,6 +1416,7 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
       <div id="fd-fill" style="display:none">
         <div class="ff-card" id="ff-card" onclick="ffGo()">
           <div class="fd-tag" id="ff-tag"></div>
+          <div class="fd-cardno" id="ff-no"></div>
           <div class="fd-question" id="ff-q"></div><div class="ff-intro-hint" id="ff-intro-hint"><div class="ff-bar"><i></i></div>Read the question. Tap to start</div>
           <div id="ff-sents"></div>
           <div id="ff-input"></div>
@@ -3385,6 +3386,7 @@ function ffRender() {
   const tag = document.getElementById('ff-tag');
   tag.className = 'fd-tag ' + (tagClasses[cp] || '');
   tag.textContent = (paperNames[cp] || cp) + ' · ' + fdCurrent.unit;
+  const ffNo = document.getElementById('ff-no'); if (ffNo) ffNo.textContent = fdCurrent.no != null ? '#' + fdCurrent.no : '';
   const isOut = fdGetOutstanding().includes(fdKey(fdCurrent));
   document.getElementById('ff-q').textContent = (isOut ? '📌 ' : '') + fdCurrent.front;
   document.getElementById('ff-card').style.borderLeftColor = stripeColours[cp] || '#888';
