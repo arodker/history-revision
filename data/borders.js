@@ -50,7 +50,7 @@ var wl=function(ox){
  /* aqueduct: a water channel on top, carried on arches with dark voids */
  r(ox,44,80,8,'#c9bca2');r(ox,44,80,1,'#5a4a38');
  r(ox,47,80,4,'#2f78c4');
- for(var x=0;x<80;x++){if(((x+t)%6)===0)r(ox+x,47,2,1,'#9fd4f5')}
+ for(var x=0;x<80;x++){if((((x-t)%6)+6)%6===0)r(ox+x,47,2,1,'#9fd4f5')}
  r(ox,51,80,1,'#1a4a7a');r(ox,52,80,1,'#5a4a38');
  for(var k=0;k<4;k++){var bx0=ox+k*20;
    r(bx0+6,58,14,96,'#3a4a5a');
@@ -58,6 +58,8 @@ var wl=function(ox){
    r(bx0+6,58,1,96,'#5a4a38');r(bx0+19,58,1,96,'#5a4a38');
    r(bx0,52,6,102,'#b9a88a');r(bx0+4,52,2,102,'#8e7e62');r(bx0,52,6,1,'#e6dac0');
  }
+ /* water spills down through each arch from the channel, in falling drops */
+ for(var k2=0;k2<4;k2++){var dxw=ox+k2*20+12;for(var j=0;j<3;j++){var dyw=52+((t*3+j*34+k2*11)%96);r(dxw,dyw,1,3,'#9fd4f5')}}
  /* the arches open on to the valley floor */
  r(ox,150,80,4,'#4e5e2a');r(ox,154,80,26,'#5a6a30');r(ox,154,80,1,'#7a8a40');
  for(var g=0;g<80;g+=7){r(ox+g,156+(g%3),2,1,'#7a8a40');r(ox+g+3,160,1,1,'#4a5a24')}
