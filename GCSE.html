@@ -2770,6 +2770,12 @@ function examStructuresRender() {
   if (!box || !btn) return;
   const info = P[currentPaper], c = EX_COL[currentPaper], data = (EX_SLIDES[currentPaper] || []).map(exSlideData);
   btn.textContent = '\u{1F4CB} Structures for ' + info.label.split(' – ')[0];
+  /* the button takes this paper's colour, with a glow, and is narrower than the full column */
+  const pc = PAPER_COL[currentPaper] || '#888';
+  btn.style.width = 'auto'; btn.style.display = 'block'; btn.style.margin = '0 auto .6rem'; btn.style.padding = '10px 22px';
+  btn.style.border = '2px solid ' + pc;
+  btn.style.background = 'color-mix(in srgb,' + pc + ' 14%,var(--card))';
+  btn.style.boxShadow = '0 0 0 1px ' + pc + ', 0 0 14px 2px ' + pc + '88';
   const lab = 'font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em';
   const slides = data.map(d => {
     const items = d.steps.map((x, n) => '<div style="display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;font-size:.84rem;line-height:1.4"><span style="flex-shrink:0;width:1.25rem;height:1.25rem;border-radius:50%;background:' + c[0] + ';color:' + c[1] + ';font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:.05rem">' + (n + 1) + '</span><span>' + x + '</span></div>').join('');
