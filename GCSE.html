@@ -6314,14 +6314,20 @@ function bossFinalIntro() {
   const g = ARC.g, B = BOSSES[BOSSES.length - 1];
   g.phase = 'intro';
   arcFrame('<div class="bf"><div class="bf-warn">FINAL BOSS</div><div class="bf-em">' + B[1] + '</div></div>', '');
+  /* Mr Rodker keeps the original final-boss intro: a black screen with the name dropping in, then he enters the box */
+  const blk = document.createElement('div');
+  blk.className = 'bf-black';
+  blk.innerHTML = '<div class="bf-warn">FINAL BOSS</div><div class="bf-em">' + B[1] + '</div><div class="bf-name">' + B[0] + '</div>';
+  document.body.appendChild(blk);
+  setTimeout(() => { blk.classList.add('bf-out'); setTimeout(() => blk.remove(), 450); }, 2500);
   clearTimeout(ARC.t);
   ARC.t = setTimeout(() => {
     if (ARC.g !== g) return;
     bossNext();
-    const bb = document.querySelector('.boss-box');
-    bossSpot(B, 'Final boss', BOSS_TAUNTS[BOSSES.length - 1][0]);
+    const em = document.getElementById('boss-em'), bb = document.querySelector('.boss-box');
+    if (em) em.classList.add('boss-enter');
     if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Fight!'; bb.appendChild(d); }
-  }, 1600); /* long enough for the warning and the boss to drop in */
+  }, 2800);
 }
 function bossAdvance() {
   const g = ARC.g;
