@@ -676,15 +676,17 @@ if(sink>0.2){for(var k4=0;k4<4;k4++){r(24+k4*4+((t+k4)%3),26-((t*2+k4*3)%8),1,1,
 /* ice bridges across the crack once the ship is gone */
 if(sink>=1){r(16,27,32,6,'#dcecf6');r(20,30,24,1,'#b8dbec');r(18,32,30,1,'#8ab8d0')}
 line(r,22,35,12,39,'#2a4a6a');line(r,44,35,56,39,'#2a4a6a');
-/* sled with supply bags, on the ice to the right */
-r(45,33,14,1,'#8a6a40');r(46,33,1,2,'#8a6a40');r(57,33,1,2,'#8a6a40');
-r(47,28,11,5,'#6b3d1a');r(47,28,11,1,'#8a5a30');r(49,30,7,1,'#4a2a10');
-r(48,25,4,3,'#c9b890');r(53,24,4,4,'#c9b890');r(48,25,4,1,'#e8dcc0');r(53,24,4,1,'#e8dcc0');
-r(56,26,1,6,'#4a2a10');r(56,25,3,1,'#c0392b');
-/* lifeboat, dragged onto the floe on the left */
-r(1,30,13,1,'#2a4a6a');r(0,31,15,3,'#3a5a7a');r(0,31,15,1,'#5a7a9a');r(2,34,11,1,'#1a2a3a');
-r(0,31,2,2,'#2a4a6a');r(13,30,2,1,'#2a4a6a');r(3,31,9,1,'#c0392b');
-r(7,26,1,5,'#4a2a10');line(r,7,26,12,31,'#4a2a10');
+/* camp on the ice after the ship has gone (from the sinking onwards) */
+if(p>=0.78){
+  var tent=function(x,y,w,h,c){var cx=x+w/2;for(var k=0;k<h;k++){var hw=Math.round(k*(w/2)/h);r(cx-hw,y+k,hw*2+1,1,c)}
+    r(cx-1,y+h-3,2,3,'#3a2a1a');r(cx-hw,y+h-1+0,1,1,c)};
+  tent(38,23,9,7,'#c9b890');
+  tent(49,24,8,6,'#e8dcc0');
+  tent(14,24,8,6,'#c9b890');
+  r(53,17,1,8,'#4a2a10');r(54,17,4,2,'#c0392b');r(55,17,2,1,'#f5c542');
+  r(44,30,2,1,'#f5a030');if(t%2)r(44,29,1,1,'#ffd060');
+  r(19,30,4,1,'#333');r(20,29,1,1,'#f5a030');
+}
 /* penguins waddling on the ice in front of the ship */
 function peng(px,py,face){r(px,py,2,1,'#111');r(px,py+1,2,2,'#111');r(px+1,py+1,1,2,'#eee');
   r(px+(face?2:-1),py,1,1,'#f5a030');r(px,py+3,1,1,'#f5a030');r(px+1,py+3,1,1,'#f5a030')}
