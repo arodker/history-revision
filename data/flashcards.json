@@ -6701,12 +6701,12 @@
    },
    {
     "p": 3,
-    "gap": "1536",
+    "gap": "Act of Succession",
     "alt": [],
     "d": [
-     "1533",
-     "1539",
-     "1547"
+     "Act of Supremacy",
+     "Act of Uniformity",
+     "Act of Settlement"
     ]
    }
   ]
@@ -6951,22 +6951,22 @@
    },
    {
     "p": 1,
-    "gap": "1534",
+    "gap": "Henry VIII",
     "alt": [],
     "d": [
-     "1529",
-     "1536",
-     "1547"
+     "Edward VI",
+     "Mary I",
+     "Elizabeth I"
     ]
    },
    {
     "p": 2,
-    "gap": "284 Protestants",
+    "gap": "fled to Europe",
     "alt": [],
     "d": [
-     "28 Protestants",
-     "2,840 Protestants",
-     "84 Protestants"
+     "were executed",
+     "stayed in England",
+     "joined the Catholics"
     ]
    }
   ]
@@ -7102,7 +7102,7 @@
   "front": "Why did Puritans dislike the Religious Settlement?",
   "p1": "Objected to Catholic elements retained in the settlement: images, vestments, church hierarchy.",
   "p2": "Disliked the vague wording of the Book of Common Prayer — it left too much room for Catholic interpretation of the Eucharist.",
-  "p3": "Wanted a more thoroughly Protestant settlement — direct line to God without priestly hierarchy.",
+  "p3": "Wanted a more thoroughly Protestant settlement, with no priestly hierarchy between people and God.",
   "hints": [
    "vestments",
    "Eucharist",
@@ -7111,7 +7111,7 @@
   "s": [
    "Objected to Catholic elements retained in the settlement: images, vestments, church hierarchy.",
    "Disliked the vague wording of the Book of Common Prayer — it left too much room for Catholic interpretation of the Eucharist.",
-   "Wanted a more thoroughly Protestant settlement — direct line to God without priestly hierarchy."
+   "Wanted a more thoroughly Protestant settlement, with no priestly hierarchy between people and God."
   ],
   "fill": [
    {
@@ -7268,12 +7268,12 @@
    },
    {
     "p": 1,
-    "gap": "1559–60",
+    "gap": "Puritans",
     "alt": [],
     "d": [
-     "1558–59",
-     "1562–63",
-     "1566–67"
+     "Catholics",
+     "Jesuits",
+     "Lutherans"
     ]
    }
   ]
@@ -7283,18 +7283,18 @@
   "paper": "p2b",
   "unit": "Unit 1 – Queen & Religion",
   "front": "What was the Vestment Controversy?",
-  "p1": "1566: Archbishop Parker's Advertisements ordered all priests to wear the plain white surplice.",
-  "p2": "37 London ministers refused to comply → suspended from their roles.",
-  "p3": "Most priests complied under pressure → Puritan win was partial; vestments kept.",
+  "p1": "1566: Archbishop Parker ordered all priests to wear the plain white surplice.",
+  "p2": "Some Puritan ministers in London refused to comply and were suspended.",
+  "p3": "Most priests complied under pressure, so vestments were kept.",
   "hints": [
    "1566",
    "37",
    "complied"
   ],
   "s": [
-   "1566: Archbishop Parker's Advertisements ordered all priests to wear the plain white surplice.",
-   "37 London ministers refused to comply → suspended from their roles.",
-   "Most priests complied under pressure → Puritan win was partial; vestments kept."
+   "1566: Archbishop Parker ordered all priests to wear the plain white surplice.",
+   "Some Puritan ministers in London refused to comply and were suspended.",
+   "Most priests complied under pressure, so vestments were kept."
   ],
   "fill": [
    {
@@ -7319,32 +7319,12 @@
    },
    {
     "p": 3,
-    "gap": "partial",
+    "gap": "complied",
     "alt": [],
     "d": [
-     "total",
-     "complete",
-     "no"
-    ]
-   },
-   {
-    "p": 1,
-    "gap": "Archbishop Parker",
-    "alt": [],
-    "d": [
-     "Archbishop Grindal",
-     "Archbishop Whitgift",
-     "Archbishop Cranmer"
-    ]
-   },
-   {
-    "p": 2,
-    "gap": "37 London ministers",
-    "alt": [],
-    "d": [
-     "3 London ministers",
-     "370 London ministers",
-     "17 London ministers"
+     "refused",
+     "rebelled",
+     "fled"
     ]
    }
   ]
@@ -7431,12 +7411,12 @@
   "fill": [
    {
     "p": 1,
-    "gap": "rightful heir",
+    "gap": "illegitimacy",
     "alt": [],
     "d": [
-     "lawful regent",
-     "legitimate queen",
-     "future consort"
+     "Protestantism",
+     "Catholic faith",
+     "Spanish support"
     ]
    },
    {
@@ -7715,22 +7695,12 @@
    },
    {
     "p": 1,
-    "gap": "Pope Pius V",
+    "gap": "1570",
     "alt": [],
     "d": [
-     "Pope Paul III",
-     "Pope Gregory XIII",
-     "Pope Clement VII"
-    ]
-   },
-   {
-    "p": 2,
-    "gap": "1571",
-    "alt": [],
-    "d": [
-     "1569",
-     "1575",
-     "1585"
+     "1568",
+     "1572",
+     "1575"
     ]
    }
   ]
@@ -7963,12 +7933,12 @@
    },
    {
     "p": 3,
-    "gap": "Fotheringhay",
+    "gap": "death warrant",
     "alt": [],
     "d": [
-     "Tower of London",
-     "Hampton Court",
-     "Windsor"
+     "arrest order",
+     "pardon",
+     "trial verdict"
     ]
    },
    {
@@ -8111,7 +8081,7 @@
   "unit": "Unit 2 – Challenges 1569–88",
   "front": "What did Dudley do in the Netherlands?",
   "p1": "Robert Dudley, Earl of Leicester, led English army — accepted title of Governor-General of the Netherlands against Elizabeth's wishes.",
-  "p2": "Lacked enough men, money or supplies to defeat Parma's superior force. Only managed to slow Parma's progress.",
+  "p2": "Lacked enough men, money or supplies to defeat Parma's superior force. Only managed to slow Spanish progress.",
   "p3": "Key success: prevented Parma capturing Ostend → Parma's troops could not board the Armada.",
   "hints": [
    "Governor-General",
@@ -8120,7 +8090,7 @@
   ],
   "s": [
    "Robert Dudley, Earl of Leicester, led English army — accepted title of Governor-General of the Netherlands against Elizabeth's wishes.",
-   "Lacked enough men, money or supplies to defeat Parma's superior force. Only managed to slow Parma's progress.",
+   "Lacked enough men, money or supplies to defeat Parma's superior force. Only managed to slow Spanish progress.",
    "Key success: prevented Parma capturing Ostend → Parma's troops could not board the Armada."
   ],
   "fill": [
@@ -8136,12 +8106,12 @@
    },
    {
     "p": 2,
-    "gap": "superior force",
+    "gap": "Parma",
     "alt": [],
     "d": [
-     "smaller force",
-     "mercenary force",
-     "naval force"
+     "Alba",
+     "Medina Sidonia",
+     "Philip II"
     ]
    },
    {
@@ -8215,16 +8185,6 @@
      "6 months",
      "2 years",
      "3 years"
-    ]
-   },
-   {
-    "p": 3,
-    "gap": "£140,000",
-    "alt": [],
-    "d": [
-     "£14,000",
-     "£400,000",
-     "£1,400,000"
     ]
    }
   ]
@@ -8534,12 +8494,12 @@
    },
    {
     "p": 1,
-    "gap": "55",
+    "gap": "heart and stomach",
     "alt": [],
     "d": [
-     "35",
-     "45",
-     "65"
+     "heart and mind",
+     "sword and shield",
+     "hand and voice"
     ]
    }
   ]
@@ -8687,12 +8647,12 @@
   "fill": [
    {
     "p": 1,
-    "gap": "hawking",
+    "gap": "Hunting",
     "alt": [],
     "d": [
-     "archery",
      "bowls",
-     "jousting"
+     "jousting",
+     "bear-baiting"
     ]
    },
    {
@@ -8778,12 +8738,12 @@
    },
    {
     "p": 3,
-    "gap": "1572",
+    "gap": "approved",
     "alt": [],
     "d": [
-     "1562",
-     "1582",
-     "1592"
+     "banned",
+     "funded",
+     "printed"
     ]
    }
   ]
@@ -9002,12 +8962,12 @@
    },
    {
     "p": 2,
-    "gap": "idleness",
+    "gap": "Puritans",
     "alt": [],
     "d": [
-     "wealth",
-     "poverty",
-     "gambling"
+     "Catholics",
+     "Jesuits",
+     "Quakers"
     ]
    },
    {
@@ -9022,12 +8982,12 @@
    },
    {
     "p": 1,
-    "gap": "harshly",
+    "gap": "Undeserving",
     "alt": [],
     "d": [
-     "kindly",
-     "fairly",
-     "gently"
+     "Vagrant",
+     "Sick",
+     "Rogue"
     ]
    }
   ]
@@ -9126,12 +9086,12 @@
    },
    {
     "p": 2,
-    "gap": "latitude",
+    "gap": "Astrolabe",
     "alt": [],
     "d": [
-     "longitude",
-     "speed",
-     "depth"
+     "Quadrant",
+     "Compass",
+     "Log line"
     ]
    },
    {
@@ -9142,16 +9102,6 @@
      "galleys",
      "longships",
      "caravels"
-    ]
-   },
-   {
-    "p": 1,
-    "gap": "1569",
-    "alt": [],
-    "d": [
-     "1559",
-     "1579",
-     "1588"
     ]
    }
   ]
@@ -9250,12 +9200,12 @@
    },
    {
     "p": 2,
-    "gap": "circumnavigate the globe",
+    "gap": "£400,000",
     "alt": [],
     "d": [
-     "cross the Atlantic",
-     "reach the Pacific",
-     "find the North-West Passage"
+     "£40,000",
+     "£4,000",
+     "£4 million"
     ]
    },
    {
@@ -9269,16 +9219,6 @@
     ]
    },
    {
-    "p": 1,
-    "gap": "1577–80",
-    "alt": [],
-    "d": [
-     "1567–70",
-     "1585–88",
-     "1572–75"
-    ]
-   },
-   {
     "p": 3,
     "gap": "Golden Hind",
     "alt": [],
@@ -9286,6 +9226,16 @@
      "Pelican",
      "Revenge",
      "Ark Royal"
+    ]
+   },
+   {
+    "p": 1,
+    "gap": "South America",
+    "alt": [],
+    "d": [
+     "North America",
+     "Africa",
+     "India"
     ]
    }
   ]
@@ -9356,7 +9306,7 @@
   "paper": "p2b",
   "unit": "Unit 3 – Elizabethan Society",
   "front": "What happened at Roanoke Island?",
-  "p1": "1585: The Tiger hit a reef, destroying food supplies → colonists immediately dependent on the Algonquian.",
+  "p1": "1585: The Tiger hit a reef, destroying food supplies → colonists immediately dependent on the Natives.",
   "p2": "Relations deteriorated as disease spread to natives (invisible bullets); Lane massacred Wingina's village and decapitated him. Colony abandoned.",
   "p3": "1587 (second colony): new settlers arrived too late to plant crops; Attacked by native forces; Armada prevented supply ships; Colony disappeared.",
   "hints": [
@@ -9365,7 +9315,7 @@
    "disappeared"
   ],
   "s": [
-   "1585: The Tiger hit a reef, destroying food supplies → colonists immediately dependent on the Algonquian.",
+   "1585: The Tiger hit a reef, destroying food supplies → colonists immediately dependent on the Natives.",
    "Relations deteriorated as disease spread to natives (invisible bullets); Lane massacred Wingina's village and decapitated him. Colony abandoned.",
    "1587 (second colony): new settlers arrived too late to plant crops; Attacked by native forces; Armada prevented supply ships; Colony disappeared."
   ],
@@ -9404,12 +9354,22 @@
    },
    {
     "p": 1,
-    "gap": "Algonquian",
+    "gap": "Natives",
     "alt": [],
     "d": [
-     "Powhatan",
-     "Iroquois",
-     "Cherokee"
+     "Spanish",
+     "Portuguese",
+     "French"
+    ]
+   },
+   {
+    "p": 1,
+    "gap": "Tiger",
+    "alt": [],
+    "d": [
+     "Golden Hind",
+     "Ark Royal",
+     "Pelican"
     ]
    }
   ]
