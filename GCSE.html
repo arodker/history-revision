@@ -4897,7 +4897,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128u';
+  sc.src = 'data/borders.js?v=20261128v';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4928,14 +4928,13 @@ function bgbPaintTall(cv, i) {
   const r = (a, b, w, h, c) => { sx.fillStyle = c; sx.fillRect(a, b, w, h); };
   try { GCSE_BORDERS.D[i](r, BG.bt, 320, 180); } catch (e) {}
   // SP: sky spacer above the art, so the scene starts below the menu and scrolls into view.
-  const SP = 170, H = 450 + SP;
+  const SP = 170, H = 225 + SP;
   cv.width = 100; cv.height = H; cv.style.height = (innerWidth * H / 100) + 'px';
   const x = cv.getContext('2d');
   x.imageSmoothingEnabled = false;
   x.clearRect(0, 0, 100, H);
   x.drawImage(bgbTallC, 0, 0, 80, 1, 0, 0, 100, SP);
   x.drawImage(bgbTallC, 0, 0, 80, 180, 0, SP, 100, 225);
-  x.drawImage(bgbTallC, 240, 0, 80, 180, 0, SP + 225, 100, 225);
   // Cover only the menu: from the top of the page down to the bottom of the active screen.
   const scr = document.querySelector('.screen.active');
   const menuBottom = scr ? scr.getBoundingClientRect().bottom + window.scrollY + 16 : 0;
