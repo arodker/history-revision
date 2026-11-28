@@ -361,21 +361,36 @@ var h=6+(t%3)*2;r(29,34-h,6,h,'#e8501a');r(31,36-h,2,h-2,'#f5c542');r(27,37-h+(t
 r(30+((t*3)%8)-4,24-((t*2)%14),1,1,'#f5c542');r(34-((t*2)%6),22-(t%3)*2,1,1,'#f5c542');
 };
 
-/* 1 Roman wall */
+/* 1 Roman wall: legionaries marching along the walkway of Hadrian's Wall */
 S[1].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
 sun(g,50,9,4,'#fff0b0','#ffe2a0');
 for(var x=0;x<64;x++){var h=6+Math.round(3*Math.sin(x/7));r(x,24-h,1,h+16,'#c9a07a')}
-for(var x=0;x<64;x++){var h2=3+Math.round(2*Math.sin(x/5+1));r(x,25-h2,1,h2+15,'#b8906a')}
-brick(r,0,22,64,16,'#8a8070','#6e665a');
-for(var x=0;x<64;x+=4)r(x,18,2,4,'#7a7060');
-r(7,10,14,28,'#8a8070');r(7,10,2,28,'#9a9080');r(19,10,2,28,'#6e665a');
-for(var i=0;i<5;i++)r(7+i*3,7,2,3,'#8a8070');
-r(12,14,4,6,'#3a3026');r(13,13,2,1,'#3a3026');r(11,22,6,1,'#6e665a');
-r(12,30,6,8,'#3a3026');r(13,28,4,2,'#3a3026');
-r(44,6,1,32,'#4a3320');
-r(45+(t%2),6,8,7,'#b22');r(45+(t%2),6,8,1,'#c33');r(49+(t%2),8,2,2,'#f5c542');r(49+(t%2),10,2,1,'#f5c542');
-ci(26,23,2,'#b22');ci(26,23,1,'#f5c542');ci(36,23,2,'#b22');ci(36,23,1,'#f5c542');
-r(0,35,64,5,'#c9b890');r(0,35,64,1,'#e0d0a8');for(var x=0;x<64;x+=6)r(x+(x%5),37,2,1,'#a89a70');
+for(var x2=0;x2<64;x2++){var h2=3+Math.round(2*Math.sin(x2/5+1));r(x2,25-h2,1,h2+15,'#b8906a')}
+/* the wall: stone face with courses of masonry and a walkway on top */
+brick(r,0,22,64,18,'#8a8070','#6e665a');
+r(0,20,64,3,'#a09888');r(0,20,64,1,'#c0b8a8');
+r(0,19,64,1,'#6e665a');
+for(var x3=0;x3<64;x3+=3)r(x3,19,1,1,'#c0b8a8');
+/* milecastle turret */
+r(44,10,8,16,'#8a8070');r(44,10,1,16,'#9a9080');r(51,10,1,16,'#6e665a');
+r(45,24,5,4,'#3a3026');r(46,22,3,2,'#3a3026');
+r(43,9,10,1,'#a09888');
+/* soldiers marching east along the walkway, shields on arm, stepping */
+function legion(px,py,step){
+  r(px,py-6,2,2,'#e8b890');r(px,py-7,2,1,'#8a8a92');
+  r(px,py-4,2,3,'#b22');r(px+2,py-4,1,3,'#c9a03a');
+  r(px-1,py-3,1,2,'#c33');
+  var a=step?1:0;r(px+(a?0:0),py-1,1,2,'#3a2a20');r(px+1-a,py-1,1,2,'#3a2a20');
+  r(px+2,py-1,0,0,'#000');
+}
+var st=t%2;
+for(var k=0;k<4;k++){var mx=((t*1+k*17)%80)-8;legion(mx,27,st^(k%2))}
+/* standard bearer with a crest on a pole */
+var sb=((t+7)%80)-6;r(sb+1,11,1,14,'#4a3320');r(sb,11,3,2,'#c9a03a');r(sb,13,3,3,'#b22');
+legion(sb,27,st);
+/* the ground in front of the wall: road, grass tufts and shadow */
+r(0,35,64,5,'#c9b890');r(0,35,64,1,'#e0d0a8');for(var x4=0;x4<64;x4+=6)r(x4+(x4%5),37,2,1,'#a89a70');
+r(0,27,64,1,'#5a5040');
 };
 
 /* 2 Scriptorium */
