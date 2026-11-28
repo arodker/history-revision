@@ -874,7 +874,7 @@ body.bg-full #bg-scene{opacity:1}
 #bg-border{position:fixed;z-index:-1;pointer-events:none;display:none;opacity:1;transition:opacity .7s ease}
 body.bg-on #bg-border{display:block}
 body.bg-full #bg-border{opacity:0}
-@media (max-width:899px){body.bg-on{box-sizing:border-box;padding-left:17vw!important;padding-right:17vw!important}}
+@media (max-width:899px){body.bg-on{box-sizing:border-box;padding-left:13vw!important;padding-right:13vw!important}}
 @media (min-width:900px){body.bg-on{box-sizing:border-box;padding-left:30vw!important;padding-right:30vw!important}}
 body.bg-intro .screen.active{opacity:0;pointer-events:none}
 .screen.active{transition:opacity .7s ease}
@@ -4873,7 +4873,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128k';
+  sc.src = 'data/borders.js?v=20261128l';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4893,7 +4893,7 @@ function bgbPaint() {
   if (d.m === 'D') try { GCSE_BORDERS.D[i](r, BG.bt, d.W, d.H); } catch (e) {}
   if (d.m === 'D') { x.clearRect(81, 0, d.W - 162, d.H); return; }
   // Phone: draw the 7-unit side strip at 2x width so there is room for moving objects.
-  const SW = 14, sc = bgbSide || (bgbSide = document.createElement('canvas'));
+  const SW = 10, sc = bgbSide || (bgbSide = document.createElement('canvas'));
   sc.width = d.W; sc.height = d.H;
   const sx = sc.getContext('2d'); sx.imageSmoothingEnabled = false;
   const sr = (a, b, w, h, c) => { sx.fillStyle = c; sx.fillRect(a, b, w, h); };
