@@ -1198,12 +1198,12 @@
    },
    {
     "p": 3,
-    "gap": "Sturmabteilung",
+    "gap": "intimidated",
     "alt": [],
     "d": [
-     "Schutzstaffel",
-     "Hitlerjugend",
-     "Freikorps"
+     "rewarded",
+     "disarmed",
+     "trained"
     ]
    },
    {
@@ -2332,12 +2332,12 @@
    },
    {
     "p": 2,
-    "gap": "Concordat",
+    "gap": "Pope",
     "alt": [],
     "d": [
-     "Armistice",
-     "Edict",
-     "Charter"
+     "Bishop",
+     "Cardinal",
+     "Chancellor"
     ]
    },
    {
