@@ -196,38 +196,43 @@ var wcx=274;for(var yy=14;yy<62;yy++){var hw=yy<30?Math.round(Math.sqrt(Math.max
 for(var k=0;k<14;k++){var rxw=wcx-15+((k*7+t*3)%30);var ryw=14+((k*13+t*5)%48);r(rxw,ryw,1,3,'#e8f4ff')}
 r(wcx,14,1,48,'#6b5f4c');r(wcx-16,30,32,1,'#6b5f4c');r(wcx-20,62,40,3,'#8a7a62');r(wcx-20,65,40,1,'#5a4a38');glow(r,wcx,40,12,5,'190,215,235')};
 D[12]=function(r,t){
-// night sky, both panels
-var sky=['#070a16','#0a0f1f','#0d1426','#101a30','#14203a','#18264a','#1b2c52','#1f3258','#243a60','#2a4168','#33496f','#3d5378','#4a5d82','#5a6b8c','#6c7a96','#7f8ba0','#939ba9','#a8aeb4'];
-for(var k=0;k<18;k++){r(0,k*10,80,10,sky[k]);r(240,k*10,80,10,sky[k])}
-for(var i=0;i<16;i++){if((t+i)%5<3){var sx=(i*37)%76,sy=(i*23)%60;r(sx,sy,1,1,'#fff');r(240+sx,sy,1,1,'#fff')}}
-// death strip and ground
-r(0,140,80,8,'#9a8f78');r(240,140,80,8,'#9a8f78');
-r(0,148,80,32,'#2b2b2e');r(240,148,80,32,'#2b2b2e');
-for(var x=0;x<80;x+=8){r(x+((x>>3)%2)*2,152+((x>>3)%3)*5,6,1,'#3c3c40');r(240+x+((x>>3)%2)*2,152+((x>>3)%3)*5,6,1,'#3c3c40')}
-// wall, both panels
-function wall(x0){
-  for(var x=0;x<80;x+=16){r(x0+x,40,16,100,'#8d8d88');r(x0+x,40,16,3,'#b5b5ad');r(x0+x,40,1,100,'#6c6c68');r(x0+x+15,40,1,100,'#6c6c68')}
-  for(var y=65;y<140;y+=25)r(x0,y,80,1,'#6c6c68');
+function ell(x,y,rx,ry,c){for(var dy=-ry;dy<=ry;dy++){var w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));if(w>0)r(x-w,y+dy,2*w,1,c)}}
+// LEFT PANEL: mushroom cloud, the flash repeats every 24 ticks
+var f=t%24, cy=122;
+r(0,0,80,100,'#1b0f08');
+var hz=['#2a1608','#3a1e0a','#4e2a0e','#653612','#7e4416','#96541c'];
+for(var k=0;k<6;k++)r(0,100+k*10,80,10,hz[k]);
+if(f<2)r(0,0,80,180,f?'#fff3c0':'#ffffff');
+for(var x=0;x<80;x+=6){var h=6+((x*5)%11);r(x,152-h,5,h+28,'#0a0604')}
+r(0,152,80,28,'#0a0604');
+if(f>=2){
+  var g=Math.min(1,(f-2)/6), R=Math.round(6+22*g);
+  if(f<12){var rr=(f-2)*5+6;for(var a=0;a<24;a++){var ax=40+Math.round(rr*Math.cos(a*Math.PI/12)),ay=112+Math.round(rr*0.35*Math.sin(a*Math.PI/12));r(ax,ay,2,1,'rgba(255,230,170,.7)')}}
+  var hgt=Math.min(70,(f-4)*7);
+  for(var y=cy-hgt;y<cy&&hgt>0;y++){var w=5+Math.round(((y-(cy-hgt))/hgt)*5);r(40-(w>>1),y,w,1,'#8a5a34')}
+  ell(40,cy,R,Math.round(R*0.9),'#c2441a');ell(40,cy,Math.round(R*0.8),Math.round(R*0.72),'#ff7a1a');
+  ell(40,cy,Math.round(R*0.55),Math.round(R*0.48),'#ffd23a');ell(40,cy,Math.round(R*0.25),Math.round(R*0.2),'#fff6c8');
+  if(hgt>=40){var capY=cy-hgt-6,cr=Math.round(14+8*g);ell(40,capY,cr,Math.round(cr*0.45),'#7a4a2a');ell(40,capY+2,cr-3,Math.max(1,Math.round(cr*0.3)),'#a8703e')}
 }
-wall(0);wall(240);
-// breach on left panel with light behind
-r(16,62,32,78,'#3a3420');
-var gl=(t%2)?'#ffe9a0':'#fff3c4';
-r(20,70,24,70,'#ffd870');r(22,76,20,62,gl);r(26,84,12,50,'#fff8d8');
-for(var k=0;k<6;k++){var p=(t*2+k*9)%30;r(20+(k*7)%24,62-p,2,2,'rgba(230,220,190,'+(1-p/30).toFixed(2)+')')}
-// slabs fallen at the foot of the breach
-r(4,126,14,14,'#8d8d88');r(4,126,14,2,'#b5b5ad');
-r(44,128,16,12,'#8d8d88');r(44,128,16,2,'#b5b5ad');
-// figures on top of the wall
-for(var f=0;f<4;f++){var fx=18+f*7,fy=56+(f%2)*3,sw=(t+f)%2;
-  r(fx,fy,4,10,'#0a0a0a');r(fx+1,fy-3,2,3,'#0a0a0a');r(fx+4,fy+1+sw,1,5,'#0a0a0a');
-  if(f===1){r(fx+4,fy-1,3,1,'#0a0a0a');r(fx+6,fy-2,1,3,'#0a0a0a')}}
-// watchtower on right panel
-r(248,20,20,40,'#4a4a48');r(246,16,24,4,'#2e2e2e');r(254,30,8,5,(t%2)?'#ffd870':'#c9a030');r(254,44,8,4,'#2e2e2e');
-// second, smaller breach on the right panel
-r(264,96,20,44,'#3a3420');r(267,104,14,36,(t%2)?'#ffe9a0':'#fff3c4');
+// RIGHT PANEL: the Berlin Wall, night, 9 November 1989
+var sky=['#070a16','#0a0f1f','#0d1426','#101a30','#14203a','#18264a','#1b2c52','#1f3258','#243a60','#2a4168','#33496f','#3d5378','#4a5d82','#5a6b8c','#6c7a96','#7f8ba0','#939ba9','#a8aeb4'];
+for(var k2=0;k2<18;k2++)r(240,k2*10,80,10,sky[k2]);
+for(var i=0;i<12;i++){if((t+i)%5<3){r(240+(i*37)%76,(i*23)%60,1,1,'#fff')}}
+r(240,140,80,8,'#c9c4b0');r(240,148,80,32,'#3a3a3c');
+for(var sx=240;sx<320;sx+=16){
+  r(sx+1,52,14,88,'#bdbdb5');r(sx+1,48,14,4,'#d8d8d0');r(sx,49,1,2,'#8a8a82');r(sx+15,49,1,2,'#8a8a82');
+  r(sx,52,1,88,'#8a8a82');
+}
+// graffiti patches on the slabs
+r(250,80,10,14,'#d6342c');r(266,104,8,10,'#f2c230');r(282,68,12,8,'#2a6fb8');r(300,118,10,12,'#2ea58a');r(258,70,6,2,'#fff');
+// breach with light, and people on top
+r(262,90,22,50,'#3a3420');
+r(265,96,16,44,(t%2)?'#ffe9a0':'#fff3c4');
+for(var p=0;p<3;p++){var px=266+p*6,py=80,wv=(t+p)%2;r(px,py,3,8,'#0a0a0a');r(px,py-3,3,3,'#0a0a0a');r(px+2,py-5-wv,1,3,'#0a0a0a')}
+// watchtower
+r(300,6,22,3,'#2e2e2e');r(302,8,18,10,'#4b4b48');r(304,11,14,3,(t%2)?'#ffd870':'#c9a030');r(306,18,10,40,'#9a9a92');
 // Trabant crossing the death strip
-var cx=80-((t*3)%110);
+var cx=320-((t*3)%110);
 r(cx,154,22,8,'#4b1d1d');r(cx+4,162,4,4,'#111');r(cx+14,162,4,4,'#111');r(cx+6,150,10,4,'#3a1414');
 r(cx+22,155,2,2,'#fff6c0');r(cx+24,155,10,3,'rgba(255,246,192,.22)');
 };
