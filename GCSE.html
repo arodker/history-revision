@@ -225,20 +225,20 @@ function structNewShow() {
 }
 setTimeout(structNewShow, 1600);
 function bgNewClose() {
-  try { localStorage.setItem('gcse_bg_new', '1'); } catch (e) {}
+  try { localStorage.setItem('gcse_bg_banner', '1'); } catch (e) {}
   const n = document.getElementById('bg-new'); if (n) n.remove();
 }
+function bgNewGo() { bgNewClose(); const b = document.getElementById('set-btn'); if (b) b.click(); }
+/* Backgrounds are off by default, so a one-time banner (not a blocking pop-up) points people to Settings */
 function bgNewShow() {
   try {
-    if (localStorage.getItem('gcse_bg_new') || !localStorage.getItem('gcse_tour_done') || !document.getElementById('s-pick').classList.contains('active') || document.getElementById('bg-new') || document.getElementById('gap-new') || document.getElementById('struct-new')) return;
-    const n = document.createElement('div'); n.id = 'bg-new';
-    n.style.cssText = 'position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:1rem';
-    n.innerHTML = '<div style="background:var(--card);border:1px solid var(--border2);border-radius:16px;max-width:340px;width:100%;padding:1.3rem 1.2rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)">' +
-      '<div style="display:inline-block;background:#E6F1FB;color:#0C447C;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.15rem .6rem;border-radius:99px;margin-bottom:.6rem">NEW</div>' +
-      '<div style="font-size:1.15rem;font-weight:800;margin-bottom:.4rem">Animated backgrounds</div>' +
-      '<div style="font-size:.88rem;opacity:.8;line-height:1.45;margin-bottom:1rem">Every level you reach unlocks a new scene for the main menu, from a Stone Age cave to a galaxy. Choose yours in <b>Settings (⚙️) &gt; Background</b>.</div>' +
-      '<button onclick="bgNewClose()" style="font-weight:700;font-size:.95rem;padding:.6rem 1.4rem;border-radius:10px;border:none;background:#378ADD;color:#fff;cursor:pointer;font-family:inherit">Got it</button></div>';
-    n.addEventListener('click', e => { if (e.target === n) bgNewClose(); });
+    if (localStorage.getItem('gcse_bg_banner') || !localStorage.getItem('gcse_tour_done') || !document.getElementById('s-pick').classList.contains('active') || document.getElementById('bg-new')) return;
+    if (document.getElementById('gap-new') || document.getElementById('struct-new')) { setTimeout(bgNewShow, 1500); return; }
+    const n = document.createElement('div'); n.id = 'bg-new'; n.setAttribute('role', 'status');
+    n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:900;width:min(92vw,440px);box-sizing:border-box;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:.7rem .8rem .7rem 1rem;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap';
+    n.innerHTML = '<span style="flex:1 1 200px;line-height:1.4">🎨 <b>New: try themed backgrounds.</b> Choose one in Settings (⚙️ top right).</span>' +
+      '<button type="button" onclick="bgNewGo()" style="font:inherit;font-weight:600;padding:.35rem .8rem;border-radius:8px;border:1px solid var(--border2);background:var(--card);color:var(--text);cursor:pointer">Open Settings</button>' +
+      '<button type="button" onclick="bgNewClose()" aria-label="Dismiss" style="font:inherit;padding:.3rem .5rem;border:none;background:none;color:var(--muted);cursor:pointer">✕</button>';
     document.body.appendChild(n);
   } catch (e) {}
 }
@@ -4870,8 +4870,8 @@ function bgChoice() { try { return localStorage.getItem(LS_BG); } catch (e) { re
 function bgTop() { return xpLevelIdx(xpLoad().total); }
 function bgIndex() {
   const c = bgChoice(), top = bgTop();
-  if (c === 'off') return -1;
-  let n = c === null ? top : parseInt(c, 10);
+  if (c === 'off' || c === null) return -1;
+  let n = parseInt(c, 10);
   if (isNaN(n) || n < 0 || (n > top && !bgBonusOn(n))) n = top;
   return n;
 }
