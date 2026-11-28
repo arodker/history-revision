@@ -230,7 +230,7 @@ r(x+4,y-14,1,14,'#6b4a2a');r(x+12,y-18,1,18,'#6b4a2a');r(x+20,y-12,1,12,'#6b4a2a
 for(var k=0;k<3;k++){var sx=x+4+[0,8,16][k];r(sx-3,y-12,7,8,'#e8e0cc');r(sx-2,y-4,5,1,'#c9bfa8')}
 r(x+12,y-17,6,3,'#c0392b');r(x+14,y-16,2,1,'#e8c030');}
 function berg(r,x,y,w,h){for(var k=0;k<h;k++){var hw=Math.round(w/2*(1-Math.abs(k-h/2)/(h/2)*0.6));r(x+w/2-hw,y+k,hw*2,1,k<h/3?'#ffffff':'#c8e6f6')}}
-S[16]={n:'Antarctic',sky:'#0b1a2e',d:function(g,t){var r=g.r,f=g.f,A=g.A,ci=g.ci;
+S[16]={n:'Shackleton',sky:'#0b1a2e',d:function(g,t){var r=g.r,f=g.f,A=g.A,ci=g.ci;
 f(0,16,'#0a1830');for(var k=0;k<5;k++){var y=2+k*2;r(0,y,64,1,'rgba(90,220,160,.'+(3+k)+')')}
 for(var x=0;x<64;x+=2){var yy=3+Math.round(Math.sin((x+t*2)/6)*2)+(x%8?0:1);r(x,yy,2,1,'#5ee0a0')}
 r(0,16,64,2,'#1a3a58');
@@ -593,7 +593,7 @@ var mm=t*Math.PI/3;for(var s2=1;s2<14;s2++)r(32+Math.round(Math.sin(mm)*s2),18-M
 r(24,34,16,2,'#334');r(26,35,12,1,'#223');r(29,33,6,1,'#445');
 };
 
-/* 16 Antarctic (Endurance crushed in pack ice) */
+/* 16 Shackleton (Endurance crushed in pack ice) */
 S[16].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
 /* 60-tick loop: crushed by ice (0 to 0.4), sinks under the lead (0.5 to 0.8), then the lead refreezes and the cycle restarts */
 var p=((t*2.4)%60)/60;

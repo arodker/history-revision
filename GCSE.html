@@ -4825,7 +4825,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') xpCloseLevel
 // ANIMATED BACKGROUNDS (one scene per level, shown behind the main menu)
 // ═══════════════════════════════════════════
 const LS_BG = 'gcse_bg';
-const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock','Antarctic (Shackleton)','Spanish Armada','Cold War','Windrush arrival','Weimar Berlin'];
+const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock','Shackleton','Spanish Armada','Cold War','Windrush arrival','Weimar Berlin'];
 // Bonus backgrounds (indices 16+). Each unlocks by a badge id.
 const BG_BONUS = [
   {i:16, id:'shackleton', how:'Beat Mr Rodker'},
@@ -4882,7 +4882,7 @@ function bgLoad(cb) {
   if (BG.loading) return;
   BG.loading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/scenes.js?v=20261128s';
+  sc.src = 'data/scenes.js?v=20261128t';
   sc.onload = () => { BG.data = {scenes: window.GCSE_SCENES}; const q = BG.q; BG.q = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.loading = false; };
   document.head.appendChild(sc);
@@ -6374,7 +6374,7 @@ const BADGES = [
   {id:'examready', e:'📝', n:'Exam ready', h:'Finish a timed exam question before the clock runs out', c:['#E6F1FB','#378ADD']},
   {id:'traveller', e:'🕰️', n:'Time traveller', h:'Get 15 flashcards right in each of the four papers in one day', c:['#EEEDFE','#7F77DD']},
   {id:'ice', e:'❄️', n:'Ice cold', h:'Defeat Mr Rodker on your last heart', c:['#E6F1FB','#378ADD']},
-  {id:'shackleton', e:'🧭', n:'Endurance', h:'Defeat Mr Rodker. Unlocks the Antarctic background.', c:['#E6F1FB','#185FA5']},
+  {id:'shackleton', e:'🧭', n:'Endurance', h:'Defeat Mr Rodker. Unlocks the Shackleton background.', c:['#E6F1FB','#185FA5']},
   {id:'armada', e:'⛵', n:'Armada', h:'Master every Paper 2B flashcard. Unlocks the Spanish Armada background.', c:['#E1F5EE','#0F6E56']},
   {id:'coldwar', e:'🛰️', n:'Cold warrior', h:'Master every Paper 2A flashcard. Unlocks the Cold War background.', c:['#FBEAF0','#993556']},
   {id:'windrush', e:'🚢', n:'Windrush', h:'Master every Paper 1 flashcard. Unlocks the Windrush background.', c:['#FAEEDA','#854F0B']},
