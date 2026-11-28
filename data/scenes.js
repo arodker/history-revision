@@ -651,7 +651,7 @@ r(24,34,16,2,'#334');r(26,35,12,1,'#223');r(29,33,6,1,'#445');
 /* 16 Antarctic (Endurance crushed in pack ice) */
 S[16].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
 /* 60-tick loop: crushed by ice (0 to 0.4), sinks under the lead (0.5 to 0.8), then the lead refreezes and the cycle restarts */
-var p=(t%60)/60;
+var p=((t*2.4)%60)/60;
 var bend=Math.min(1,p/0.4);
 var sink=p<0.5?0:Math.min(1,(p-0.5)/0.3);
 var s=Math.round(sink*24);
