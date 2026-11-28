@@ -342,80 +342,74 @@ function st(r,n,seed,c){for(var i=0;i<n;i++){var x=(i*seed)%320,y=(i*(seed/2|0)+
 function ridge(r,x0,x1,base,amp,c,seed){for(var x=x0;x<x1;x++){var h=Math.round(amp*(0.5+0.5*Math.sin(x/seed))+amp*0.3*Math.sin(x/(seed*0.37)));r(x,base-h,1,h,c)}}
 function aurora(r,t,y0,amp){var cs=['#3ad08a','#5ae0b0','#2ab0a0','#7a6ae0'];for(var k=0;k<4;k++){for(var x=0;x<320;x+=2){if(x>80&&x<240)continue;var yy=y0+k*6+Math.round(Math.sin((x+t*4+k*50)/18)*amp);r(x,yy,2,4,cs[k]);r(x,yy+4,2,2,'rgba(60,200,160,.25)')}}}
 D[16]=function(r,t){
+/* Shackleton: over one 300-tick cycle the Endurance sails in, is caught between two icebergs, is crushed and sinks.
+   Her camp then stands on a floe, drifts, and a lifeboat is launched from the camp and sails away. */
+var p=(t%300)/300;
+var lerp=function(a,b,u){return a+(b-a)*Math.max(0,Math.min(1,u))};
+var floe=function(x,y,w,h){r(x-1,y-1,w+2,h+2,'#5a7a92');r(x,y,w,h,'#dcecf6');r(x,y,w,1,'#ffffff');r(x+1,y+h-1,Math.max(0,w-2),1,'#8fb4cc')};
 for(var y=0;y<120;y++){var f=y/120;var c=f<0.5?'#0a1a30':(f<0.8?'#0e2a44':'#17405a');r(0,y,320,1,c)}
 st(r,70,97,'#fff');st(r,30,53,'#9ac8e0');
 aurora(r,t,14,3);
-// distant ridge
 ridge(r,0,320,116,18,'#1c3a58',9);ridge(r,0,320,116,10,'#26486a',6);
-/* icebergs on the horizon, outlined and shaded: a sunlit face and a blue shadow side */
 var berg=function(x,base,w,h){for(var j=0;j<h;j++){var f=j/h;var hw=Math.max(1,Math.round((w/2)*(0.45+0.55*Math.sqrt(f))));var y=base-h+j;
   r(x-hw,y,hw*2,1,j<2?'#ffffff':(j<h*0.6?'#e4f2fa':'#b8d6e8'));r(x-hw-1,y,1,1,'#5a7a92');r(x+hw,y,1,1,'#5a7a92');if(hw>2)r(x+hw-2,y,2,1,'#8fb4cc')}
   r(x-(w/2|0)-1,base,w+2,1,'#5a7a92')};
-berg(72,116,16,14);berg(246,116,22,18);berg(296,116,14,11);
-// ice plain
+/* two icebergs close in from either side and pin the ship; the distant ones stay on the right */
+var rbx=p<0.12?120:lerp(120,70,(p-0.12)/0.08);
+var lbx=p<0.12?-40:lerp(-40,-8,(p-0.12)/0.08);
+berg(lbx,116,28,26);berg(rbx,116,28,26);berg(296,116,14,11);
+/* ice plain */
 for(var y=116;y<180;y++){var f=(y-116)/64;r(0,y,320,1,f<0.5?'#dcecf6':'#c4dcec')}
-for(var i=0;i<26;i++){var sx=(i*31)%320,sy=118+(i*7)%56;r(sx,sy,10+(i%5)*2,1,'#a8c8dc');r(sx+3,sy+2,6,1,'#f4fbff')}
-// right: expedition camp, sledge and dogs
-r(252,130,40,4,'#3a2a1a');r(254,134,36,2,'#2a1a0a');
-ln(r,256,126,268,104,'#c8c0a8');ln(r,268,104,288,104,'#c8c0a8');ln(r,288,104,284,126,'#c8c0a8');
-for(var y=104;y<126;y++){var hw=Math.round((y-104)*0.45);r(272-hw,y,hw*2+1,1,y<112?'#dcd6c4':'#b8b2a0')}
-r(271,96,2,10,'#6b4a2a');r(272,94,8,4,'#c0392b');
-r(282,118,16,10,'#8a5a2a');r(282,118,16,1,'#c9a030');r(288,120,4,4,'#c9a030');
-r(304,122,4,8,'#6b3d1a');r(306,118,6,4,'#8a5a2a');
-for(var d=0;d<2;d++){var dx=256+d*18;r(dx,140,10,6,'#e8e8e8');r(dx+8,137,4,4,'#e8e8e8');r(dx+9,138,1,1,'#222');r(dx-2,146,2,4,'#e8e8e8');r(dx+8,146,2,4,'#e8e8e8')}
-ci(r,310,162,4,'#fff');ci(r,312,160,2,'#fff');r(309,163,2,2,'#222');r(313,165,3,1,'#c0392b');
-
-/* Endurance on the left panel: a black three-masted barque embedded in pack ice. The floes close in and crush her, then she sinks into the lead, and an ice camp is left behind. */
-var p=((t*2.4)%60)/60, bend=Math.min(1,p/0.4), sink=p<0.5?0:Math.min(1,(p-0.5)/0.3), s=Math.round(sink*60), sq=Math.round(bend*2);
-var tilt=sink*0.35;
-var pix=function(x,y,c){if(y>=0&&y<118)r(x,y,1,1,c)};
-var rr=function(x,y,w,h,c){var hh=Math.min(h,118-y);if(hh>0)r(x,y,w,hh,c)};
-var dy=function(x){return Math.round(tilt*(x-40))+s};
-var EH={rim:'#6a6a72',h1:'#34343c',h2:'#2a2a32',h3:'#202028',h4:'#17171d',ol:'#08080c',a1:'#f4efe4',a2:'#c8c0b0',b1:'#e0dccf',b2:'#9a9488',sp:'#b8a880',ice:'#dcecf6',iw:'#ffffff',ic:'#8fb4cc',ie:'#5a7a92'};
-var floe=function(x,y,w,h){r(x-1,y-1,w+2,h+2,EH.ie);r(x,y,w,h,EH.ice);r(x,y,w,1,EH.iw);r(x+1,y+h-1,Math.max(0,w-2),1,EH.ic)};
-/* floes either side of the hull (behind her) */
-floe(0,110+sq,16-sq,14);floe(66+sq,108,16,14);
-/* black hull with a raked bow to the right and a rounded stern to the left, outlined and banded like the longship */
-for(var x=14;x<=66;x++){var u=(x-14)/52;var depth=Math.max(3,Math.round(10*Math.sqrt(Math.sin(Math.PI*u))));var crush=Math.round(bend*3*Math.sin(Math.PI*u));var top=104+dy(x)-crush;
-  pix(x,top-1,EH.ol);
-  for(var k=0;k<depth;k++){pix(x,top+k,k==0?EH.rim:k<3?EH.h1:k<6?EH.h2:k<8?EH.h3:EH.h4)}
-  pix(x,top+depth,EH.ol);
+for(var i=0;i<26;i++){var sx0=(i*31)%320,sy0=118+(i*7)%56;r(sx0,sy0,10+(i%5)*2,1,'#a8c8dc');r(sx0+3,sy0+2,6,1,'#f4fbff')}
+/* the ship: sails in from the right, is held between the bergs, then sinks into the lead */
+var sx=p<0.15?lerp(100,30,p/0.15):30;
+var sinkU=Math.max(0,Math.min(1,(p-0.4)/0.25)), s=Math.round(sinkU*60), tilt=sinkU*0.35, bend=Math.max(0,Math.min(1,(p-0.2)/0.1));
+var pix=function(x,y,c){if(x>=0&&x<320&&y>=0&&y<118)r(x,y,1,1,c)};
+var rr=function(x,y,w,h,c){if(y>=0&&y<118){var hh=Math.min(h,118-y);if(hh>0)r(x,y,w,hh,c)}};
+var dyS=function(x){return Math.round(tilt*(x-sx))+s};
+  var pixL=function(x,y,w,h,c){pix(x,y,c)};
+if(p<0.66){
+  /* black hull, rounded stern to the left, raked bow to the right, crushed a little as the bergs close */
+  for(var x=sx-30;x<=sx+26;x++){var u=(x-(sx-30))/56;var depth=Math.max(3,Math.round(11*Math.sqrt(Math.sin(Math.PI*u))));var crush=Math.round(bend*2*Math.sin(Math.PI*u));var bow=x>sx+14?Math.round((x-sx-14)*0.5):0;var top=96+dyS(x)-crush-bow;
+    pix(x,top-1,'#000');
+    for(var k=0;k<depth;k++)pix(x,top+k,k==0?'#8a8a92':(k<depth-2?'#1a1a22':'#0c0c12'));
+    pix(x,top+depth,'#000')}
+  /* deck house */
+  rr(sx-8,96+dyS(sx-8)-4,8,4,'#2a2a32');
+  /* three masts with square sails, rigging, and a bowsprit */
+  var mt=[sx-18,sx-2,sx+12];
+  for(var m=0;m<3;m++){var mx=mt[m];var base=96+dyS(mx);
+    for(var j=0;j<40;j++)pix(mx,base-j,'#6b4a2a');
+    for(var j2=0;j2<12;j2++)for(var i2=0;i2<12;i2++){var c2=(i2==5)?'#c8c0a8':'#e8e0c8';if(j2==0||j2==11)c2='#8a8270';pix(mx-6+i2,base-30+j2,c2)}
+    for(var q=mx-7;q<=mx+6;q++)pix(q,base-31,'#6b4a2a')}
+  var bx2=sx+26,by2=96+dyS(bx2);
+  for(var q2=0;q2<=10;q2++)pix(bx2+q2,by2-2-(q2>>1),'#6b4a2a');
+  for(var m2=0;m2<3;m2++){var rx=mt[m2];var rb=96+dyS(rx);ln(pixL,rx,rb-40,bx2,by2,'#8a8a92');ln(pixL,rx,rb-40,sx-30,96+dyS(sx-30),'#8a8a92')}
+  /* the lead opens behind her as she goes down */
+  if(sinkU>0)rr(sx-10,116,40,2,'#0e2a44');
+  /* floes close over the hull: she is held in the pack until the water takes her */
+  floe(sx-20,114,56,7);
 }
-/* funnel and deck house amidships */
-r(34,96+dy(34),5,10,EH.ol);r(35,96+dy(34),3,9,'#3a3a40');
-/* three masts with square sails, outlined */
-var mast=function(mx,top,h,sailW,sailTop){var base=top+dy(mx);
-  for(var k=0;k<h;k++){pix(mx-1,base-h+k,EH.ol);pix(mx,base-h+k,EH.sp);pix(mx+1,base-h+k,EH.ol)}
-  var sx=mx-(sailW>>1), sy=base-sailTop, sh=14;
-  for(var j=0;j<sh;j++)for(var i=0;i<sailW;i++){var c=((i>>2)%2)?EH.a1:EH.b1;if(i>=sailW-2)c=((i>>2)%2)?EH.a2:EH.b2;if(j==0||j==sh-1||i==0||i==sailW-1)c=EH.ol;pix(sx+i,sy+j,c)}
-  for(var q=sx-2;q<sx+sailW+2;q++)pix(q,sy-1,EH.sp);
-};
-mast(26,104,30,12,24);
-mast(46,104,38,10,30);
-mast(60,104,22,8,16);
-/* rigging from the mastheads to the bow and stern */
-if(sink<0.7){ln(r,26,104+dy(26)-30,66,104+dy(66),EH.sp);ln(r,46,104+dy(46)-38,14,104+dy(14)-4,EH.sp);ln(r,60,104+dy(60)-22,66,104+dy(66),EH.sp)}
-/* floes close over the hull, so she sits embedded in the ice */
-floe(10,114+sq,60,7);
-/* the lead opens only as she sinks: dark water, ripples and bubbles */
-if(sink>0){var lw=Math.round(sink*60);rr(40-(lw>>1),118,lw,8,'#0e2a44');rr(40-(lw>>1),118,lw,1,'#2f78c4')}
-if(sink>0.15){for(var k2=0;k2<5;k2++)pix(56+k2*2,118-((t*2+k2*3)%6),'#cfe9ff')}
-if(sink>0.2){for(var k3=0;k3<4;k3++)pix(30+k3*6+((t+k3)%3),118-((t*2+k3*3)%8),'#cfe9ff')}
-/* once she is gone, the ice camp stands alone on the floe: two outlined tents and a flag on a pole */
-if(p>=0.78){
- var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
- tent(12,116,20,12);tent(36,116,15,9);
- r(56,96,1,20,'#4a3a2a');var fl=(t%4<2)?0:1;r(57,96,6+fl,4,'#c33');r(57,97,6+fl,1,'#e0605a');
+/* after she is gone: the ice camp stands on a floe and drifts slowly */
+if(p>=0.7){
+  var cd=Math.round((p-0.7)*24);
+  floe(40+cd,114,40,7);
+  var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
+  tent(48+cd,112,12,9);tent(62+cd,112,10,7);
+  r(70+cd,94,1,18,'#4a3a2a');var fl=(t%4<2)?0:1;r(71+cd,94,6+fl,4,'#c33');
 }
-/* penguins waddling on the ice, one group on each panel; the feet alternate */
-var peng=function(x,y,k){var st=(t+k)%2;var c='#15151c';
-  r(x+1,y-8,4,1,c);r(x,y-7,6,5,c);r(x+1,y-6,4,3,'#f4f4f4');r(x+2,y-4,2,2,'#f4f4f4');r(x+6,y-5,2,1,'#e8a030');
-  r(x+1,y-2,2,2-st,c);r(x+3,y-2,2,1+st,c);r(x+1,y,2,1,'#e8a030');r(x+3,y,2,1,'#e8a030')};
-peng(8+((t>>3)%2),146,0);peng(22,140,1);peng(36+((t>>3)%2),148,2);peng(54,138,3);
-peng(252,150,4);peng(266+((t>>3)%2),144,5);peng(280,152,6);
-/* snow storm: slanted flakes and a faint haze over the whole scene */
+/* the lifeboat is lowered from the floe, then sails off to the right */
+if(p>=0.8){
+  var cd2=Math.round((p-0.7)*24);
+  var lx,ly;
+  if(p<0.86){lx=50+cd2;ly=108+Math.round(((p-0.8)/0.06)*8)}else{lx=50+cd2+Math.round(((p-0.86)/0.14)*60);ly=116}
+  rr(lx,ly,10,3,'#2a1a0a');rr(lx,ly,10,1,'#e8e0cc');
+  pix(lx+5,ly-8,'#6b4a2a');pix(lx+5,ly-7,'#6b4a2a');
+  for(var j3=0;j3<6;j3++)rr(lx+6,ly-8+j3,6-j3,1,'#f4f0e6');
+}
+/* right side: open ice with distant bergs and a snow storm over the whole scene */
 r(0,0,320,180,'rgba(220,236,246,0.10)');
-for(var k=0;k<70;k++){var sx=((k*37+t*5-k%4*3)%340)-10,sy=((k*53+t*7)%190)-6;var fz=k%3;r(sx,sy,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx-3,sy-1,3,1,'rgba(255,255,255,.4)')}
+for(var k=0;k<70;k++){var sx2=((k*37+t*5-k%4*3)%340)-10,sy2=((k*53+t*7)%190)-6;var fz=k%3;r(sx2,sy2,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx2-3,sy2-1,3,1,'rgba(255,255,255,.4)')}
 };
 D[17]=function(r,t){
 for(var y=0;y<100;y++){var f=y/100;var c=f<0.45?'#1a2a50':(f<0.75?'#5a3a6a':(f<0.9?'#b8546a':'#f0844a'));r(0,y,320,1,c)}
