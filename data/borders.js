@@ -42,31 +42,25 @@ D[1]=function(r,t){var sold=function(ox,px,y,ph){var lg=ph%2;
  r(ox+px+1,y+11,2,3-lg,'#24140a');r(ox+px+3,y+11,2,3+lg,'#24140a');
  r(ox+px+7,y-5,1,19,'#6a4a2a');r(ox+px+6,y-6,3,2,'#c9c9d0')};
 var wl=function(ox){
- /* sky in bands, sun low over the frontier, a few clouds */
+ /* sky in bands with a low sun and clouds */
  var bands=['#4f8fcc','#6aa8dc','#8cc2e6','#b4d8ec','#eadcb8','#f3d3a4'];
  for(var b=0;b<6;b++)r(ox,b*7,80,7,bands[b]);
  ci(r,ox+60,11,8,'#fff1b8');ci(r,ox+60,11,6,'#fffbe0');
  r(ox+6,20,16,2,'#fbf6ea');r(ox+9,18,8,2,'#fbf6ea');r(ox+38,15,12,2,'#f8f2e2');r(ox+41,13,6,2,'#f8f2e2');
- /* battlements with lit tops and shaded faces */
- for(var x=0;x<80;x+=10){r(ox+x,46,6,1,'#fbf4e2');r(ox+x,47,6,5,'#d6c8a8');r(ox+x+4,47,2,5,'#b8aa8c');r(ox+x,52,6,1,'#7a6a52')}
- r(ox,52,80,2,'#4a3c2a');
- /* walk: lit lip, flagstones and a shaded edge */
- r(ox,50,80,10,'#c9bca2');r(ox,50,80,1,'#5a4a38');r(ox,53,80,1,'#e6dac0');
- for(var x=0;x<80;x+=8)r(ox+x,56,1,4,'#a89878');
- r(ox,60,80,3,'#e6dcc2');r(ox,63,80,1,'#5a4a38');
- /* stone wall: shaded blocks in courses, offset joints and a dark base */
- r(ox,64,80,102,'#b9a88a');
- for(var y=64,row=0;y<166;y+=8,row++){
-  var off=(row%2)*6;
-  for(var x=-6+off;x<80;x+=12){var xx=Math.max(0,x),ww=Math.min(80,x+12)-xx;if(ww<=0)continue;
-    var sh=((x+row*5)%3===0)?'#c4b498':((x+row*5)%3===1)?'#b2a286':'#a99a7e';
-    r(ox+xx,y+1,ww,6,sh);r(ox+xx,y+6,ww,1,'#7e6e54');r(ox+xx,y+1,ww,1,'#d6caae');r(ox+xx,y+1,1,6,'#6e5e46');}
-  r(ox,y,80,1,'#6e5e46');
+ /* aqueduct: a water channel on top, carried on arches with dark voids */
+ r(ox,44,80,8,'#c9bca2');r(ox,44,80,1,'#5a4a38');
+ r(ox,47,80,4,'#2f78c4');
+ for(var x=0;x<80;x++){if(((x+t)%6)===0)r(ox+x,47,2,1,'#9fd4f5')}
+ r(ox,51,80,1,'#1a4a7a');r(ox,52,80,1,'#5a4a38');
+ for(var k=0;k<4;k++){var bx0=ox+k*20;
+   r(bx0+6,58,14,96,'#3a4a5a');
+   for(var i=0;i<14;i++){var hh=Math.round(Math.sqrt(Math.max(0,49-(i-6.5)*(i-6.5))));var yy=65-hh;r(bx0+6+i,yy,1,160-yy,'#3a4a5a');r(bx0+6+i,yy-1,1,1,'#5a4a38')}
+   r(bx0+6,58,1,96,'#5a4a38');r(bx0+19,58,1,96,'#5a4a38');
+   r(bx0,52,6,102,'#b9a88a');r(bx0+4,52,2,102,'#8e7e62');r(bx0,52,6,1,'#e6dac0');
  }
- /* grass and shadow at the wall foot */
- r(ox,164,80,3,'#4e5e2a');r(ox,166,80,14,'#5a6a30');r(ox,166,80,1,'#7a8a40');
- for(var g=0;g<80;g+=7){r(ox+g,167+(g%3),2,1,'#7a8a40');r(ox+g+3,170,1,1,'#4a5a24')}
- for(var k=0;k<3;k++){var px=((t+k*28)%96)-8;if(px>-8&&px<80)sold(ox,px,36,t+k)}
+ /* the arches open on to the valley floor */
+ r(ox,150,80,4,'#4e5e2a');r(ox,154,80,26,'#5a6a30');r(ox,154,80,1,'#7a8a40');
+ for(var g=0;g<80;g+=7){r(ox+g,156+(g%3),2,1,'#7a8a40');r(ox+g+3,160,1,1,'#4a5a24')}
 };
 wl(0);wl(240);
 };
