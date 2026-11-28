@@ -6321,7 +6321,7 @@ function bossFinalIntro() {
     const bb = document.querySelector('.boss-box');
     bossSpot(B, 'Final boss', BOSS_TAUNTS[BOSSES.length - 1][0]);
     if (bb) { const d = document.createElement('span'); d.className = 'boss-intro'; d.textContent = 'Fight!'; bb.appendChild(d); }
-  }, 300);
+  }, 1600); /* long enough for the warning and the boss to drop in */
 }
 function bossAdvance() {
   const g = ARC.g;
