@@ -620,6 +620,23 @@ for(var x4=248;x4<316;x4+=12)for(var y4=96;y4<144;y4+=24){
 for(var k6=0;k6<7;k6++){var fh2=6+((t+k6*2)%5)*4,fx2=264+k6*6;
   r(fx2,62-fh2,4,fh2,'#c8401a');r(fx2+1,62-fh2+1,2,fh2-2,'#ff7a2a');r(fx2+1,62-fh2+3,1,fh2-5,'#ffe060')}
 for(var k7=0;k7<4;k7++){var sy4=40-((t*2+k7*9)%34);ci(r,270+k7*12,sy4,4,'rgba(60,55,55,.45)')}
+/* two fire engines in the street, one per panel, pumping water up into the burning buildings */
+var engine=function(x,base){
+  r(x,base-14,14,10,'#b3261e');r(x,base-14,14,1,'#e05a48');
+  r(x+3,base-12,6,4,'#9ad0e8');
+  r(x+14,base-12,28,8,'#c8302a');r(x+14,base-12,28,1,'#e05a48');
+  r(x+20,base-16,8,4,'#ffd060');
+  r(x+16,base-20,22,1,'#d8d0c0');for(var lx=x+17;lx<x+38;lx+=4)r(lx,base-22,1,2,'#d8d0c0');
+  r(x+36,base-16,6,4,'#8a8a92');
+  ci(r,x+6,base-2,3,'#111');ci(r,x+34,base-2,3,'#111');
+  r(x,base,42,1,'#0a0a0a');
+};
+var jet=function(nx,ny,tx,ty){
+  for(var i2=0;i2<26;i2++){var u=((i2/26)+(t%12)/12)%1;var px=nx+(tx-nx)*u,py=ny+(ty-ny)*u-46*Math.sin(Math.PI*u);r(Math.round(px),Math.round(py),2,1,'rgba(190,230,255,.92)')}
+  ci(r,tx,ty,3,'rgba(200,230,255,.45)');
+};
+engine(6,172);jet(46,156,40,96);
+engine(250,172);jet(290,156,278,64);
 /* glow on the street */
 r(0,140,320,40,'rgba(255,120,40,.10)');
 }
