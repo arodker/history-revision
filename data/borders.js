@@ -536,6 +536,10 @@ var wallBlock=function(ox){var top=112;
   ln(r,ox+66,top-42,ox+18,72,'rgba(255,255,220,.22)');
   r(ox,176,80,4,'#5a5a5a')};
 wallBlock(240);wallBlock(0);
+// left: steam from the pad, blinking warning lamp and a pulsing rocket light (animated, drawn over the wall)
+for(var k2=0;k2<5;k2++){var sy2=108-((t*2+k2*9)%30);ci(r,14+k2*12,sy2,2+(k2%2),'rgba(220,220,230,.4)')}
+r(38,42,4,2,(t%2)?'#f33':'#600');
+ci(r,40,36,2+(t%2),'rgba(255,226,122,.5)');
 };
 D[19]=function(r,t){
 for(var y=0;y<110;y++){var f=y/110;var c=f<0.4?'#e8a870':(f<0.7?'#f4c890':'#fbe4bc');r(0,y,320,1,c)}
