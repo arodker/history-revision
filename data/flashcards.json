@@ -1611,7 +1611,7 @@
   "paper": "p3",
   "unit": "Unit 2 – Hitler's Rise",
   "front": "How did the Great Depression affect the Nazis?",
-  "p1": "Nazis rose from 2.6% (1928) to 37% and 230 seats by July 1932; Hitler won 13 million votes in the 1932 presidential election — came second to Hindenburg.",
+  "p1": "Nazis increased from 12 seats (1928) to 230 seats by July 1932; Hitler won 13 million votes in the 1932 presidential election — came second to Hindenburg.",
   "p2": "Economic desperation drove millions to extremist ideas - Weimar was failing to deal with the crisis so support for moderates collapsed.",
   "p3": "Communists (KPD) also became popular; terrified the wealthy middle class → many backed the Nazis as protection.",
   "hints": [
@@ -1620,19 +1620,19 @@
    "KPD"
   ],
   "s": [
-   "Nazis rose from 2.6% (1928) to 37% and 230 seats by July 1932; Hitler won 13 million votes in the 1932 presidential election — came second to Hindenburg.",
+   "Nazis increased from 12 seats (1928) to 230 seats by July 1932; Hitler won 13 million votes in the 1932 presidential election — came second to Hindenburg.",
    "Economic desperation drove millions to extremist ideas - Weimar was failing to deal with the crisis so support for moderates collapsed.",
    "Communists (KPD) also became popular; terrified the wealthy middle class → many backed the Nazis as protection."
   ],
   "fill": [
    {
     "p": 1,
-    "gap": "37%",
+    "gap": "230",
     "alt": [],
     "d": [
-     "27%",
-     "47%",
-     "17%"
+     "210",
+     "250",
+     "180"
     ]
    },
    {
