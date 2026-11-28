@@ -4969,20 +4969,10 @@ function bgbPaintTall(cv, i) {
   if (ft) fy = Math.round((ft.getBoundingClientRect().bottom + window.scrollY + 8) * 100 / innerWidth);
   fy = Math.max(BAND, Math.min(H, fy));
   x.fillStyle = sk; x.fillRect(0, BAND, 100, fy - BAND);
-  // One full-art image directly below the footer. Sky colour sits behind it only within its own height; nothing is painted below it.
-  // One centred scene: keep the half of the art with more content (the castle or structure) and centre it.
-  const IMG = 56;
-  const ctx = bgbTallC.getContext('2d');
-  const px = ctx.getImageData(0, 100, 320, 80).data;
-  const ref = ctx.getImageData(160, 170, 1, 1).data;
-  let cnt = [0, 0];
-  for (let yy = 0; yy < 80; yy++) for (let xx = 0; xx < 320; xx++) {
-    const o = (yy * 320 + xx) * 4;
-    if (Math.abs(px[o] - ref[0]) + Math.abs(px[o + 1] - ref[1]) + Math.abs(px[o + 2] - ref[2]) > 40) cnt[xx < 160 ? 0 : 1]++;
-  }
-  const side = cnt[0] >= cnt[1] ? 0 : 160;
-  x.fillStyle = sk; x.fillRect(0, fy, 100, IMG);
-  x.drawImage(bgbTallC, side, 0, 160, 180, 25, fy, 50, IMG);
+  // One tall scene below the footer: the left panel of the art (the castle), full width, as before.
+  const SC = 225;
+  x.fillStyle = sk; x.fillRect(0, fy, 100, SC);
+  x.drawImage(bgbTallC, 0, 0, 80, 180, 0, fy, 100, SC);
   x.drawImage(bgbTallC, 0, 0, 320, 60, 0, 0, 100, BAND);
   const P = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w, h); };
   if (BAND_DETAIL[i]) BAND_DETAIL[i](P, BG.bt);
