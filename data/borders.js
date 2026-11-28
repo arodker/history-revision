@@ -55,25 +55,21 @@ var wl=function(ox){
   r(ox,44,80,4,'#2f78c4');
   for(var x=0;x<80;x++){if((((x-t*1.5)%8)+8)%8===0)r(ox+x,45,3,1,'#9fd4f5');if((((x-t*2.2)%11)+11)%11===0)r(ox+x,47,2,1,'#6fb6ea')}
   r(ox,48,80,2,'#8a7a5a');r(ox,50,80,1,'#4a3a28');
-  /* arches and piers */
-  for(var k=0;k<4;k++){var bx0=ox+k*20;
-    /* opening: distant sky and hill seen through the arch */
-    for(var i=0;i<14;i++){var hh=Math.round(Math.sqrt(Math.max(0,49-(i-6.5)*(i-6.5))));var yy=65-hh;r(bx0+6+i,yy,1,152-yy,'#9cc4e6');r(bx0+6+i,128,1,24,'#6f8f6e')}
-    r(bx0+6,128,14,24,'#6f8f6e');
-    /* shadow under the arch */
-    r(bx0+6,146,14,6,'rgba(30,22,14,.28)');
-    /* pier, coursed masonry with lit left edge and shaded right edge */
-    r(bx0,52,6,100,'#b9a88a');
-    for(var y=52;y<152;y+=7){r(bx0,y,6,1,'#8e7e62');var vj=((y/7|0)%2)?2:4;r(bx0+vj,y+1,1,5,'#a09070')}
-    r(bx0,52,1,100,'#e6dac0');r(bx0+5,52,1,100,'#7a6a52');
-    /* arch ring of voussoirs and a keystone */
-    for(var i2=0;i2<14;i2++){var hh2=Math.round(Math.sqrt(Math.max(0,49-(i2-6.5)*(i2-6.5))));r(bx0+6+i2,65-hh2-1,1,1,'#e6dac0')}
-    r(bx0+6,65,1,88,'#8e7e62');r(bx0+19,65,1,88,'#8e7e62');
-    r(bx0+8,57,3,5,'#e6dac0');r(bx0+8,57,3,1,'#fff6e0');
-    /* moss near the base */
-    r(bx0+1,120,1,1,'#5f8a3a');r(bx0+3,132,1,1,'#5f8a3a');r(bx0+1,144,1,1,'#4f7a2a');
-    /* a drip falling from the channel through the arch */
-    var dyw=52+((t*3+k*23)%80);r(bx0+12,dyw,1,3,'#9fd4f5');
+  /* arches: two round-headed openings per panel, each on a masonry block that rises from the ground to the channel */
+  for(var k=0;k<2;k++){var bx0=ox+k*40;
+    r(bx0,52,40,100,'#b9a88a');
+    for(var y=52;y<152;y+=7){r(bx0,y,40,1,'#8e7e62');var vj=((y/7|0)%2)?4:12;for(var q=vj;q<40;q+=16)r(bx0+q,y+1,1,5,'#a09070')}
+    /* round-headed opening (radius 16): sky above the springing, a distant hill below */
+    for(var i=0;i<32;i++){var hh=Math.round(Math.sqrt(Math.max(0,256-(i-15.5)*(i-15.5))));var yy=96-hh;r(bx0+8+i,yy,1,152-yy,'#9cc4e6');r(bx0+8+i,128,1,24,'#6f8f6e');r(bx0+8+i,yy-1,1,1,'#e6dac0')}
+    /* the arch shadow at the crown and a keystone */
+    r(bx0+8,96,1,56,'#7a6a52');r(bx0+39,96,1,56,'#7a6a52');
+    r(bx0+23,78,3,5,'#e6dac0');r(bx0+23,78,3,1,'#fff6e0');
+    /* pier light and shade, shadow at the foot of the arch, moss at the base */
+    r(bx0,52,1,100,'#e6dac0');r(bx0+7,52,1,100,'#7a6a52');
+    r(bx0+8,146,32,6,'rgba(30,22,14,.28)');
+    r(bx0+1,120,1,1,'#5f8a3a');r(bx0+3,132,1,1,'#5f8a3a');r(bx0+41,140,1,1,'#4f7a2a');
+    /* a drip falling from the channel through the spandrel into the arch */
+    var dyw=52+((t*3+k*23)%80);r(bx0+23,dyw,1,3,'#9fd4f5');
   }
   /* ground: grass with a stone path and small flowers */
   r(ox,152,80,4,'#4e5e2a');r(ox,156,80,24,'#5a6a30');r(ox,156,80,1,'#7a8a40');
