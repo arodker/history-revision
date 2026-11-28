@@ -342,8 +342,8 @@ function st(r,n,seed,c){for(var i=0;i<n;i++){var x=(i*seed)%320,y=(i*(seed/2|0)+
 function ridge(r,x0,x1,base,amp,c,seed){for(var x=x0;x<x1;x++){var h=Math.round(amp*(0.5+0.5*Math.sin(x/seed))+amp*0.3*Math.sin(x/(seed*0.37)));r(x,base-h,1,h,c)}}
 function aurora(r,t,y0,amp){var cs=['#3ad08a','#5ae0b0','#2ab0a0','#7a6ae0'];for(var k=0;k<4;k++){for(var x=0;x<320;x+=2){if(x>80&&x<240)continue;var yy=y0+k*6+Math.round(Math.sin((x+t*4+k*50)/18)*amp);r(x,yy,2,4,cs[k]);r(x,yy+4,2,2,'rgba(60,200,160,.25)')}}}
 D[16]=function(r,t){
-/* Shackleton: over one 150-tick cycle the Endurance sails into the pack, is caught between two bergs, is crushed and sinks.
-   The camp then stands on a floe, and a lifeboat is lowered and sails away. */
+/* Shackleton. Left panel (x 0-80, the phone view and the desktop left panel): the Endurance is caught between two bergs,
+   crushed and sinks; the camp and a lifeboat follow. Right panel (x 240-320): a penguin colony on the ice. */
 var p=(t%150)/150;
 var lerp=function(a,b,u){return a+(b-a)*Math.max(0,Math.min(1,u))};
 var cl=function(u){return Math.max(0,Math.min(1,u))};
@@ -355,9 +355,10 @@ aurora(r,t,14,3);
 ridge(r,0,320,116,18,'#1c3a58',9);ridge(r,0,320,116,10,'#26486a',6);
 /* ice plain and the open sea between the floes */
 for(var y2=116;y2<180;y2++){var f2=(y2-116)/64;r(0,y2,320,1,f2<0.5?'#dcecf6':'#c4dcec')}
-for(var i=0;i<26;i++){var sx0=(i*31)%320,sy0=118+(i*7)%56;r(sx0,sy0,10+(i%5)*2,1,'#a8c8dc');r(sx0+3,sy0+2,6,1,'#f4fbff')}
-/* the ship: sails in from the right, then the bergs close and crush her */
-var sx=p<0.14?lerp(250,150,p/0.14):150;
+for(var i=0;i<26;i++){var sx0=(i*31)%320,sy0=118+(i*7)%56;if(sx0>=70&&sx0<236){r(sx0,sy0,10+(i%5)*2,1,'#a8c8dc');r(sx0+3,sy0+2,6,1,'#f4fbff')}}
+/* the ship, in the left panel: sails in from behind the menu, then the bergs close and crush her */
+var SX=40;
+var sx=p<0.14?lerp(110,SX,p/0.14):SX;
 var cu=cl((p-0.32)/0.10);                 /* crush: 0 to 1 as the bergs press in */
 var sinkU=cl((p-0.42)/0.13), s=Math.round(sinkU*18), tilt=sinkU*0.45;
 var inward=Math.round(cu*6);
@@ -389,22 +390,21 @@ for(var q2=0;q2<=10;q2++)pix(bx2+q2,by2-2-(q2>>1),'#6b4a2a');
 if(cu>0.5)for(var sp=0;sp<6;sp++){var sy3=(t*3+sp*11)%20;pix(sx-8+sp*3,hullTop-sy3,'#8a6a3a')}
 }
 /* the sea surface: the hull sits in it, and it covers the hull as she sinks */
-r(0,WL,320,WL>0?8:0,'#1f5a80');r(0,WL,320,1,'#5a9ac0');
+r(0,WL,320,8,'#1f5a80');r(0,WL,320,1,'#5a9ac0');
 for(var w=0;w<40;w++){var wx=(w*29+t*2)%320;r(wx,WL+3+(w%3),6,1,'#4a86b0')}
 /* bubbles rise from where she went down */
 if(sinkU>0.5&&p<0.6)for(var bb=0;bb<6;bb++){var by4=WL-((t*2+bb*9)%14);r(sx-12+bb*5,by4,1,1,'rgba(230,245,255,.8)')}
 /* the camp floe, drifting, once she is gone */
 if(p>=0.56){
-  var cd=Math.round((p-0.56)*40);
+  var cd=Math.round((p-0.56)*12);
   floe(40+cd,114,40,7);
   var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
   tent(48+cd,112,12,9);tent(62+cd,112,10,7);
   r(70+cd,94,1,18,'#4a3a2a');var fl=(t%4<2)?0:1;r(71+cd,94,6+fl,4,'#c33');
 }
-/* the lifeboat is lowered from the floe onto the sea, then sails off to the right */
+/* the lifeboat is lowered from the floe onto the sea, then pulls away to the edge of the left panel */
 if(p>=0.64){
-  var lx,ly=WL-3;
-  if(p<0.72){lx=50+Math.round((p-0.64)*40);ly=WL-3-Math.round(((0.72-p)/0.08)*0)}else{lx=50+Math.round((p-0.64)*40)+Math.round(((p-0.72)/0.2)*240)}
+  var lx=Math.min(76,50+Math.round((p-0.64)*120)),ly=WL-3;
   rr(lx,ly,10,3,'#2a1a0a');rr(lx,ly,10,1,'#e8e0cc');
   pix(lx+5,ly-8,'#6b4a2a');pix(lx+5,ly-7,'#6b4a2a');
   for(var j3=0;j3<6;j3++)rr(lx+6,ly-8+j3,6-j3,1,'#f4f0e6');
@@ -414,10 +414,17 @@ var berg=function(x,base,w,h){for(var j=0;j<h;j++){var f3=j/h;var hw=Math.max(1,
   r(x-hw,y,hw*2,1,j<2?'#ffffff':(j<h*0.6?'#e4f2fa':'#b8d6e8'));r(x-hw-1,y,1,1,'#5a7a92');r(x+hw,y,1,1,'#5a7a92');if(hw>2)r(x+hw-2,y,2,1,'#8fb4cc')}
   r(x-(w/2|0)-1,base,w+2,1,'#5a7a92')};
 var lTouch=sx-30, rTouch=sx+26;
-var lbx=p<0.10?-60:lerp(-60,112,(p-0.10)/0.22)+(cu>0?inward:0);
-var rbx=p<0.10?340:lerp(340,188,(p-0.10)/0.22)-(cu>0?inward:0);
-if(p>=0.56){lbx=lerp(112,-40,(p-0.56)/0.2);rbx=lerp(188,340,(p-0.56)/0.2)}
-berg(lbx,116,28,26);berg(rbx,116,28,26);berg(300,116,14,11);
+var lbx=p<0.10?-40:lerp(-40,lTouch-8,(p-0.10)/0.22)+(cu>0?inward:0);
+var rbx=p<0.10?110:lerp(110,rTouch+8,(p-0.10)/0.22)-(cu>0?inward:0);
+if(p>=0.56){lbx=lerp(lTouch-8,-40,(p-0.56)/0.2);rbx=lerp(rTouch+8,110,(p-0.56)/0.2)}
+berg(lbx,116,28,26);berg(rbx,116,28,26);
+/* the right panel: a penguin colony standing on a floe, a chick among them, waddling in place */
+var pg=function(x,y,c,ph){var b=(t+ph)%8<4?0:-1;y+=b;
+  r(x-2,y-10,5,5,c);r(x-3,y-6,7,6,c);r(x-2,y-5,5,5,'#f4f4f2');
+  r(x+3,y-8,2,1,'#f0a030');r(x-4,y-5,1,3,c);r(x+4,y-5,1,3,c);
+  r(x-2,y,2,1,'#f0a030');r(x+1,y,2,1,'#f0a030')};
+floe(242,140,76,12);
+pg(256,140,'#14141c',0);pg(270,140,'#14141c',3);pg(284,140,'#9a9aa6',2);pg(298,140,'#14141c',5);pg(312,140,'#14141c',1);
 /* snow storm over the whole scene */
 r(0,0,320,180,'rgba(220,236,246,0.10)');
 for(var k=0;k<70;k++){var sx2=((k*37+t*5-k%4*3)%340)-10,sy2=((k*53+t*7)%190)-6;var fz=k%3;r(sx2,sy2,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx2-3,sy2-1,3,1,'rgba(255,255,255,.4)')}
