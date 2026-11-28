@@ -316,7 +316,7 @@ for(var d=0;d<2;d++){var dx=256+d*18;r(dx,140,10,6,'#e8e8e8');r(dx+8,137,4,4,'#e
 ci(r,310,162,4,'#fff');ci(r,312,160,2,'#fff');r(309,163,2,2,'#222');r(313,165,3,1,'#c0392b');
 
 /* Endurance on the left panel: a black three-masted barque embedded in pack ice. The floes close in and crush her, then she sinks into the lead, and an ice camp is left behind. */
-var p=((t*2.4)%60)/60, bend=Math.min(1,p/0.4), sink=p<0.5?0:Math.min(1,(p-0.5)/0.3), s=Math.round(sink*26), sq=Math.round(bend*2);
+var p=((t*2.4)%60)/60, bend=Math.min(1,p/0.4), sink=p<0.5?0:Math.min(1,(p-0.5)/0.3), s=Math.round(sink*60), sq=Math.round(bend*2);
 var tilt=sink*0.35;
 var pix=function(x,y,c){if(y>=0&&y<118)r(x,y,1,1,c)};
 var rr=function(x,y,w,h,c){var hh=Math.min(h,118-y);if(hh>0)r(x,y,w,hh,c)};
@@ -351,7 +351,12 @@ floe(10,114+sq,60,7);
 if(sink>0){var lw=Math.round(sink*60);rr(40-(lw>>1),118,lw,8,'#0e2a44');rr(40-(lw>>1),118,lw,1,'#2f78c4')}
 if(sink>0.15){for(var k2=0;k2<5;k2++)pix(56+k2*2,118-((t*2+k2*3)%6),'#cfe9ff')}
 if(sink>0.2){for(var k3=0;k3<4;k3++)pix(30+k3*6+((t+k3)%3),118-((t*2+k3*3)%8),'#cfe9ff')}
-if(p>=0.78){for(var k2=0;k2<6;k2++){var hw=k2;r(17-hw,110+k2,hw*2+1,1,'#c9b890')} r(60,108,10,10,'#e8dcc0')}
+/* once she is gone, the ice camp stands alone on the floe: two outlined tents and a flag on a pole */
+if(p>=0.78){
+ var tent=function(tx,ty,w,h){for(var j=0;j<h;j++){var hw=Math.round((w/2)*(1-j/h));var y=ty-j;r(tx+w/2-hw-1,y,1,1,'#08080c');r(tx+w/2+hw,y,1,1,'#08080c');r(tx+w/2-hw,y,hw*2,1,j<h-2?'#e8dcc0':'#c9b890')}r(tx,ty+1,w+2,1,'#08080c')};
+ tent(12,116,20,12);tent(36,116,15,9);
+ r(56,96,1,20,'#4a3a2a');var fl=(t%4<2)?0:1;r(57,96,6+fl,4,'#c33');r(57,97,6+fl,1,'#e0605a');
+}
 /* penguins waddling on the ice, one group on each panel; the feet alternate */
 var peng=function(x,y,k){var st=(t+k)%2;var c='#15151c';
   r(x+1,y-8,4,1,c);r(x,y-7,6,5,c);r(x+1,y-6,4,3,'#f4f4f4');r(x+2,y-4,2,2,'#f4f4f4');r(x+6,y-5,2,1,'#e8a030');
