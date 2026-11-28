@@ -3879,6 +3879,7 @@ function fdAnswer(got) {
     fdGot++;
     mastered[key] = true;
     fdSetMastered(mastered);
+    bonusMarkMastered(fdCurrent.paper, key);
     // Remove from outstanding if present
     const idx = outstanding.indexOf(key);
     if (idx !== -1) outstanding.splice(idx, 1);
@@ -4810,7 +4811,30 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') xpCloseLevel
 // ANIMATED BACKGROUNDS (one scene per level, shown behind the main menu)
 // ═══════════════════════════════════════════
 const LS_BG = 'gcse_bg';
-const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock'];
+const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock','Antarctic (Shackleton)','Spanish Armada','Cold War','Windrush arrival','Weimar Berlin'];
+// Bonus backgrounds (indices 16+). Each unlocks by a badge id.
+const BG_BONUS = [
+  {i:16, id:'shackleton', how:'Beat Mr Rodker'},
+  {i:17, id:'armada', how:'Master every Paper 2B card'},
+  {i:18, id:'coldwar', how:'Master every Paper 2A card'},
+  {i:19, id:'windrush', how:'Master every Paper 1 card'},
+  {i:20, id:'weimar', how:'Master every Paper 3 card'}
+];
+function bgBonusDef(i) { return BG_BONUS.find(b => b.i === i) || null; }
+function bgBonusOn(i) { const b = bgBonusDef(i); if (!b) return false; try { return !!bdgLoad()[b.id]; } catch (e) { return false; } }
+function bgIsLocked(i) { return bgBonusDef(i) ? !bgBonusOn(i) : i > bgTop(); }
+// Record cards mastered for good and award the paper's bonus once every card in it is mastered.
+const LS_EVER = 'gcse_fd_ever';
+const BONUS_PAPER = {p1:'windrush', p2a:'coldwar', p2b:'armada', p3:'weimar'};
+function bonusMarkMastered(paper, key) {
+  try {
+    const e = JSON.parse(localStorage.getItem(LS_EVER) || '{}');
+    e[key] = true; localStorage.setItem(LS_EVER, JSON.stringify(e));
+    const id = BONUS_PAPER[paper];
+    const all = FD.filter(c => c.paper === paper);
+    if (id && all.length && all.every(c => e[fdKey(c)])) bdgAward(id);
+  } catch (err) {}
+}
 var BG = {data: null, loading: false, q: [], shown: -2, t: 0, timer: null, pend: false, newIdx: -1};
 function bgChoice() { try { return localStorage.getItem(LS_BG); } catch (e) { return null; } }
 function bgTop() { return xpLevelIdx(xpLoad().total); }
@@ -4818,7 +4842,7 @@ function bgIndex() {
   const c = bgChoice(), top = bgTop();
   if (c === 'off') return -1;
   let n = c === null ? top : parseInt(c, 10);
-  if (isNaN(n) || n < 0 || n > top) n = top;
+  if (isNaN(n) || n < 0 || (n > top && !bgBonusOn(n))) n = top;
   return n;
 }
 function bgLabel() { const i = bgIndex(); return 'Background: ' + (i < 0 ? 'Off' : BG_NAMES[i]); }
@@ -4828,7 +4852,7 @@ function bgLoad(cb) {
   if (BG.loading) return;
   BG.loading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/scenes.js?v=20261128f';
+  sc.src = 'data/scenes.js?v=20261128i';
   sc.onload = () => { BG.data = {scenes: window.GCSE_SCENES}; const q = BG.q; BG.q = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.loading = false; };
   document.head.appendChild(sc);
@@ -4873,7 +4897,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128o';
+  sc.src = 'data/borders.js?v=20261128s';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4960,15 +4984,15 @@ function bgPickerRender() {
   const top = bgTop(), cur = bgIndex();
   const tiles = '<button class="bgp-tile off' + (cur < 0 ? ' sel' : '') + '" onclick="bgPick(\'off\')">No background</button>' +
     BG.data.scenes.map((s, i) => {
-      const lock = i > top, L = XP_LEVELS[i];
+      const lock = bgIsLocked(i), L = XP_LEVELS[i] || {xp:0};
       return '<button class="bgp-tile' + (i === cur ? ' sel' : '') + (lock ? ' lock' : '') + '" ' + (lock ? 'disabled aria-label="Locked. Reach level ' + (i + 1) + ' to unlock"' : 'onclick="bgPick(' + i + ')" aria-label="' + s.n + '"') +
-        ' style="background:' + (lock ? '' : s.sky) + '">' + (lock ? '' : '<canvas width="72" height="40" data-i="' + i + '" aria-hidden="true"></canvas>') + '<span class="bgp-l">' + (lock ? '🔒 Level ' + (i + 1) + ' · ' + L.xp.toLocaleString() + ' XP' : (i + 1) + ' · ' + s.n) + '</span></button>';
+        ' style="background:' + (lock ? '' : s.sky) + '">' + (lock ? '' : '<canvas width="72" height="40" data-i="' + i + '" aria-hidden="true"></canvas>') + '<span class="bgp-l">' + (lock ? (bgBonusDef(i) ? '🔒 ' + bgBonusDef(i).how : '🔒 Level ' + (i + 1) + ' · ' + L.xp.toLocaleString() + ' XP') : (bgBonusDef(i) ? '★ ' : (i + 1) + ' · ') + s.n) + '</span></button>';
     }).join('');
   const o = document.createElement('div');
   o.id = 'bg-pick'; o.className = 'bgp-back';
   o.onclick = e => { if (e.target === o) bgClose(); };
   o.innerHTML = '<div class="bgp-card" role="dialog" aria-label="Background"><div class="bgp-h"><b>Background</b><button onclick="bgClose()" aria-label="Close">✕</button></div>' +
-    '<div class="bgp-sub">Every level unlocks a new scene for the main menu. You have ' + (top + 1) + ' of ' + BG_NAMES.length + '.</div><div class="bgp-grid">' + tiles + '</div></div>';
+    '<div class="bgp-sub">Every level unlocks a new scene for the main menu. You have ' + (top + 1) + ' of ' + XP_LEVELS.length + ', plus bonus scenes for beating Mr Rodker and mastering each paper.</div><div class="bgp-grid">' + tiles + '</div></div>';
   document.body.appendChild(o);
   o.querySelectorAll('canvas').forEach(c => bgPaint(c, +c.dataset.i, 2, 72, 40));
 }
@@ -6291,6 +6315,11 @@ const BADGES = [
   {id:'examready', e:'📝', n:'Exam ready', h:'Finish a timed exam question before the clock runs out', c:['#E6F1FB','#378ADD']},
   {id:'traveller', e:'🕰️', n:'Time traveller', h:'Get 15 flashcards right in each of the four papers in one day', c:['#EEEDFE','#7F77DD']},
   {id:'ice', e:'❄️', n:'Ice cold', h:'Defeat Mr Rodker on your last heart', c:['#E6F1FB','#378ADD']},
+  {id:'shackleton', e:'🧭', n:'Endurance', h:'Defeat Mr Rodker. Unlocks the Antarctic background.', c:['#E6F1FB','#185FA5']},
+  {id:'armada', e:'⛵', n:'Armada', h:'Master every Paper 2B flashcard. Unlocks the Spanish Armada background.', c:['#E1F5EE','#0F6E56']},
+  {id:'coldwar', e:'🛰️', n:'Cold warrior', h:'Master every Paper 2A flashcard. Unlocks the Cold War background.', c:['#FBEAF0','#993556']},
+  {id:'windrush', e:'🚢', n:'Windrush', h:'Master every Paper 1 flashcard. Unlocks the Windrush background.', c:['#FAEEDA','#854F0B']},
+  {id:'weimar', e:'🎭', n:'Weimar', h:'Master every Paper 3 flashcard. Unlocks the Weimar Berlin background.', c:['#E6F1FB','#185FA5']},
   {id:'collector', e:'🏴‍☠️', n:'Boss collector', h:'Defeat all six bosses', c:['#F1EFE8','#444441']},
   {id:'buzzer', e:'🔔', n:'Buzzer beater', h:'Get a boss answer right with under a second left', c:['#FAECE7','#D85A30']},
   {id:'special', e:'🔬', n:'Specialist', h:'Get 90% or more over at least 150 answers in one unit', c:['#E1F5EE','#0F6E56']},
@@ -6534,6 +6563,7 @@ bossDeath = function () {
     if (nm === 'Cramming Zombie') bdgAward('zombie');
     if (nm === 'Highlighter Vampire') bdgAward('vampire');
     if (nm === 'Mr Rodker' && g.lives === 1) bdgAward('ice');
+    if (nm === 'Mr Rodker') bdgAward('shackleton');
   }
   return _bdgDeath.apply(this, arguments);
 };
