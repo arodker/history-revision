@@ -874,7 +874,7 @@ body.bg-full #bg-scene{opacity:1}
 #bg-border{position:fixed;z-index:-1;pointer-events:none;display:none;opacity:1;transition:opacity .7s ease}
 body.bg-on #bg-border{display:block}
 body.bg-full #bg-border{opacity:0}
-@media (max-width:899px){body.bg-on{box-sizing:border-box;padding:12px 14px!important;background:transparent}#bg-border{position:absolute;top:0;left:0;width:100%;height:auto;bottom:auto;right:auto}body.bg-on #s-pick.screen.active{background:rgba(255,255,255,.8);backdrop-filter:blur(2px);margin:10px -6px 0;padding:9px 14px}body.bg-on:has(#s-pick.active) .app>div:first-child{position:relative;z-index:700;background:rgba(255,255,255,.8);backdrop-filter:blur(2px);margin:0 -6px!important;padding:6px 14px!important;border-bottom:1px solid rgba(0,0,0,.12)}html.dark body.bg-on #s-pick.screen.active{background:rgba(20,20,28,.82)}html.dark body.bg-on:has(#s-pick.active) .app>div:first-child{background:rgba(20,20,28,.82)}}
+@media (max-width:899px){body.bg-on{box-sizing:border-box;padding:12px 14px!important;background:transparent}#bg-border{position:fixed;top:auto;left:0;bottom:0;width:100%;height:auto;right:auto}body.bg-on #s-pick.screen.active{background:rgba(255,255,255,.8);backdrop-filter:blur(2px);margin:10px -6px 0;padding:9px 14px}body.bg-on:has(#s-pick.active) .app>div:first-child{position:relative;z-index:700;background:rgba(255,255,255,.8);backdrop-filter:blur(2px);margin:0 -6px!important;padding:6px 14px!important;border-bottom:1px solid rgba(0,0,0,.12)}html.dark body.bg-on #s-pick.screen.active{background:rgba(20,20,28,.82)}html.dark body.bg-on:has(#s-pick.active) .app>div:first-child{background:rgba(20,20,28,.82)}}
 @media (min-width:900px){body.bg-on{box-sizing:border-box;padding-left:30vw!important;padding-right:30vw!important}}
 body.bg-intro .screen.active{opacity:0;pointer-events:none}
 .screen.active{transition:opacity .7s ease}
@@ -4911,7 +4911,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128AE';
+  sc.src = 'data/borders.js?v=20261128AG';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4940,21 +4940,17 @@ function bgbPaintTall(cv, i) {
   sx.clearRect(0, 0, 320, 180);
   const r = (a, b, w, h, c) => { sx.fillStyle = c; sx.fillRect(a, b, w, h); };
   try { GCSE_BORDERS.D[i](r, BG.bt, 320, 180); } catch (e) {}
-  // Phone: one tall scene below the footer (the left panel of the art, full width). Nothing above the footer is painted.
-  const H = 395, SC = 225;
-  cv.width = 100; cv.height = H; cv.style.height = (innerWidth * H / 100) + 'px';
+  // Phone: a static scene pinned to the bottom of the screen. The menu scrolls over it; nothing is painted above it.
+  // show only the lower part of the art, about 45% of the screen height, so the top of the scene never sits behind the menu
+  const fullPx = innerWidth * 225 / 100;
+  const showPx = Math.min(fullPx, innerHeight * 0.45);
+  const frac = showPx / fullPx;
+  const srcRows = Math.round(180 * frac), H = Math.round(225 * frac);
+  cv.width = 100; cv.height = H; cv.style.height = showPx + 'px';
   const x = cv.getContext('2d');
   x.imageSmoothingEnabled = false;
   x.clearRect(0, 0, 100, H);
-  const sk = (BG.data && BG.data.scenes && BG.data.scenes[i]) ? BG.data.scenes[i].sky : '#f8f7f4';
-  let fy = 0;
-  const ft = [...document.querySelectorAll('body *')].find(e => e.children.length === 0 && /^Spotted an error/.test(e.textContent.trim()));
-  if (ft) fy = Math.round((ft.getBoundingClientRect().bottom + window.scrollY + 8) * 100 / innerWidth);
-  fy = Math.max(0, Math.min(H, fy));
-  x.fillStyle = sk; x.fillRect(0, 0, 100, Math.max(1, fy));
-  x.globalAlpha = 0.9; x.drawImage(bgbTallC, 0, 0, 80, 180, 0, 0, 100, Math.max(1, fy)); x.globalAlpha = 1;
-  x.fillStyle = sk; x.fillRect(0, fy, 100, SC);
-  x.drawImage(bgbTallC, 0, 0, 80, 180, 0, fy, 100, SC);
+  x.drawImage(bgbTallC, 0, 180 - srcRows, 80, srcRows, 0, 0, 100, H);
 }
 function bgbTick() { if (document.hidden || !document.body.classList.contains('bg-on')) return; BG.bt++; bgbPaint(); }
 function bgbRender() {
