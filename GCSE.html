@@ -4966,7 +4966,7 @@ function bgSync(id) {
   document.body.classList.toggle('bg-on', on);
   if (!on) { clearInterval(BG.btimer); BG.btimer = null; return; }
   bgbLoad(() => { if (!was || !BG.btimer || BG.bkey !== bgIndex() + bgbDims().m) { BG.bkey = bgIndex() + bgbDims().m; bgbRender(); } });
-  if (BG.pend && id === 's-pick') { BG.pend = false; bgShowFull(1800); }
+  if (BG.pend && id === 's-pick') { BG.pend = false; if (bgbDims().m !== 'D') bgShowFull(1800); }
 }
 function bgApply() { const a = document.querySelector('.screen.active'); bgSync(a ? a.id : 's-pick'); }
 function bgShowFull(ms) {
@@ -4984,7 +4984,7 @@ function bgShowFull(ms) {
 document.addEventListener('pointerdown', () => { if (document.body.classList.contains('bg-intro') && BG.endFn) BG.endFn(); });
 function bgIntro() {
   if (BG.introDone) return; BG.introDone = true;
-  if (bgIndex() < 0 || rmOn()) return;
+  if (bgbDims().m === 'D' || bgIndex() < 0 || rmOn()) return;
   const a = document.querySelector('.screen.active'); if (!a || a.id !== 's-pick') return;
   bgShowFull(1800);
 }
