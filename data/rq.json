@@ -2942,13 +2942,17 @@
   },
   {
     "paper": "p2b",
-    "q": "In what year did Hawkins create the Triangular Slave Trade?",
-    "a": "1562",
+    "q": "What trade did John Hawkins begin in 1562?",
+    "a": "The Triangular Slave Trade",
     "d": "hard",
     "unit": "Unit 3 – Elizabethan Society",
-    "s": "1562",
-    "alt": [],
-    "t": "y"
+    "s": "Triangular Slave Trade",
+    "alt": [
+      "Triangular slave trade",
+      "Triangular Trade",
+      "Slave trade"
+    ],
+    "t": "x"
   },
   {
     "paper": "p2b",
