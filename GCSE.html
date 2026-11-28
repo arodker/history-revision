@@ -179,7 +179,7 @@ function loadNudge() {
   try {
     if (localStorage.getItem('gcse_nudge') || xpLoad().total > 0 || !document.getElementById('s-pick').classList.contains('active')) return;
     const n = document.createElement('div'); n.id = 'load-nudge';
-    n.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:500;width:max-content;max-width:92vw;background:var(--card);border:1px solid var(--border2);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:.55rem .8rem;font-size:.85rem;display:flex;align-items:center;gap:.6rem';
+    n.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:800;width:max-content;max-width:92vw;background:var(--card);border:1px solid var(--border2);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:.55rem .8rem;font-size:.85rem;display:flex;align-items:center;gap:.6rem';
     n.innerHTML = '<span>Got progress on another device?</span><button onclick="localStorage.setItem(\'gcse_nudge\',\'1\');this.parentNode.remove();pmOpen(\'load\')" style="font-weight:700;background:none;border:none;color:var(--accent,#2563eb);cursor:pointer;white-space:nowrap">Load it</button><button aria-label="Dismiss" onclick="localStorage.setItem(\'gcse_nudge\',\'1\');this.parentNode.remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem">✕</button>';
     document.body.appendChild(n);
     setTimeout(() => { if (n.parentNode) n.remove(); }, 12000);
@@ -3440,6 +3440,7 @@ function ffResolve(ok, pick, canOverride) {
   const tok = ffTok, f = ffFillFor(fdCurrent, ffI+1);
   ffRes[ffI] = { ok: ok, pick: pick };
   const idx = ffI;
+  try { xpAward('flash', ok, 'ff|' + (fdCurrent.front || '') + '|' + (idx + 1), fdCurrent.front, fdCurrent.paper, fdCurrent.unit); } catch (e) {}
   // show the filled sentence for this gap straight away
   ffI = idx + 1;
   document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, idx + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
@@ -3457,6 +3458,7 @@ function ffResolve(ok, pick, canOverride) {
 function ffOverride() {
   if (!ffRes[ffI]) return;
   ffRes[ffI].ok = true;
+  try { xpAward('flash', true, 'ff|' + (fdCurrent.front || '') + '|' + (ffI + 1) + '|ov', fdCurrent.front, fdCurrent.paper, fdCurrent.unit); } catch (e) {}
   ffAdvance();
 }
 function ffAdvance() {
