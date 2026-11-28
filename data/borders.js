@@ -373,6 +373,9 @@ for(var x=sx-30+inward;x<=sx+26-inward;x++){var u=(x-(sx-30))/56;var depth=Math.
   pix(x,top+depth,'#000')}
 /* deck house */
 rr(sx-10,hullTop+dyS(sx-10)-4,8,4,'#2a2a32');
+/* the white funnel, with a black band at the top, amidships between the middle and rear masts */
+var fx=sx+4,fy=hullTop+dyS(fx)-10;
+rr(fx,fy,5,10,'#f2f2f0');rr(fx,fy,5,2,'#1a1a22');rr(fx,fy+9,5,1,'#8a8a92');
 /* masts with square sails; the middle mast leans and snaps as the bergs close */
 var mt=[sx-18,sx-2,sx+12];
 for(var m=0;m<3;m++){var mx=mt[m];var base=hullTop+dyS(mx);var lean=(m===1)?Math.round(cu*4):0;var h=(m===1&&cu>0.85)?26:40;
