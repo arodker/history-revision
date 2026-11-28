@@ -4897,7 +4897,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128F';
+  sc.src = 'data/borders.js?v=20261128G';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -4969,7 +4969,10 @@ function bgbPaintTall(cv, i) {
   if (ft) fy = Math.round((ft.getBoundingClientRect().bottom + window.scrollY + 8) * 100 / innerWidth);
   fy = Math.max(BAND, Math.min(H, fy));
   x.fillStyle = sk; x.fillRect(0, BAND, 100, fy - BAND);
-  for (let y = fy; y < H; y += 56) { x.fillStyle = sk; x.fillRect(0, y, 100, 56); x.drawImage(bgbTallC, 0, 0, 320, 180, 0, y, 100, 56); }
+  // One full-art image directly below the footer. Sky colour sits behind it only within its own height; nothing is painted below it.
+  const IMG = 56;
+  x.fillStyle = sk; x.fillRect(0, fy, 100, IMG);
+  x.drawImage(bgbTallC, 0, 0, 320, 180, 0, fy, 100, IMG);
   x.drawImage(bgbTallC, 0, 0, 320, 60, 0, 0, 100, BAND);
   const P = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w, h); };
   if (BAND_DETAIL[i]) BAND_DETAIL[i](P, BG.bt);
