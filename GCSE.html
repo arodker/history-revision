@@ -4857,8 +4857,19 @@ function bgLoad(cb) {
   sc.onerror = () => { BG.loading = false; };
   document.head.appendChild(sc);
 }
+let bgIntroC = null;
 function bgPaint(cv, i, t, W, H) {
   const x = cv.getContext('2d'), sc = BG.data.scenes[i];
+  /* Phone intro: the same left-panel art as the phone bottom, stretched to fill the screen */
+  if (bgbDims().m === 'P' && window.GCSE_BORDERS && GCSE_BORDERS.D[i]) {
+    if (!bgIntroC) { bgIntroC = document.createElement('canvas'); bgIntroC.width = 320; bgIntroC.height = 180; }
+    const ix = bgIntroC.getContext('2d');
+    ix.clearRect(0, 0, 320, 180);
+    try { GCSE_BORDERS.D[i]((a, b, w, h, c) => { ix.fillStyle = c; ix.fillRect(a, b, w, h); }, t, 320, 180); } catch (e) {}
+    x.imageSmoothingEnabled = false;
+    x.drawImage(bgIntroC, 0, 0, 80, 180, 0, 0, W, H);
+    return;
+  }
   const ox = Math.floor((W - 64) / 2), oy = H - 40;
   x.fillStyle = sc.sky; x.fillRect(0, 0, W, H);
   const g = {W: W, H: H, oy: oy,
@@ -4897,7 +4908,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261128U';
+  sc.src = 'data/borders.js?v=20261128V';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);

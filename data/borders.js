@@ -34,17 +34,24 @@ glow(r,38,164,10,3);glow(r,282,164,10,3);bison(r,18,26);bison(r,6,62);hnd(r,46,4
 flame(r,38,164,t,0,2);flame(r,282,164,t,1,2);for(var k=0;k<6;k++){r(28+((t*2+k*5)%24),130-((t+k*3)%9)*6,1,1,'#ffd060');r(272+((t*2+k*7)%24),130-((t+k*2)%9)*6,1,1,'#ffd060')}
 for(var k=0;k<2;k++){var x=((t*4+k*140)%360)-20,y=3+((t+k)%2)*3;r(x,y,4,3,'#3a2a48');r(x-6,y-2,6,2,'#3a2a48');r(x+4,y-2,6,2,'#3a2a48')}};
 D[1]=function(r,t){fr(r,'#f3d3a4','#8a4a3a','#5a6a30');
+/* legionary marching along the wall walk: outlined helmet, red tunic, shield and spear, legs alternate */
+var sold=function(ox,px,y,ph){var lg=ph%2;
+ r(ox+px,y-1,4,1,'#c33');
+ r(ox+px-1,y,8,2,'#24140a');r(ox+px,y,6,1,'#c9c9d0');
+ r(ox+px+1,y+2,4,3,'#e8b890');r(ox+px+2,y+3,1,1,'#24140a');
+ r(ox+px,y+5,6,6,'#24140a');r(ox+px+1,y+5,4,5,'#c33');r(ox+px+1,y+5,1,5,'#e0605a');
+ r(ox+px-3,y+6,3,6,'#24140a');r(ox+px-2,y+6,1,5,'#e8c060');
+ r(ox+px+1,y+11,2,3-lg,'#24140a');r(ox+px+3,y+11,2,3+lg,'#24140a');
+ r(ox+px+7,y-5,1,19,'#6a4a2a');r(ox+px+6,y-6,3,2,'#c9c9d0')};
 var wl=function(ox){
  r(ox,0,80,40,'#f3d3a4');
- for(var x=0;x<80;x+=10)r(ox+x,46,6,6,'#d6c8a8');
- r(ox,50,80,10,'#c9bca2');
- r(ox,60,80,3,'#e6dcc2');
- r(ox,63,80,103,'#b9a88a');
- for(var y=63;y<166;y+=8){r(ox,y,80,1,'#8f8068');var off=((y>>3)%2)*6;for(var x=off;x<80;x+=12)r(ox+x,y,1,8,'#8f8068')}
- r(ox,166,80,14,'#5a6a30');
- for(var k=0;k<3;k++){var px=ox+((t+k*28)%96)-8,lg=(t+k)%2;
-  r(px-2,41,5,1,'#c0a040');ci(r,px,44,2,'#e0b080');r(px-2,46,5,7,'#b8302a');r(px+2,47,2,5,'#8a2a20');
-  r(px-2,53,1,7-lg,'#333');r(px+1,53,1,7+lg-1,'#333')}
+ for(var x=0;x<80;x+=10){r(ox+x,46,6,1,'#f8f0dc');r(ox+x,47,6,5,'#d6c8a8');r(ox+x,52,6,1,'#8f8068')}
+ r(ox,50,80,10,'#c9bca2');r(ox,50,80,1,'#5a4a38');r(ox,53,80,1,'#e0d4b8');
+ r(ox,60,80,3,'#e6dcc2');r(ox,63,80,1,'#5a4a38');r(ox,64,80,102,'#b9a88a');
+ for(var y=64;y<166;y+=8){r(ox,y,80,1,'#8f8068');r(ox,y+1,80,1,'#cdbfa2');var off=((y>>3)%2)*6;for(var x=off;x<80;x+=12)r(ox+x,y,1,8,'#8f8068')}
+ r(ox,166,80,14,'#5a6a30');r(ox,166,80,1,'#7a8a40');
+ for(var g=0;g<80;g+=7){r(ox+g,167+(g%3),2,1,'#7a8a40');r(ox+g+3,170,1,1,'#4a5a24')}
+ for(var k=0;k<3;k++){var px=((t+k*28)%96)-8;if(px>-8&&px<80)sold(ox,px,36,t+k)}
 };
 wl(0);wl(240);
 };
