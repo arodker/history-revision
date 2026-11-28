@@ -1399,7 +1399,12 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
         </div>
         <div id="fd-unit-breakdown" style="flex:1;font-size:.72rem;margin-top:.1rem"></div>
       </div>
-
+      <!-- Same course-position setting as the hub slider, so it can be changed without going back -->
+      <div class="up-card up-col" id="fd-up-card" style="margin-top:.9rem;padding:.7rem .9rem">
+        <div class="up-head" style="cursor:default"><span class="up-title">How much you have studied</span><span class="up-pos" id="fd-up-pos"></span></div>
+        <div style="position:relative;margin-top:.6rem"><input type="range" id="fd-up-range" min="1" max="15" step="1" value="15" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="How much you have studied" style="position:relative;width:100%"></div>
+        <div class="up-ticks" id="fd-up-ticks"></div>
+      </div>
     </div>
 
     <!-- Drill state -->
@@ -4668,13 +4673,16 @@ function uptoRender() {
   lockRender(); weakNudgeRender();
   r.value = uptoPos();
   document.getElementById('up-pos').textContent = uptoLabel(uptoPos());
+  const fr = document.getElementById('fd-up-range'), fp = document.getElementById('fd-up-pos');
+  if (fr) fr.value = uptoPos();
+  if (fp) fp.textContent = uptoLabel(uptoPos());
   const pr = document.getElementById('pv-range'), pp = document.getElementById('pv-pos');
   if (pr) pr.value = uptoPos();
   if (pp) pp.textContent = uptoLabel(uptoPos());
   const mk = document.getElementById('up-mock');
   if (mk) mk.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
   uptoPaint(uptoPos());
-  ['up-ticks', 'pv-ticks'].forEach(id => {
+  ['up-ticks', 'pv-ticks', 'fd-up-ticks'].forEach(id => {
     const t = document.getElementById(id);
     if (t && !t.children.length) {
       t.innerHTML = COURSE_ORDER.map(p =>
@@ -4686,7 +4694,7 @@ const COURSE_YEAR = {p3:'Y9', p2a:'Y10', p2b:'Y10', p1:'Y11'};
 const UPTO_COL = '#7C5CD6'; // fixed purple, deliberately not one of the paper colours
 function uptoPaint() {
   const col = UPTO_COL;
-  ['up-range', 'pv-range'].forEach(id => {
+  ['up-range', 'pv-range', 'fd-up-range'].forEach(id => {
     const r = document.getElementById(id);
     if (r) r.style.accentColor = col;
     const card = r && r.closest('.up-card');
@@ -4696,9 +4704,12 @@ function uptoPaint() {
 function uptoPreview(v) {
   document.getElementById('up-pos').textContent = uptoLabel(v);
   const pr = document.getElementById('pv-range'), pp = document.getElementById('pv-pos'), hr = document.getElementById('up-range');
+  const fr = document.getElementById('fd-up-range'), fp = document.getElementById('fd-up-pos');
   if (pr && pr.value !== String(v)) pr.value = v;
   if (hr && hr.value !== String(v)) hr.value = v;
+  if (fr && fr.value !== String(v)) fr.value = v;
   if (pp) pp.textContent = uptoLabel(v);
+  if (fp) fp.textContent = uptoLabel(v);
   uptoPaint(v);
 }
 function uptoSave(v) {
