@@ -647,22 +647,27 @@ var sq=(t%6<3)?0:1;
 function slab(x,y,w,h,c){for(var k=0;k<h;k++){var inset=(k<3?0:(k-3)>>1);r(x+inset,y+k,w-inset,1,c)}r(x,y,w,1,'#ffffff')}
 /* open lead of dark water between the floes */
 r(18,31,30,2,'#0e2a44');r(18,31,30,1,'#1a4a6a');
-/* hull, bowed and tilted down to the stern */
-for(var x=14;x<50;x++){var bulge=Math.round(3*Math.sin(Math.PI*(x-14)/36)*(1+sq*0.3));var top=25+Math.round((x-14)/36*4)-bulge;r(x,top,1,6,'#6b4a2a');r(x,top,1,1,'#8a6a40');r(x,top+5,1,1,'#3a2410')}
-for(var x=16;x<49;x+=3){var tp=25+Math.round((x-14)/36*4)-Math.round(3*Math.sin(Math.PI*(x-14)/36));r(x,tp+1,1,4,'#3a2410')}
+/* Endurance: black-hulled three-masted barquentine (square foremast, fore-and-aft main and mizzen), listing and crushed */
+var hy=21+(t%2===0?0:0);
+for(var x=15;x<49;x++){var top=21+Math.round((x-15)/34*3)+(x>40?0:0);var bulge=Math.round(2*Math.sin(Math.PI*(x-15)/34)*(1+sq*0.5));top-=bulge;r(x,top,1,7,'#16181c');r(x,top,1,1,'#7a6a5a')}
+for(var x=18;x<47;x+=4){var tp=21+Math.round((x-15)/34*3);r(x,tp+2,2,2,'#3a3a40')}
+r(46,19,3,2,'#16181c');r(47,17,2,2,'#16181c');r(14,22,2,2,'#16181c');
+r(29,24,3,1,'#8a6a40');r(31,25,2,1,'#8a6a40');r(28,26,1,1,'#c9a03a');
+r(15,20,1,2,'#7a6a5a');
+/* foremast: square-rigged, yards and furled canvas */
+r(22,4,1,18,'#4a3a2a');r(16,6,13,1,'#5a4a3a');r(17,7,11,5,'#d8d2c0');r(17,9,11,1,'#b8b0a0');r(18,13,9,3,'#c8c0b0');r(17,15,11,1,'#8a8070');
+/* mainmast: fore-and-aft gaff sail */
+r(34,2,1,21,'#4a3a2a');for(var y=4;y<17;y++){var w=Math.round((y-4)/12*7)+2;r(35,y,w,1,'#d8d2c0')}
+line(r,35,17,43,17,'#5a4a3a');r(35,4,1,13,'#b8b0a0');
+/* mizzen: smaller gaff sail aft */
+r(43,9,1,13,'#4a3a2a');for(var y=10;y<19;y++){var w2=Math.round((y-10)/8*4)+1;r(44,y,w2,1,'#d8d2c0')}
+/* rigging */
+line(r,22,4,34,2,'#6a5a4a');line(r,34,2,43,8,'#6a5a4a');line(r,22,4,46,18,'#6a5a4a');
 /* crushed ice pressing the hull in from both sides */
 slab(4-sq,24,14,10,'#dcecf6');slab(-4,31,14,9,'#b8dbec');
 slab(44+sq,22,22,12,'#dcecf6');slab(46,31,20,9,'#b8dbec');
 r(14,33,12,1,'#8ab8d0');r(46,33,10,1,'#8ab8d0');
-/* hull crack where the ice has split the planks */
-line(r,30,26,34,31,'#1a0e06');line(r,34,31,33,35,'#1a0e06');
-r(31,27,2,1,'#c9a03a');r(35,30,2,1,'#c9a03a');
-/* broken masts with rigging, the foremast snapped and leaning */
-r(26,8,1,18,'#4a2a10');line(r,26,8,21,18,'#4a2a10');r(21,18,2,1,'#4a2a10');
-r(38,11,1,15,'#4a2a10');
-line(r,26,10,40,12,'#8a7a5a');line(r,38,12,28,25,'#8a7a5a');
-r(19,8+(t%2),5,2,'#c0392b');r(20,8+(t%2),3,1,'#e8c030');
-/* heavy ice ridge pressing on the bow */
+r(31,25,1,6,'#0a0a0c');line(r,31,25,33,30,'#0a0a0c');
 /* spreading cracks in the ice */
 line(r,22,35,12,39,'#2a4a6a');line(r,44,35,56,39,'#2a4a6a');
 /* sled with supply bags, on the ice to the right */
