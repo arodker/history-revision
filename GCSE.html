@@ -3621,6 +3621,7 @@ function fdGetMastered() {
 function fdSetMastered(obj) {
   const today = localDate();
   localStorage.setItem(LS_MASTERED, JSON.stringify({ date: today, cards: obj }));
+  try { bonusSync(obj); } catch (e) {}
 }
 function fdGetOutstanding() {
   return JSON.parse(localStorage.getItem(LS_MISSED) || '[]');
@@ -4837,6 +4838,22 @@ function bonusMarkMastered(paper, key) {
     if (id && all.length && all.every(c => e[fdKey(c)])) bdgAward(id);
   } catch (err) {}
 }
+// Merge every card ticked as mastered (today's marks and any passed in) into the ever-mastered store,
+// then award each paper's bonus once all its cards are in that store.
+function bonusSync(extra) {
+  if (!FD || !FD.length) return;
+  try {
+    const e = JSON.parse(localStorage.getItem(LS_EVER) || '{}');
+    const marks = Object.assign({}, fdGetMastered(), extra || {});
+    let changed = false;
+    Object.keys(marks).forEach(k => { if (marks[k] && !e[k]) { e[k] = true; changed = true; } });
+    if (changed) localStorage.setItem(LS_EVER, JSON.stringify(e));
+    Object.keys(BONUS_PAPER).forEach(p => {
+      const all = FD.filter(c => c.paper === p);
+      if (all.length && all.every(c => e[fdKey(c)])) bdgAward(BONUS_PAPER[p]);
+    });
+  } catch (err) {}
+}
 var BG = {data: null, loading: false, q: [], shown: -2, t: 0, timer: null, pend: false, newIdx: -1};
 function bgChoice() { try { return localStorage.getItem(LS_BG); } catch (e) { return null; } }
 function bgTop() { return xpLevelIdx(xpLoad().total); }
@@ -4990,7 +5007,7 @@ function bgSet(v) { try { localStorage.setItem(LS_BG, String(v)); } catch (e) {}
 function bgTry(i) { bgSet(i); xpCloseLevelUp(); }
 function bgClose() { const o = document.getElementById('bg-pick'); if (o) o.remove(); }
 function bgPick(i) { bgSet(i); bgClose(); }
-function bgOpen() { setMenuClose(); bgLoad(bgPickerRender); }
+function bgOpen() { setMenuClose(); try { bonusSync(); } catch (e) {} bgLoad(bgPickerRender); }
 function bgPickerRender() {
   bgClose();
   const top = bgTop(), cur = bgIndex();
