@@ -6565,15 +6565,27 @@ function bdgDetail(id) {
   const b = BADGES.find(x => x.id === id), got = bdgLoad(), el = document.getElementById('bdg-detail');
   document.querySelectorAll('.bdg').forEach(n => n.classList.toggle('sel', n.dataset.id === id));
   if (!b || !el) return;
+  bdgPlaceDetail(id);
   if (got[id]) { const d = new Date(got[id] + 'T12:00:00'); el.innerHTML = '<b>' + b.e + ' ' + b.n + '</b><br>' + b.h + '<br>Earned ' + d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); }
   else if (b.secret) el.innerHTML = '<b>❓ Secret badge</b><br>Keep exploring to find it.';
   else if (b.unit !== undefined) { const pr = ucProg(b.unit); el.innerHTML = '<b>❓ Not earned yet</b><br>' + b.h + '<br>' + pr.n + ' of ' + pr.total + ' so far'; }
   else el.innerHTML = '<b>❓ Not earned yet</b><br>' + b.h;
 }
+function bdgPlaceDetail(id) {
+  const grid = document.getElementById('pg-badges'), el = document.getElementById('bdg-detail');
+  const btn = grid && grid.querySelector('.bdg[data-id="' + id + '"]');
+  if (!btn || !el) return;
+  let last = btn;
+  grid.querySelectorAll('.bdg').forEach(b => { if (b.offsetTop === btn.offsetTop) last = b; });
+  el.style.gridColumn = '1 / -1';
+  last.after(el);
+}
 function bdgRender() {
   const el = document.getElementById('pg-badges'); if (!el) return;
   const got = bdgLoad(), n = BADGES.filter(b => got[b.id]).length;
   const c = document.getElementById('bdg-count'); if (c) c.textContent = n + ' / ' + BADGES.length;
+  const keep = document.getElementById('bdg-detail');
+  if (keep && keep.parentNode === el) el.parentNode.insertBefore(keep, el.nextSibling);
   el.innerHTML = BADGES.map(b => got[b.id]
     ? '<button class="bdg got" data-id="' + b.id + '"><div class="bdg-c" style="background:' + b.c[0] + ';border-color:' + b.c[1] + '">' + b.e + '</div><div class="bdg-n">' + b.n + '</div></button>'
     : '<button class="bdg lock" data-id="' + b.id + '"><div class="bdg-c">?</div><div class="bdg-n">???</div></button>').join('');
