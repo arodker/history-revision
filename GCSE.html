@@ -3512,9 +3512,9 @@ function ffShow(on) {
 function fdTodayStr() {
   return localDate();
 }
-/* Picker rings show the last 7 days; cards got today are drawn in the full colour */
+/* Picker rings show the last 3 days; cards got today are drawn in the full colour */
 const LS_WEEK = 'gcse_fd_week';
-function fdWeekStart(today) { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); }
+function fdWeekStart(today) { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 2); return d.toISOString().slice(0, 10); }
 function fdWeekLog(slot, got, extra) {
   if (!got) return;
   try {
@@ -3569,7 +3569,7 @@ function fdWeekPaint(slots, totalOf) {
       txtEl.setAttribute('font-size', done ? '14' : '10');
     }
     const cell = gotEl.closest('.fd-wheel-cell');
-    if (cell) cell.title = Math.round(all * 100) + '% in the last 7 days' + (t > 0 ? '\n' + Math.round(t * 100) + '% of cards today' : '');
+    if (cell) cell.title = Math.round(all * 100) + '% in the last 3 days' + (t > 0 ? '\n' + Math.round(t * 100) + '% of cards today' : '');
   });
 }
 function fdGetSession() {
@@ -6899,7 +6899,7 @@ uptoRender();
     {first:1,e:'👋',t:'Welcome',p:'Edexcel GCSE History in one place. This takes 30 seconds. ⚙️ then Tips for this page explains whichever page you are on.'},
     {sel:'.up-card',e:'🎚️',t:'Set how far you have got',p:'Tap to open, then drag to where your class has reached. Games only ask what you have covered.'},
     {sel:'.paper-grid',e:'🚢 🚀 👑 🏛️',t:'Pick a paper',p:'Migration, Cold War, Elizabeth or Weimar. Each has Flashcards, Guide, Dates and Exam Practice.'},
-    {sel:'.fd-wheel-cell,#fd-tracker',e:'⭕',t:'The rings',p:'Each ring shows how many of that paper\'s flashcards you have got right in the last 7 days. The darker part is today. Hover over a ring for the numbers, and a full ring turns gold 🥇.'},
+    {sel:'.fd-wheel-cell,#fd-tracker',e:'⭕',t:'The rings',p:'Each ring shows how many of that paper\'s flashcards you have got right in the last 3 days. The darker part is today. Hover over a ring for the numbers, and a full ring turns gold 🥇.'},
     {sel:'.fd-wheel-cell,#fd-tracker',e:'📌',t:'Pins',p:'A flashcard you miss gets a 📌 and comes back later until you get it right.'},
     {sel:'.btn-mix',e:'🎯',t:'Mixed Retrieval Quiz',p:'Quick recall across papers. Choose papers, difficulty and style.'},
     {sel:'.btn-arc',e:'🕹️',t:'Arcade',p:'Games that test what you have learned. Beat the bosses and earn badges.'},
