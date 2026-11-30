@@ -3255,7 +3255,7 @@ function showQuizEnd() {
     <div style="background:var(--card);border:1.5px dashed var(--border2);border-radius:10px;padding:.7rem .8rem;margin:.75rem 0 .25rem;text-align:left">
       <div style="font-size:.86rem;font-weight:700;margin-bottom:.2rem">Too easy? Challenge yourself</div>
       <div style="font-size:.8rem;color:var(--muted);margin-bottom:.5rem">You got ${pct}% choosing from options. Typing the answer from memory is much harder and much closer to the exam.</div>
-      <button class="btn-go" style="width:100%;padding:.55rem" onclick="setDatesMode('type');startQuizCountdown(false)">⌨️ Type the year instead</button>
+      <button class="btn-go" style="width:100%;padding:.55rem;background:${({p1:'#F0B429',p2a:'#D4537E',p2b:'#1D9E75',p3:'#378ADD'})[currentPaper] || '#555'}" onclick="setDatesMode('type');startQuizCountdown(false)">⌨️ Type the year instead</button>
     </div>` : '';
 
   document.getElementById('d-out').innerHTML = `
