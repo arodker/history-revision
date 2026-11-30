@@ -5098,6 +5098,7 @@ function xpAward(mode, ok, key, label, paper, unit) {
   ub.n++; if (ok) ub.ok++; ub.last = localDate();
   let n = 0, bonus = '';
   const arc = typeof ARC !== 'undefined' && !!ARC.g && !ARC.g.over;
+  if (arc && paper) { ARC.g.paper = paper; ARC.g.unit = unit; }
   if (ok) {
     a.ok++;
     if (mode === 'rapid' || mode === 'date') ucRecord(mode, paper, label);
@@ -5206,9 +5207,10 @@ function practiseUnit(i) {
   fdMode = 'flip';
   fdStart();
 }
-function xpGrant(n, label) {
+function xpGrant(n, label, paper, unit) {
   const x = xpLoad();
   const r = xpAdd(x, n);
+  if (r.gain && paper) { const dd = x.dayu[localDate()] || (x.dayu[localDate()] = {}); const uk = paper + '|' + (unit || ''); dd[uk] = (dd[uk] || 0) + r.gain; }
   xpSave(x);
   xpAfter(r, x, label);
   return r.gain;
@@ -6265,7 +6267,7 @@ function bossDeath() {
   if (g.bonusLv !== g.lv) {
     g.bonusLv = g.lv; g.bonus = 0;
     const want = XP_RULE.bossBonus[Math.min(g.lv, XP_RULE.bossBonus.length - 1)];
-    g.bonus = xpGrant(want, BOSSES[g.lv % BOSSES.length][0] + ' defeated');
+    g.bonus = xpGrant(want, BOSSES[g.lv % BOSSES.length][0] + ' defeated', g.paper || arcPapers()[0], g.unit);
     g.xp = (g.xp || 0) + g.bonus;
   }
   g.phase = 'dead'; g.dying = true; bossRender();
