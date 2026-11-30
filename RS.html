@@ -3175,7 +3175,7 @@ Promise.all([
   fetch('data/rs/flashcards.json?v=20261127f').then(r => { if (!r.ok) throw new Error('rs/flashcards.json: ' + r.status); return r.json(); }),
   fetch('data/rs/kc.json?v=20261125b').then(r => r.ok ? r.json() : []).catch(() => []),
   fetch('data/rs/sowa.json?v=20261126h').then(r => r.ok ? r.json() : []).catch(() => []),
-  fetch('data/rs/keywords.json?v=20261126f').then(r => r.ok ? r.json() : []).catch(() => []),
+  fetch('data/rs/keywords.json?v=20261130b').then(r => r.ok ? r.json() : []).catch(() => []),
 ]).then(([eq, rq, dates, fd, kc, sw, kw]) => {
   const SLOT = SLOT_OF_UNIT;
   const remap = a => a.map(it => { it.pn = it.paper; if (SLOT[it.unit]) it.paper = SLOT[it.unit]; return it; });
@@ -3186,6 +3186,8 @@ Promise.all([
   KC = remap(kc);
   SOWA = remap(sw);
   KWS = remap(kw);
+  // command words are exam skills, not a course unit: one grey pill, always in scope
+  KWS.forEach(k => { if (k.cmd) k.unit = 'Exam skills'; });
   // key and command words also feed Mixed Retrieval, Boss battle and Whack-a-fact
   RQ = RQ.concat(KWS.map(k => ({paper:k.paper, pn:k.pn, unit:k.unit, q:(k.cmd ? 'What command word means “' : 'What key term means “') + String(k.def).replace(/[.\s]+$/, '') + '”?', a:k.term, alt:k.alt || [], kw:1})));
   window._dataLoaded = true;
@@ -4457,6 +4459,7 @@ function paperReached(p) {
 // Cards and topics have a unit; dates and quiz questions only have a paper.
 function inScope(it) {
   if (decOn()) return DEC_SET.includes(it.paper);
+  if (it.unit === 'Exam skills') return true;
   const pos = uptoPos();
   if (pos >= COURSE_FLAT.length) return true;
   const i = UNIT_IDX[it.paper + '|' + it.unit];
@@ -6771,7 +6774,7 @@ function qzUnitPicker() {
   return unitPills({units, off:QZ_OFF, tog:'qzToggleUnit', grp:'qzToggleGroup', c:qzCol()});
 }
 function qzKindAll() { return QZ.kind === 'sowa' ? SOWA : KWS; }
-function qzUS(it) { const k = SLOT_OF_UNIT[it.unit]; return (k && SLOT_STYLE[k]) || qzCol(); }
+function qzUS(it) { if (it.unit === 'Exam skills') return {bg:'#EEEEEE', color:'#444444', border:'#8A8A8A'}; const k = SLOT_OF_UNIT[it.unit]; return (k && SLOT_STYLE[k]) || qzCol(); }
 function qzCol() { return QZ.kind === 'sowa' ? {bg:'#FAEEDA', color:'#633806', border:'#BA7517', solid:'#BA7517', fill:''} : {bg:'#E1F5EE', color:'#085041', border:'#1D9E75', solid:'#1D9E75', fill:''}; }
 function qzOpen(kind) { QZ.kind = kind; QZ_OFF = new Set(); showScreen('s-qz'); qzSetup(); }
 function qzSetup() {

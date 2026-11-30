@@ -30,9 +30,9 @@
   "alt": [],
   "def": "Collections of sayings by the Prophet Muhammad. Muslims see Muhammad as a role model, so look for guidance in his sayings.",
   "d": [
-   "Kutubullah",
-   "Sahifah",
-   "Zabur"
+   "Shari'ah",
+   "Surah",
+   "Ummah"
   ]
  },
  {
@@ -55,8 +55,8 @@
   "def": "The holiest book in Islam",
   "d": [
    "Hadith",
-   "Injil",
-   "Surah"
+   "Tawrat",
+   "Zabur"
   ]
  },
  {
@@ -90,9 +90,9 @@
   "alt": [],
   "def": "God's justice. A Shi'a Muslim word. Muslims believe that God will make everything fair for everyone in the end.",
   "d": [
-   "Akhirah",
-   "Imamah",
-   "Risalah"
+   "Tawhid",
+   "Nubuwwah",
+   "Akhirah"
   ]
  },
  {
@@ -114,9 +114,9 @@
   "alt": [],
   "def": "Belief that there is only one Allah and he is one being.",
   "d": [
-   "Omnipotence",
-   "Immanence",
-   "Beneficence"
+   "Shirk",
+   "Nubuwwah",
+   "Adl"
   ]
  },
  {
@@ -186,9 +186,9 @@
   "alt": [],
   "def": "An action against Allah's will.",
   "d": [
-   "Jahannam",
-   "Adl",
-   "Al-Qadr"
+   "Shirk",
+   "Nahl anil munkar",
+   "Jahannam"
   ]
  },
  {
@@ -222,9 +222,9 @@
   "alt": [],
   "def": "A messenger chosen by Allah to teach people about how to live the right life.",
   "d": [
-   "Jibril",
+   "Imam",
    "Khalifah",
-   "Imam"
+   "Malaikah"
   ]
  },
  {
@@ -234,9 +234,9 @@
   "alt": [],
   "def": "The Sunni Muslim name (equivalent of Nubuwwah in Shi'a) for the belief in the 124,000 prophets (messengers from Allah).",
   "d": [
+   "Nubuwwah",
    "Imamah",
-   "Tawhid",
-   "Adl"
+   "Khalifah"
   ]
  },
  {
@@ -390,7 +390,7 @@
   "alt": [],
   "def": "The Arabic name for angels. Angels do tasks for Allah in the universe. Every person has angels on their left and right shoulder that record their good and bad actions.",
   "d": [
-   "Al-Qadr",
+   "Jinn",
    "Nubuwwah",
    "Risalah"
   ]
@@ -438,9 +438,9 @@
   "alt": [],
   "def": "The laws and plans of Allah for the universe. This includes natural laws that science studies, but also the destiny for things that Allah has already decided.",
   "d": [
-   "Malaikah",
    "Tawhid",
-   "Resurrection"
+   "Akhirah",
+   "Adl"
   ]
  },
  {
@@ -499,8 +499,8 @@
   "def": "When people live together as a couple without being married.",
   "d": [
    "Adultery",
-   "Remarriage",
-   "Nikah"
+   "Nikah",
+   "Divorce"
   ]
  },
  {
@@ -510,9 +510,9 @@
   "alt": [],
   "def": "The Arabic word for marriage. In Islam it is seen as a contract (legal agreement) between two people.",
   "d": [
-   "Divorce",
-   "Remarriage",
-   "Annulment"
+   "Cohabitation",
+   "Khitan",
+   "Aqiqah"
   ]
  },
  {
@@ -522,9 +522,9 @@
   "alt": [],
   "def": "Having children.",
   "d": [
-   "Blended family",
-   "Family planning",
-   "Nuclear family"
+   "Contraception",
+   "Cohabitation",
+   "Surrogacy"
   ]
  },
  {
@@ -570,9 +570,9 @@
   "alt": [],
   "def": "When two people who already have children marry and bring their children together into one new household.",
   "d": [
-   "Procreation",
-   "Surrogacy",
-   "Nuclear family"
+   "Nuclear family",
+   "Single-parent family",
+   "Extended family"
   ]
  },
  {
@@ -582,9 +582,9 @@
   "alt": [],
   "def": "Where there is a mother, father, and their biological children, living together as one unit.",
   "d": [
-   "Procreation",
-   "Surrogacy",
-   "Blended family"
+   "Blended family",
+   "Single-parent family",
+   "Extended family"
   ]
  },
  {
@@ -594,9 +594,9 @@
   "alt": [],
   "def": "When a woman has another couple's fertilised egg placed into her womb so that she has the pregnancy for them (as they would not be able to have children otherwise)",
   "d": [
-   "Blended family",
-   "Procreation",
-   "Nuclear family"
+   "IVF",
+   "Adoption",
+   "Contraception"
   ]
  },
  {
@@ -618,9 +618,9 @@
   "alt": [],
   "def": "The Arabic word for the call to prayer",
   "d": [
-   "Jummah prayer",
    "Aqiqah",
-   "Khitan"
+   "Khitan",
+   "Shahadah"
   ]
  },
  {
@@ -1363,8 +1363,8 @@
   "def": "The Christian belief that God is one single God in three persons (Father, Son/Jesus and Holy Spirit).",
   "d": [
    "Incarnation",
-   "Holy Spirit",
-   "Omnipotence"
+   "Ascension",
+   "Monotheism"
   ]
  },
  {
@@ -1398,8 +1398,8 @@
   "alt": [],
   "def": "The belief that God made the world exactly as the Bible says, in six days and in the order the Bible gives.",
   "d": [
-   "Agnostic",
-   "Atheist",
+   "Evolution",
+   "Big Bang",
    "Humanist"
   ]
  },
@@ -1410,9 +1410,9 @@
   "alt": [],
   "def": "The Christian belief that God (Jesus) became a human being on earth. This word is Latin for 'to become flesh (a physical body)'.",
   "d": [
-   "Jesus Christ",
    "Trinity",
-   "Resurrection"
+   "Ascension",
+   "Epiphany"
   ]
  },
  {
@@ -1458,9 +1458,9 @@
   "alt": [],
   "def": "When Jesus rose up from the dead and came back to life in his body. Christians believe all people will be raised to life again after death.",
   "d": [
+   "Ascension",
    "Purgatory",
-   "Incarnation",
-   "Salvation"
+   "Immortal soul"
   ]
  },
  {
@@ -1531,8 +1531,8 @@
   "def": "A perfect place that lasts forever which Christians believe they will go when they die.",
   "d": [
    "Hell",
-   "Immortal soul",
-   "Resurrection"
+   "Purgatory",
+   "Limbo"
   ]
  },
  {
@@ -1543,8 +1543,8 @@
   "def": "A place of punishment and pain away from God which lasts forever. Many Christians believe those who do not follow God will go there when they die.",
   "d": [
    "Heaven",
-   "Immortal soul",
-   "Day of Judgement"
+   "Purgatory",
+   "Limbo"
   ]
  },
  {
@@ -1554,9 +1554,9 @@
   "alt": [],
   "def": "A place which Roman Catholic Christians believe in. It is where the souls of the dead are punished to clean them of sins ready for Heaven.",
   "d": [
-   "Resurrection",
-   "Universalism",
-   "Immortal soul"
+   "Heaven",
+   "Hell",
+   "Limbo"
   ]
  },
  {
@@ -1578,9 +1578,9 @@
   "alt": [],
   "def": "The part of a person that Christians believe will never die, but will live on in the afterlife.",
   "d": [
-   "Hell",
-   "Universalism",
-   "Heaven"
+   "Resurrection",
+   "Salvation",
+   "Atonement"
   ]
  },
  {
@@ -1593,8 +1593,8 @@
   "def": "The belief that God is all-good and all-loving, so would never do anything bad.",
   "d": [
    "Omnipotence",
-   "Moral evil",
-   "Natural evil"
+   "Omniscience",
+   "Omnipresence"
   ]
  },
  {
@@ -1604,9 +1604,9 @@
   "alt": [],
   "def": "These are bad things involving suffering that are done by people. For example, war.",
   "d": [
-   "Omnibenevolence",
-   "Omnipotence",
-   "Free will"
+   "Natural evil",
+   "Original sin",
+   "Sin"
   ]
  },
  {
@@ -1616,8 +1616,8 @@
   "alt": [],
   "def": "Suffering that is not caused by people, such as earthquakes and floods.",
   "d": [
-   "Omnibenevolence",
-   "Omnipotence",
+   "Moral evil",
+   "Original sin",
    "Free will"
   ]
  },
@@ -1628,9 +1628,9 @@
   "alt": [],
   "def": "All-powerful. Christians think God is all-powerful - God can do anything at all.",
   "d": [
-   "Omnibenevolence",
-   "Moral evil",
-   "Free will"
+   "Omniscience",
+   "Omnipresence",
+   "Omnibenevolence"
   ]
  },
  {
@@ -1689,8 +1689,8 @@
   "def": "Someone who believes that God does not exist.",
   "d": [
    "Agnostic",
-   "Creationism",
-   "Monotheist"
+   "Humanist",
+   "Polytheist"
   ]
  },
  {
@@ -1712,9 +1712,9 @@
   "alt": [],
   "def": "Someone who is married having sex with someone other than who they are married to. Also called 'cheating' or having an affair.",
   "d": [
-   "Sin",
-   "Law",
-   "Moral evil"
+   "Theft",
+   "Blasphemy",
+   "Sin"
   ]
  },
  {
@@ -1736,9 +1736,9 @@
   "alt": [],
   "def": "The human ability to make our own choices about what we do.",
   "d": [
-   "Omnibenevolence",
+   "Predestination",
    "Omnipotence",
-   "Moral evil"
+   "Omniscience"
   ]
  },
  {
@@ -1821,8 +1821,8 @@
   "def": "An approach to right and wrong that says people should always do the most loving thing in each circumstance.",
   "d": [
    "Utilitarianism",
-   "Retribution",
-   "Justice"
+   "Natural law",
+   "Divine command theory"
   ]
  },
  {
@@ -1844,9 +1844,9 @@
   "alt": [],
   "def": "A court case where ordinary citizens listen to the evidence and decide whether the accused is guilty (and so whether they will be punished).",
   "d": [
+   "Fair trial",
    "Capital punishment",
-   "Justice",
-   "Law"
+   "Restorative justice"
   ]
  },
  {
@@ -1856,9 +1856,9 @@
   "alt": [],
   "def": "Another name for the death penalty - where a government orders a person killed because of a crime they have done.",
   "d": [
-   "Law",
-   "Fair trial",
-   "Trial by jury"
+   "Imprisonment",
+   "Community service",
+   "Fines"
   ]
  },
  {
@@ -1904,9 +1904,9 @@
   "alt": [],
   "def": "A form of Christian worship that has no set actions and words - no script.",
   "d": [
-   "Creed",
-   "39 Articles of Religion",
-   "Sermon"
+   "Liturgical",
+   "Sermon",
+   "Creed"
   ]
  },
  {
@@ -1916,7 +1916,7 @@
   "alt": [],
   "def": "A talk or teaching from a church leader, often looking at teachings in the Bible and applying them to issues Christians might face today.",
   "d": [
-   "39 Articles of Religion",
+   "Creed",
    "Worship",
    "Liturgical"
   ]
@@ -1953,8 +1953,8 @@
   "def": "Apply holy oil to someone's head. It is seen as a sign of God's blessing the person and ceremony.",
   "d": [
    "Baptism",
-   "Sacrament",
-   "Eucharist"
+   "Eucharist",
+   "Confirmation"
   ]
  },
  {
@@ -1965,7 +1965,7 @@
   "def": "An important Christian ceremony, such as baptism. Roman Catholic Christians believe that God changes the spiritual world during a ….",
   "d": [
    "Worship",
-   "Anoint",
+   "Sermon",
    "Pilgrimage"
   ]
  },
@@ -2013,7 +2013,7 @@
   "def": "A journey done for a special religious reason - often to visit an important religious place.",
   "d": [
    "Missionary",
-   "Worship",
+   "Sacrament",
    "Holy Week"
   ]
  },
@@ -2061,8 +2061,8 @@
   "def": "Someone doing the Christian 'mission' - looking to spread Christianity; often by trying to help those in need.",
   "d": [
    "Evangelism",
-   "Local church",
-   "Denomination"
+   "Parish",
+   "Ecumenism"
   ]
  },
  {
@@ -2084,9 +2084,9 @@
   "alt": [],
   "def": "Where Christians try to work together with other denominations. Some Christians hope that someday all the denominations can return to being one single Christian denomination.",
   "d": [
+   "Denomination",
    "Parish",
-   "Evangelism",
-   "Local church"
+   "Missionary"
   ]
  },
  {
@@ -2217,8 +2217,8 @@
   "def": "A Christian set of rules about when it is right to go to war and how the war must be fought. For example, it must be for a good reason and keep destruction to what is needed (and no more).",
   "d": [
    "Pacifist",
-   "Conscientious objector",
-   "Weapons of mass destruction"
+   "Holy War",
+   "Passive resistance"
   ]
  },
  {
@@ -2228,9 +2228,9 @@
   "alt": [],
   "def": "A war ordered by a religious leader to defend a religion or religious place; or to spread religious belief.",
   "d": [
-   "Pacifist",
-   "Terrorism",
-   "Conscientious objector"
+   "Just War theory",
+   "Jihad",
+   "Passive resistance"
   ]
  },
  {
@@ -2242,9 +2242,9 @@
   ],
   "def": "Nuclear or chemical arms that can cause damage and death over a large area.",
   "d": [
-   "Just War theory",
-   "Conscientious objector",
-   "Pacifist"
+   "Chemical weapons",
+   "Nuclear deterrence",
+   "Conventional weapons"
   ]
  },
  {
@@ -2255,8 +2255,8 @@
   "def": "An approach to choosing what is right or wrong that says people should try to the action that bring about the greatest amount of happiness, considering all the people affected.",
   "d": [
    "Situation ethics",
-   "Just War theory",
-   "Pacifist"
+   "Natural law",
+   "Divine command theory"
   ]
  },
  {
