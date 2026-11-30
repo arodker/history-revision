@@ -6722,12 +6722,14 @@ function qzVariant(item, j) {
 }
 // Hide words of the term that the definition repeats, unless a wrong option shares them too
 const QZ_GEN = new Set(['muslim','muslims','christian','christians','allah','god','people','church','islam','life']);
+// synonym clues shown in place of the blank, keyed by the masked stem
+const QZ_SYN = {judge:'assesses', resur:'raised'};
 function qzMaskDef(item) {
   // stems: "Resurrection" also hides "resurrected", "Creationism" hides "created"
   const stems = String(item.term).toLowerCase().split(/[^a-z']+/).filter(w => w.length >= 4 && !QZ_GEN.has(w)).map(w => w.length >= 9 ? w.slice(0, 5) : w).filter(w => !item.d.some(o => o.toLowerCase().includes(w)));
   const stemmed = new Set(stems.filter(w => w.length === 5));
   let t = escHtml(item.def);
-  stems.forEach(w => { t = t.replace(new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (w.length >= 5 && w.length < 9 && stemmed.has(w) ? "[a-z']*" : "(?:s|es|ed|ing|ly)?\\b"), 'gi'), '_____'); });
+  stems.forEach(w => { t = t.replace(new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (w.length >= 5 && w.length < 9 && stemmed.has(w) ? "[a-z']*" : "(?:s|es|ed|ing|ly)?\\b"), 'gi'), QZ_SYN[w] ? '(' + QZ_SYN[w] + ')' : '_____'); });
   return t;
 }
 function qzMake(kind, item, variant) {
