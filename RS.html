@@ -2772,11 +2772,7 @@ function drawExamCard(q) {
         </div>
         <div class="card-q" style="font-weight:600">${q.q}</div>
         ${q.hints && q.hints.length ? `<div style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem"><span style="font-style:italic">You may use:</span><ul style="margin:.35rem 0 0 1rem;padding:0">${q.hints.map(h => `<li style="font-weight:400">${h}</li>`).join('')}</ul></div>` : ''}
-       <div class="btn-row">
-          <button class="btn-sm" onclick="tog('er');this.textContent=this.textContent==='🔍 Show indicative content'?'🔍 Hide indicative content':'🔍 Show indicative content'">🔍 Show indicative content</button>
-
-        </div>
-        <div class="reveal" id="er">${contentHtml}</div>
+       
       </div>
     </div>`;
 }
@@ -6504,7 +6500,7 @@ uptoRender();
       {sel:'#d-go,#d-start-btn',e:'▶️',t:'Start',p:'Dates you miss are saved as 📌 hard dates to practise again.'}
     ],
     exam:[
-      {sel:'#e-type,#exam-route-grid',e:'✏️',t:'Choose a question',p:'Pick a question type and write a full exam answer, then compare it with the indicative content.'},
+      {sel:'#e-type,#exam-route-grid',e:'✏️',t:'Choose a question',p:'Pick a question type and write a full exam answer.'},
       {sel:'#src-picker',e:'📜',t:'Pick a source',p:'Choose a source type, or 🎲 take a random one.'}
     ],
     rapidsetup:[
@@ -7047,11 +7043,11 @@ function exRender() {
   const k = SLOT_OF_UNIT[EX.q.u], st = k && SLOT_STYLE[k] ? SLOT_STYLE[k] : {bg:'#E3EAF7', color:'#1F3864', border:'#5B7FBF'};
   let qt = EX.q.q[EX.part] || '';
   if (EX.part === 'd') qt += ' In your response you should: refer to ' + (/Christian|Church/.test(EX.q.u) ? 'Christian' : 'Muslim') + ' teachings' + (EX.q.nr ? ', refer to a non-religious viewpoint' : '') + ' and reach a justified conclusion.';
-  body.innerHTML = top + '<div class="ex-h">✍️ Practice questions</div><p class="ex-sub">Questions from your revision guides. Write your answer, then mark it yourself.</p>' + exTabs() +
+  body.innerHTML = top + '<div class="ex-h">✍️ Practice questions</div><p class="ex-sub">Questions from your revision guides. Write your answer.</p>' + exTabs() +
     '<div class="ex-card"><h3>' + exCW(P.title) + '<span class="ex-marks">' + P.marks + '</span></h3><div class="ex-q"><span class="ex-pill" style="background:' + st.bg + ';color:' + st.color + ';border-color:' + st.border + '">' + escHtml(EX.q.u) + ': ' + escHtml(EX.q.t) + '</span><br>' + exCW(escHtml(qt)) + '</div>' +
     '<textarea class="ex-ta" id="ex-ta" placeholder="Write your answer here. Target: ' + P.nTxt + '."></textarea>' +
-    '<div class="ex-row"><button class="ex-btn" onclick="exCheck()">Check my answer</button><button class="ex-btn sec" onclick="exNew();exRender()">New question</button></div>' +
-    '<div class="ex-chk" id="ex-chk"></div><div id="ex-mk"></div></div>' + tbl;
+    '<div class="ex-row"><button class="ex-btn sec" onclick="exNew();exRender()">New question</button></div>' +
+    '</div>' + tbl;
 }
 function exCheck() {
   const t = document.getElementById('ex-ta').value.trim(), P = EX_PARTS[EX.part], out = [], Q = EX.q[EX.part];
