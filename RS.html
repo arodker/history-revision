@@ -7047,7 +7047,7 @@ function exRender() {
     '<div class="ex-card"><h3>' + exCW(P.title) + '<span class="ex-marks">' + P.marks + '</span></h3><div class="ex-q"><span class="ex-pill" style="background:' + st.bg + ';color:' + st.color + ';border-color:' + st.border + '">' + escHtml(EX.q.u) + ': ' + escHtml(EX.q.t) + '</span><br>' + exCW(escHtml(qt)) + '</div>' +
     '<textarea class="ex-ta" id="ex-ta" placeholder="Write your answer here. Target: ' + P.nTxt + '."></textarea>' +
     '<div class="ex-row"><button class="ex-btn sec" onclick="exNew();exRender()">New question</button></div>' +
-    '</div>' + tbl;
+    '</div>' + (EX.part === 'd' ? exToolkit() : '') + tbl;
 }
 function exCheck() {
   const t = document.getElementById('ex-ta').value.trim(), P = EX_PARTS[EX.part], out = [], Q = EX.q[EX.part];
