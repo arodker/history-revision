@@ -975,6 +975,7 @@ select.sel-p3{background:#EAE9FC;color:#2B267E;border-color:#4F46E5}
 #s-pick .yr-pill{font-size:.68rem;padding:.15rem .5rem}
 #s-pick .up-card{margin:.4rem 0;padding:.4rem .7rem .45rem}
 #up-card.dec-on input[type=range]{opacity:.35}#up-dec.on{background:#7C5CD6;border-color:#7C5CD6;color:#fff}#up-card.up-col #up-body{display:none}#up-card:not(.up-col) .xp-chev{transform:rotate(180deg)}#up-card .up-head{display:flex;align-items:baseline;gap:.5rem}#up-card .up-pos{flex:1;text-align:right;font-weight:700}
+#qz-up-card.dec-on input[type=range]{opacity:.35}#qz-up-dec.on{background:#7C5CD6;border-color:#7C5CD6;color:#fff}#qz-up-card.up-col #qz-up-body{display:none}#qz-up-card:not(.up-col) .xp-chev{transform:rotate(180deg)}#qz-up-card .up-head{display:flex;align-items:baseline;gap:.5rem}#qz-up-card .up-pos{flex:1;text-align:right;font-weight:700}
 #s-pick .start-line{font-size:.85rem;margin:.1rem 0 .4rem}
 .step-lbl{display:flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:700;margin:.5rem 0 .2rem}
 .step-n{display:inline-flex;align-items:center;justify-content:center;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--text);color:var(--bg);font-size:.7rem;font-weight:800;flex:none}
@@ -4613,6 +4614,8 @@ function uptoRender() {
   const qr = document.getElementById('qz-up-range'), qp = document.getElementById('qz-up-pos');
   if (qr) qr.value = uptoPos();
   if (qp) qp.textContent = uptoLabel(uptoPos());
+  const qc = document.getElementById('qz-up-card'); if (qc) qc.classList.toggle('dec-on', decOn());
+  const qd = document.getElementById('qz-up-dec'); if (qd) { qd.classList.toggle('on', decOn()); qd.setAttribute('aria-pressed', decOn() ? 'true' : 'false'); }
   const pr = document.getElementById('pv-range'), pp = document.getElementById('pv-pos');
   if (pr) pr.value = uptoPos();
   if (pp) pp.textContent = uptoLabel(uptoPos());
@@ -4632,7 +4635,7 @@ const COURSE_YEAR = _m(u => u.y);
 const UPTO_COL = '#7C5CD6'; // fixed purple, deliberately not one of the paper colours
 function uptoPaint() {
   const col = UPTO_COL;
-  ['up-range', 'pv-range'].forEach(id => {
+  ['up-range', 'pv-range', 'qz-up-range'].forEach(id => {
     const r = document.getElementById(id);
     if (r) r.style.accentColor = col;
     const card = r && r.closest('.up-card');
@@ -6785,18 +6788,29 @@ function qzCol() { return QZ.kind === 'sowa' ? {bg:'#FAEEDA', color:'#633806', b
 function qzOpen(kind) { QZ.kind = kind; QZ_OFF = new Set(); showScreen('s-qz'); qzSetup(); }
 // same course slider as the home page (linked through LS_UPTO and uptoPreview/uptoSave)
 function qzUpCard() {
-  return '<div class="up-card up-col" style="margin:0 0 .75rem;padding:.7rem .9rem"><div class="up-head" style="cursor:default"><span class="up-title">Set how much you have studied</span><span class="up-pos" id="qz-up-pos">' + esc(uptoLabel(uptoPos())) + '</span></div><div style="position:relative;margin-top:.9rem"><input type="range" id="qz-up-range" min="1" max="' + COURSE_FLAT.length + '" step="1" value="' + uptoPos() + '" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="Course position" style="position:relative"></div></div>';
+  const ticks = ['Y9','Y10'].map(y => {
+    const ks = COURSE_ORDER.filter(p => COURSE_YEAR[p] === y); const wt = ks.length - (y === 'Y9' ? 1 : 0);
+    const yc = {Y9:'#16A34A',Y10:'#F97316'}[y];
+    return '<span style="flex:' + wt + ';border-color:' + yc + ';background:color-mix(in srgb,' + yc + ' 14%,transparent);color:' + yc + ';font-weight:700">' + y + '</span>';
+  }).join('');
+  const dec = decOn();
+  return '<div class="up-card up-col' + (dec ? ' dec-on' : '') + '" id="qz-up-card" style="margin:.9rem 0 0"><div class="up-head" id="qz-up-tog" role="button" tabindex="0" aria-expanded="false" style="cursor:pointer" onclick="qzUpToggle()"><span class="up-title">Set how much you have studied</span><span class="up-pos" id="qz-up-pos">' + esc(uptoLabel(uptoPos())) + '</span><span class="xp-chev">▾</span></div><div id="qz-up-body"><div style="position:relative;margin-top:.9rem"><input type="range" id="qz-up-range" min="1" max="' + COURSE_FLAT.length + '" step="1" value="' + uptoPos() + '" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="Course position" style="position:relative"></div><div class="up-ticks" id="qz-ticks">' + ticks + '</div><button class="hub-pill' + (dec ? ' on' : '') + '" id="qz-up-dec" onclick="decToggle()" aria-pressed="' + (dec ? 'true' : 'false') + '" style="margin-top:.5rem">📝 December mock</button></div></div>';
+}
+function qzUpToggle() {
+  const el = document.getElementById('qz-up-card'), hd = document.getElementById('qz-up-tog'); if (!el || !hd) return;
+  const open = el.classList.contains('up-col');
+  el.classList.toggle('up-col', !open); hd.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function qzSetup() {
   const k = QZ.kind, n = qzPoolFor(k).length, tot = qzScope(k).length, c = qzCol();
   const tb = m => { const on = QZ.mode === m; return 'flex:1;border-radius:8px;padding:8px;' + (on ? 'background:' + c.bg + ';color:' + c.color + ';border-color:' + c.border : 'background:var(--surface);color:var(--muted);border-color:var(--border2)'); };
   document.getElementById('qz-body').innerHTML =
-    '<div class="qz-h">' + (k === 'sowa' ? '“ SoWA Quiz' : '🔑 Key Word Quiz') + '</div>' + qzUpCard() +
+    '<div class="qz-h">' + (k === 'sowa' ? '“ SoWA Quiz' : '🔑 Key Word Quiz') + '</div>' +
     (n ? '<button class="btn-go" style="background:' + c.solid + ';margin-bottom:1rem" onclick="qzCountdown()">▶ Start quiz</button>' + '<p style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Mode</p>' +
     '<div style="display:flex;gap:8px;margin-bottom:.75rem"><button class="rq-star" style="' + tb('pick') + '" onclick="QZ.mode=\'pick\';qzSetup()">📋 Pick answer</button>' +
     '<button class="rq-star" style="' + tb('type') + '" onclick="QZ.mode=\'type\';qzSetup()">⌨️ Type the answer</button></div>' +
     '<p style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.25rem 0 .5rem">Units studied so far</p>' + qzUnitPicker()
-    : ('<p style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.25rem 0 .5rem">Units studied so far</p>' + qzUnitPicker() + '<div class="empty">' + (tot ? 'Tick at least one unit to start.' : 'Nothing here yet for the units you have reached.') + '</div>'));
+    : ('<p style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.25rem 0 .5rem">Units studied so far</p>' + qzUnitPicker() + '<div class="empty">' + (tot ? 'Tick at least one unit to start.' : 'Nothing here yet for the units you have reached.') + '</div>')) + qzUpCard();
 }
 function qzCountdown(missedOnly) {
   const c = qzCol(); let n = 3;
