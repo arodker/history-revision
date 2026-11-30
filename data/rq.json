@@ -370,11 +370,20 @@
   {
     "paper": "p3",
     "q": "Under what conditions could a married couple receive a loan of 1000 marks?",
-    "a": "The wife had to leave her job, and both partners had to be Aryan and healthy",
+    "a": "The wife quit work",
     "d": "medium",
     "unit": "Unit 4 – Life in Nazi Germany",
-    "s": "The wife left her job; both partners Aryan and healthy",
-    "alt": [],
+    "s": "Wife quits work",
+    "alt": [
+      "Wife stops working",
+      "The wife stops working",
+      "Wife stays at home",
+      "The wife stays at home",
+      "Wife gives up work",
+      "The wife gives up work",
+      "Wife leaves her job",
+      "The wife left her job"
+    ],
     "t": "t"
   },
   {
