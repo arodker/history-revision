@@ -728,8 +728,8 @@ select.sel-p3{background:#E6F1FB;color:#185FA5;border-color:#378ADD}
 .up-pos{font-size:.72rem;color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .up-title{white-space:nowrap}
 .up-card input[type=range]{width:100%;margin:.3rem 0 .1rem;accent-color:#378ADD}
-.up-ticks{display:flex;gap:2px;font-size:.62rem;color:var(--muted)}
-.up-ticks span{text-align:center;border-top:3px solid;padding-top:2px;overflow:hidden;white-space:nowrap;line-height:1.25;font-size:.58rem}
+.up-ticks{position:relative;height:2.6rem;font-size:.62rem;color:var(--muted)}
+.up-ticks span{position:absolute;top:0;bottom:auto;text-align:center;border-top:3px solid;padding-top:2px;overflow:hidden;white-space:nowrap;line-height:1.25;font-size:.58rem}
 .up-ticks em{font-style:normal;font-weight:700;opacity:.8}
 .pv-h{font-size:1.3rem;font-weight:700;margin:.6rem 0 .2rem}
 .pv-sub{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
@@ -4694,8 +4694,15 @@ function uptoRender() {
   ['up-ticks', 'pv-ticks', 'fd-up-ticks'].forEach(id => {
     const t = document.getElementById(id);
     if (t && !t.children.length) {
-      t.innerHTML = COURSE_ORDER.map(p =>
-        '<span style="flex:' + P[p].units.length + ';border-color:' + PAPER_COL[p] + '">' + PAPER_NAME[p].replace(' & Nazi Germany', '') + ' <em>' + COURSE_YEAR[p] + '</em></span>').join('');
+      // band edges use the same mapping as the slider thumb, so each unit end sits under its thumb position
+      const edge = k => 'calc(9px + (100% - 18px) * ' + ((k - 1) / 14) + ')';
+      let cum = 0;
+      t.innerHTML = COURSE_ORDER.map(p => {
+        const s0 = cum; cum += P[p].units.length;
+        const left = s0 === 0 ? '0px' : edge(s0);
+        const right = cum >= COURSE_FLAT.length ? '0px' : 'calc(100% - ' + edge(cum) + ')';
+        return '<span style="left:' + left + ';right:' + right + ';border-color:' + PAPER_COL[p] + '">' + PAPER_NAME[p].replace(' & Nazi Germany', '') + ' <em>' + COURSE_YEAR[p] + '</em></span>';
+      }).join('');
     }
   });
 }
