@@ -1143,7 +1143,7 @@ select.sel-p3{background:#EAE9FC;color:#2B267E;border-color:#4F46E5}
 
 <!-- SCREEN 1: PAPER PICKER -->
 <div class="screen active" id="s-pick">
-  <div id="exam-luck" style="display:none;background:#FFF1BF;border:2px solid #EF9F27;color:#5A3A00;border-radius:14px;padding:.8rem .8rem;margin:0 0 .7rem;text-align:center;animation:luckpop .5s ease-out"></div>
+  <div id="exam-luck" style="position:relative;display:none;background:#FFF1BF;border:2px solid #EF9F27;color:#5A3A00;border-radius:14px;padding:.8rem .8rem;margin:0 0 .7rem;text-align:center;animation:luckpop .5s ease-out"></div>
   <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem">
     <h1 style="margin:0;font-size:1.45rem;font-weight:700">GCSE Geography Hub</h1>
   </div>
@@ -6215,8 +6215,8 @@ function examCountRender() {
   const lbl = n.n.replace('Paper ', 'P').replace(/ mock/i, ' Mock') + (/mock/i.test(n.n) ? '' : ' Exam');
   dot.innerHTML = '<span class="cal-pre">' + lbl + ': </span><b>' + (n.days === 0 ? 'today' : n.days + (n.days === 1 ? ' day' : ' days')) + '</b>';
   const lk = document.getElementById('exam-luck'), td = all.filter(e => e.days <= 1);
-  if (lk) { lk.style.display = td.length ? 'block' : 'none';
-    lk.innerHTML = td.map(e => '<div style="font-size:1.05rem;font-weight:700">Good luck in your ' + e.n + ' exam!</div>' +
+  if (lk) { lk.style.display = td.length && !localStorage.getItem('exam_luck_off_' + localDate()) ? 'block' : 'none';
+    lk.innerHTML = '<button type="button" aria-label="Dismiss" onclick="this.parentNode.style.display=&#39;none&#39;;localStorage.setItem(&#39;exam_luck_off_&#39;+localDate(),&#39;1&#39;)" style="position:absolute;top:2px;right:6px;background:none;border:none;font-size:1.1rem;line-height:1;cursor:pointer;color:inherit">&#10005;</button>' + td.map(e => '<div style="font-size:1.05rem;font-weight:700">Good luck in your ' + e.n + ' exam!</div>' +
       '<div style="font-size:.88rem;font-weight:600;margin-top:.15rem">Try to master all the ' + e.n.replace(/ mock/i, '') + ' flashcards.</div>').join('');
     try { const k = 'geo_luck_' + localDate(); if (td.some(e => e.days === 0) && !localStorage.getItem(k)) { localStorage.setItem(k, '1'); setTimeout(() => { if (typeof fdFireConfetti === 'function') fdFireConfetti(); }, 600); } } catch (e) {} }
   btn.title = soon ? n.n + (n.days === 0 ? ' today' : ' in ' + n.days + (n.days === 1 ? ' day' : ' days')) : 'Exam dates';
