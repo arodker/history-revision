@@ -6337,14 +6337,11 @@ function examCountRender() {
   dot.style.display = 'inline';
   const lbl = n.n.replace('Paper ', 'P').replace(/ mock/i, ' Mock') + (/mock/i.test(n.n) ? '' : ' Exam');
   dot.innerHTML = '<span class="cal-pre">' + lbl + ': </span><b>' + (n.days === 0 ? 'today' : n.days + (n.days === 1 ? ' day' : ' days')) + '</b>';
-  const lk = document.getElementById('exam-luck'), td = all.filter(e => e.days === 0);
-  if (lk) { lk.style.display = td.length ? 'block' : 'none'; if (td.length) {
-      const M = [['\u{1F340}', 'Good luck Y10!', 'You have done the work. Trust it.'], ['\u{1F389}', 'Today is the day!', 'Read every question twice, then write.'], ['\u{1F4AA}', 'You have got this!', 'Deep breath. One question at a time.'], ['\u{1F31F}', 'Time to shine, Y11!', 'Every answer you remember started as a flashcard.'], ['\u{1F3C6}', 'Go and show them!', 'You have got this.'], ['\u{1F9E0}', 'Stay calm, stay sharp', 'Plan your time and keep writing.']];
-      if (window.__luckIdx === undefined) window.__luckIdx = Math.floor(Math.random() * M.length);
-      const m = M[window.__luckIdx];
-      lk.innerHTML = '<div style="font-size:1.35rem;font-weight:800;letter-spacing:.01em">' + m[0] + ' ' + m[1] + ' ' + m[0] + '</div><div style="font-size:.88rem;font-weight:600;margin-top:.15rem">' + td.map(e => e.n.replace('Paper ', 'P').replace(/ mock/i, ' Mock')).join(' and ') + ' today</div>';
-    } else lk.innerHTML = '';
-    try { const k = 'rs_luck_' + localDate(); if (td.length && !localStorage.getItem(k)) { localStorage.setItem(k, '1'); setTimeout(() => { if (typeof fdFireConfetti === 'function') fdFireConfetti(); }, 600); } } catch (e) {} }
+  const lk = document.getElementById('exam-luck'), td = all.filter(e => e.days <= 1);
+  if (lk) { lk.style.display = td.length ? 'block' : 'none';
+    lk.innerHTML = td.map(e => '<div style="font-size:1.05rem;font-weight:700">Good luck in your ' + e.n + ' exam!</div>' +
+      '<div style="font-size:.88rem;font-weight:600;margin-top:.15rem">Try to master all the ' + e.n.replace(/ mock/i, '') + ' flashcards.</div>').join('');
+    try { const k = 'rs_luck_' + localDate(); if (td.some(e => e.days === 0) && !localStorage.getItem(k)) { localStorage.setItem(k, '1'); setTimeout(() => { if (typeof fdFireConfetti === 'function') fdFireConfetti(); }, 600); } } catch (e) {} }
   btn.title = soon ? n.n + (n.days === 0 ? ' today' : ' in ' + n.days + (n.days === 1 ? ' day' : ' days')) : 'Exam dates';
   const row = e => '<div style="display:flex;justify-content:space-between;gap:1.2rem;font-size:.85rem;padding:.2rem 0;color:var(--text)"><span>' + e.n.replace(' mock', '') + ' \u00b7 ' + e.d.getDate() + ' ' + e.d.toLocaleString('en-GB', {month: 'short'}) + '</span><b>' + (e.days === 0 ? 'Today' : e.days + (e.days === 1 ? ' day' : ' days')) + '</b></div>';
   const m = all.filter(e => /mock/.test(e.n)), r = all.filter(e => !/mock/.test(e.n));
