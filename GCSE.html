@@ -3019,7 +3019,8 @@ function renderQ() {
         <div class="quiz-fb" id="qfb"></div>
       </div>`;
   } else {
-    const others = shuffle(DATES.filter(d => d.paper === currentPaper && d.event !== item.event && inScope(d))).slice(0, 3).map(d => d.event);
+    const yr0 = (item.date.match(/\d{4}/) || [item.date])[0];
+    const others = shuffle(DATES.filter(d => d.paper === currentPaper && d.event !== item.event && inScope(d) && (d.date.match(/\d{4}/) || [d.date])[0] !== yr0)).slice(0, 3).map(d => d.event);
     const opts = shuffle([item.event, ...others]);
     const optsHtml = opts.map((o, i) => {
       const formatted = /[—–-]/.test(o) ? o.replace(/^([^—–-]+)(—|–|-)/, '<strong>$1</strong>$2') : '<strong>' + o + '</strong>';
