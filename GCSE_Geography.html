@@ -6198,7 +6198,10 @@ setTimeout(() => { try { bdgCheck(false); bdgRenderHome(); } catch (e) {} }, 150
   if (canHover) { el.addEventListener('mouseenter', () => { if (!el.dataset.pin) set(true); }); el.addEventListener('mouseleave', () => { if (!el.dataset.pin) set(false); }); }
 })();
 // ----- exam countdown (edit dates here: [label, 'YYYY-MM-DD'])
-const EXAMS = []; // Geography exam dates not supplied yet
+const EXAMS = [
+  ['Paper 1 mock', '2026-12-04'], ['Paper 3 mock', '2026-12-10'], ['Paper 2 mock', '2026-12-11'],
+  ['Paper 1', '2027-05-18'], ['Paper 2', '2027-05-26'], ['Paper 3', '2027-06-10']
+];
 function examCountRender() {
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const all = EXAMS.map(e => { const p = e[1].split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]); return {n: e[0], d: d, days: Math.round((d - t0) / 864e5)}; }).filter(e => e.days >= 0);
