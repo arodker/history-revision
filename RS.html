@@ -6328,7 +6328,7 @@ setTimeout(() => { try { bdgCheck(false); bdgRenderHome(); } catch (e) {} }, 150
   if (canHover) { el.addEventListener('mouseenter', () => { if (!el.dataset.pin) set(true); }); el.addEventListener('mouseleave', () => { if (!el.dataset.pin) set(false); }); }
 })();
 // ----- exam countdown (edit dates here: [label, 'YYYY-MM-DD'])
-const EXAMS = [['December mock', '2026-12-07'], ['Paper 1 mock', '2027-02-08'], ['Paper 2 mock', '2027-02-22'], ['Paper 1 (Islam)', '2027-05-13'], ['Paper 2 (Christianity)', '2027-05-21']];
+const EXAMS = [['December mock', '2026-12-07'], ['Paper 1 mock', '2027-02-08'], ['Paper 2 mock', '2027-02-22'], ['Paper 1', '2027-05-13'], ['Paper 2', '2027-05-21']];
 function examCountRender() {
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const all = EXAMS.map(e => { const p = e[1].split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]); return {n: e[0], d: d, days: Math.round((d - t0) / 864e5)}; }).filter(e => e.days >= 0);
@@ -6350,7 +6350,7 @@ function examCountRender() {
     } else lk.innerHTML = '';
     try { const k = 'rs_luck_' + localDate(); if (td.length && !localStorage.getItem(k)) { localStorage.setItem(k, '1'); setTimeout(() => { if (typeof fdFireConfetti === 'function') fdFireConfetti(); }, 600); } } catch (e) {} }
   btn.title = soon ? n.n + (n.days === 0 ? ' today' : ' in ' + n.days + (n.days === 1 ? ' day' : ' days')) : 'Exam dates';
-  const row = e => '<div style="display:flex;justify-content:space-between;gap:1.2rem;font-size:.85rem;padding:.2rem 0;color:var(--text);white-space:nowrap"><span>' + e.n.replace(' mock', '') + ' \u00b7 ' + e.d.getDate() + ' ' + e.d.toLocaleString('en-GB', {month: 'short'}) + '</span><b>' + (e.days === 0 ? 'Today' : e.days + (e.days === 1 ? ' day' : ' days')) + '</b></div>';
+  const row = e => '<div style="display:flex;justify-content:space-between;gap:1.2rem;font-size:.85rem;padding:.2rem 0;color:var(--text)"><span>' + e.n.replace(' mock', '') + ' \u00b7 ' + e.d.getDate() + ' ' + e.d.toLocaleString('en-GB', {month: 'short'}) + '</span><b>' + (e.days === 0 ? 'Today' : e.days + (e.days === 1 ? ' day' : ' days')) + '</b></div>';
   const m = all.filter(e => /mock/.test(e.n)), r = all.filter(e => !/mock/.test(e.n));
   const hd = s => '<div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:.3rem 0 .15rem">' + s + '</div>';
   const pd = document.getElementById('pv-dates');
