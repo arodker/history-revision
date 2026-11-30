@@ -857,6 +857,9 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
 .dq-play{display:block;width:100%;padding:.8rem;border:0;border-radius:10px;background:#EF9F27;color:#412402;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
 .dq-play:hover{background:#BA7517;color:#fff}
 .dq-mini{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#dq-card.slim{padding:0;background:none;border:0;margin:.1rem 0 .6rem}
+.dq-slim{display:inline-block;padding:.35rem .8rem;border:0;border-radius:8px;background:#EF9F27;color:#412402;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+.dq-slim:hover{background:#BA7517;color:#fff}
 .dq-mini b{font-size:.95rem}
 .dq-mini .dq-ms{font-size:1.05rem;letter-spacing:.05em}
 .dq-mini .dq-mc{font-size:.72rem;color:var(--muted);flex:1;min-width:6rem}
@@ -4095,10 +4098,8 @@ function renderCard(){
   var started=s&&s.res.length>0;
   var seen=false;try{seen=!!localStorage.getItem('cr_dq_seen');}catch(e){}
   var played=started||Object.keys(hist()).length>0;
-  card.innerHTML=(played?'':'<span class="dq-flag'+(seen?'':' p')+'">NEW</span>')+'<div class="dq-hero"><div class="dq-hg"><span>\u{1F451}</span>Tudors</div><div class="dq-hb"><span>\u{1F680}</span>Cold War</div></div>'
-    +'<div class="dq-body"><p class="dq-name">'+esc(QNAME.toUpperCase())+'</p><p class="dq-s" style="margin:.2rem 0 .7rem">#'+dailyNo(today())+' \u00b7 10 questions \u00b7 15 seconds each'+(st?' \u00b7 \u{1F525} '+st+(st===1?' day':' days'):'')+'</p>'
-    +'<button class="dq-play" onclick="dqOpen()">'+(started?'Continue today\u2019s Quizker':'Play today\u2019s Quizker')+'</button></div>';
-  card.className='on hero';
+  card.innerHTML='<button class="dq-slim" onclick="dqOpen()">'+(started?'Continue today\u2019s Y12 Quizker':'Play today\u2019s Y12 Quizker')+'</button>';
+  card.className='on slim';
 }
 function cdText(){var m=Math.max(0,Math.ceil(secsLeft()/60));return m<=0?'a moment':Math.floor(m/60)+'h '+(m%60)+'m';}
 window.dqOpen=function(){try{localStorage.setItem('cr_dq_seen','1');}catch(e){}showScreen('s-daily');};
