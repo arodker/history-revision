@@ -4034,18 +4034,18 @@ function isDateAns(a){return /\b(1\d{3}|20\d{2})\b/.test(a)||/\b(january|februar
 function build(date,rq,dt,ex,cap){
   ex=ex||{};
   var r=rng(hash('dq|'+date+(ex.__salt||''))),tudor,i;
-  var tRq=rq.filter(function(x){return rqOk(x)&&!ex[x.q]&&easyOk(x,ex)&&(x.section==='mtc'||x.section==='elizabeth');});
-  var cRq=rq.filter(function(x){return rqOk(x)&&!ex[x.q]&&easyOk(x,ex)&&x.section==='coldwar';});
+  var tRq=rq.filter(function(x){return rqOk(x)&&!isDateAns(x.a)&&!ex[x.q]&&easyOk(x,ex)&&(x.section==='mtc'||x.section==='elizabeth');});
+  var cRq=rq.filter(function(x){return rqOk(x)&&!isDateAns(x.a)&&!ex[x.q]&&easyOk(x,ex)&&x.section==='coldwar';});
   var tDt=dt.filter(function(x){return dtOk(x)&&!ex['In which year did this happen? '+x.event.replace(/\s+[\u2014\u2013]\s+/g,': ')]&&(x.section==='mtc'||x.section==='elizabeth');});
   var cDt=dt.filter(function(x){return dtOk(x)&&!ex['In which year did this happen? '+x.event.replace(/\s+[\u2014\u2013]\s+/g,': ')]&&x.section==='coldwar';});
   var r0=r,res=null,tries;
   for(tries=0;tries<40;tries++){
   for(i=0;i<20;i++){
-    tudor=pickRq(tRq,5,r).map(function(x){return mkRq(x,'t');}).concat(shuf(tDt,r).slice(0,1).map(function(x){return mkDt(x,'t',r);}));
+    tudor=pickRq(tRq,6,r).map(function(x){return mkRq(x,'t');});
     var m=tudor.filter(function(q){return q.ss==='mtc';}).length;
     if(m>=2&&m<=4)break;
   }
-  var cw=pickRq(cRq,3,r).map(function(x){return mkRq(x,'c');}).concat(shuf(cDt,r).slice(0,1).map(function(x){return mkDt(x,'c',r);}));
+  var cw=pickRq(cRq,4,r).map(function(x){return mkRq(x,'c');});
   if(tudor.length<6||cw.length<4)return null;
   res=shuf(tudor.concat(cw),r);
   if(!cap||res.filter(function(q){return isDateAns(q.a);}).length<=3)break;
