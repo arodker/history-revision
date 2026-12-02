@@ -461,10 +461,7 @@ if(oa>0){var ohx=246+Math.round(Math.sin(t/3)), ohy=Math.round(152-(oph<0.25?oph
 }
 floe(242,140,76,12);
 pg(256,140,'#14141c',0);pg(270,140,'#14141c',3);pg(298,140,'#14141c',5);pg(312,140,'#14141c',1);
-/* the chick: smaller and darker grey, with a fluffy white belly, standing on the same row as the others */
-var cb=(t+2)%8<4?0:-1;
-r(281,135+cb,6,5,'#4a4a56');r(280,136+cb,8,4,'#4a4a56');r(282,136+cb,4,3,'#e8e8ea');r(280,137+cb,1,2,'#4a4a56');r(287,137+cb,1,2,'#4a4a56');
-r(283,132+cb,3,3,'#4a4a56');r(282,133+cb,1,1,'#f0a030');r(282,140,2,1,'#f0a030');r(285,140,2,1,'#f0a030');
+pg(284,140,'#14141c',2);
 /* snow storm over the whole scene */
 r(0,0,320,180,'rgba(220,236,246,0.10)');
 for(var k=0;k<70;k++){var sx2=((k*37+t*5-k%4*3)%340)-10,sy2=((k*53+t*7)%190)-6;var fz=k%3;r(sx2,sy2,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx2-3,sy2-1,3,1,'rgba(255,255,255,.4)')}
