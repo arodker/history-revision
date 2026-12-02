@@ -486,12 +486,26 @@ var fship=function(r,fx,fy,t,k){ci(r,fx+13,fy+2,18,'rgba(255,120,40,.14)');r(fx,
   for(var j=0;j<4;j++){var fl=(t+j+k)%4,x2=fx+3+j*5;r(x2,fy-12-fl*2,4,8+fl*2,(j+k)%2?'#ff7a2a':'#ffb030');r(x2+1,fy-16-fl*2,2,5,'#ffe060')}
   for(var s2=0;s2<4;s2++){var sy=fy-22-((t*2+s2*7+k*5)%34);ci(r,fx+8+s2*4,sy,2+(s2%2),'rgba(70,60,60,.55)')}};
 fship(r,2,146,t,0);fship(r,40,152,t,1);
-fship(r,246,134,t,1);fship(r,274,120,t,2);
-r(254,74,4,46,'#6a4a2a');bx(r,250,118,12,6,'#2a1a0a',null,null,'#1a0e06');
-for(var k=0;k<6;k++)r(252+k*2,86+k*3,2,2,'#ffb060');
-r(298,40,4,70,'#5a3a20');r(292,28,16,14,'#2a1a10');var bf=t%3;r(297,22-bf,6,10,'#ff9a30');r(298,18-bf,4,6,'#ffe060');
-ci(r,300,22,12,'rgba(255,160,60,.15)');ci(r,300,22,8,'rgba(255,190,90,.2)');
-ln(r,246,160,314,160,'#2a4a6a');
+/* right panel: the Globe Theatre on the Bankside, a timber drum with three galleries and a thatched roof with a flag, groundlings standing in the yard */
+r(240,146,80,34,'#7a6a40');r(240,146,80,2,'#9a8a5a');
+for(var q=0;q<80;q+=6)r(240+q,162+(q%3),3,1,'#6a5a30');
+/* stage roof on posts, projecting into the yard */
+r(262,136,36,3,'#3a2414');r(264,139,2,8,'#5a3418');r(294,139,2,8,'#5a3418');
+/* the drum: timber frame with white infill, three galleries */
+r(246,104,68,44,'#f2ead8');
+for(var gy2=104;gy2<148;gy2+=14)r(246,gy2,68,2,'#5a3418');
+for(var px2=246;px2<314;px2+=8)r(px2,104,2,44,'#5a3418');
+for(var y5=108;y5<146;y5+=14)for(var x5=248;x5<312;x5+=8)r(x5,y5,1,1,'#8a7a60');
+/* thatch roof: a tapering cone, the reeds shimmering as the wind moves over them */
+for(var ry=0;ry<14;ry++){var rw=Math.round(30-ry*1.6);r(280-rw,96+ry,rw*2,1,(ry+(t>>2))%3?'#c9a050':'#b08a3a')}
+/* flagpole and a flag that flaps */
+r(280,74,1,22,'#4a3420');
+var fw=(t%4<2)?0:1;r(281,74,9,5,'#c0392b');r(281,79+fw,9,2,'#e8c030');
+/* groundlings in the yard: standing, shifting on their feet, some with a hand raised */
+for(var gi=0;gi<9;gi++){var gx2=249+gi*7+((gi*3)%4), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
+  r(gx2,150-bob,3,3,'#d8b890');r(gx2-1,153-bob,5,5,gcol);
+  if(gi%3===0&&(t>>2)%2)r(gx2+4,146-bob,1,4,'#d8b890')}
+
 };
 D[18]=function(r,t){
 function ell(x,y,rx,ry,c){for(var dy=-ry;dy<=ry;dy++){var w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));if(w>0)r(x-w,y+dy,2*w,1,c)}}
