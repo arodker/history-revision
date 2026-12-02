@@ -37,7 +37,7 @@ D[1]=function(r,t){
 /* Roman aqueduct: a dawn sky with a low sun, distant hills and cypresses, a stone channel carried on arches with
    coursed masonry, keystones and moss, water flowing and dripping from the channel, and grass with a stone path. */
 var sky=['#2e5f9e','#4a7fc0','#6c9fd6','#9cc4e6','#cfe3ef','#f2e2bd','#f6cf95'];
-var wl=function(ox){
+var wl=function(ox,rt){
   for(var b=0;b<7;b++)r(ox,b*16,80,16,sky[b]);
   /* low sun with a soft halo */
   glow(r,ox+62,22,12,4,'255,236,170');
@@ -50,6 +50,27 @@ var wl=function(ox){
   for(var x=0;x<80;x++){var h=Math.round(14+7*Math.sin(x/9)+4*Math.sin(x/3.7));r(ox+x,108-h,1,h+2,'#7d9c7a');var h2=Math.round(9+5*Math.sin((x+11)/7)+2*Math.sin(x/2.3));r(ox+x,118-h2,1,h2+2,'#5f7f57')}
   /* cypresses, swaying from the top */
   var cyp=function(x,base,h){for(var j=0;j<h;j++){var w=Math.max(1,Math.round(2.6*(1-j/h)+0.5));var sw=Math.round(Math.sin((t+j)/7)*(j/h)*1.2);r(x-w+sw,base-j,w*2,1,j%3?'#2f4f30':'#3d6a3a')}};
+  if(rt){
+  /* right panel: no aqueduct. Grass and a stone terrace, a plinth with a bronze helmet, and a red cloak streaming from a pole */
+  r(ox,152,80,4,'#4e5e2a');r(ox,156,80,24,'#5a6a30');r(ox,156,80,1,'#7a8a40');
+  for(var g2=0;g2<80;g2+=5){var gs2=(((t+g2)%6)<3)?0:1;r(ox+g2+gs2,154+(g2%3),1,2,'#7a8a40');r(ox+g2+3,160,1,1,'#4a5a24')}
+  cyp(ox+4,158,38);
+  r(ox+4,170,72,4,'#b8ab8a');for(var j3=0;j3<72;j3+=9)r(ox+4+j3,170,1,4,'#8e8266');
+  r(ox+14,166,1,1,'#f0e08a');r(ox+60,167,1,1,'#e8a0b0');
+  /* plinth with a moulded cap */
+  r(ox+24,136,32,34,'#c8bca0');r(ox+24,136,32,1,'#e6dcc2');r(ox+24,169,32,1,'#7a6a52');r(ox+24,136,1,34,'#e6dcc2');r(ox+55,136,1,34,'#7a6a52');
+  r(ox+20,132,40,5,'#e6dcc2');r(ox+20,136,40,1,'#7a6a52');
+  /* bronze helmet: dome, brim, cheek guards and a red crest that ripples in the wind */
+  var hcx=ox+40,hcy=124;
+  for(var dy=-11;dy<=0;dy++){var hw3=Math.round(Math.sqrt(121-dy*dy));r(hcx-hw3,hcy+dy,hw3*2,1,dy<-7?'#e8c870':'#b8862e')}
+  r(hcx-12,hcy,24,3,'#8a6a20');r(hcx-11,hcy+1,22,1,'#5a4214');
+  r(hcx-9,hcy+3,5,7,'#a8782a');r(hcx+4,hcy+3,5,7,'#a8782a');
+  for(var cr2=0;cr2<16;cr2++){var cwv=Math.round(Math.sin((t+cr2*2)/3)*1.4);r(hcx-6+cr2,hcy-12-(cr2>>3)+cwv,1,3,cr2%2?'#b22222':'#d64a3a')}
+  /* a pole with a red cloak streaming from it */
+  r(ox+58,96,1,38,'#6b4a2a');r(ox+56,96,5,2,'#8a6a40');
+  for(var cl2=0;cl2<18;cl2++){var wv2=Math.round(Math.sin((t+cl2*1.5)/2.5)*(cl2/18)*4);var len2=24+(cl2%3)*2;r(ox+59+cl2,98,1,len2+wv2,cl2%4<2?'#a8282a':'#c84a4a')}
+  for(var fo=0;fo<18;fo+=5)r(ox+59+fo,100,1,6,'#e88a7a');
+  }else{
   /* channel: stone coping, water flowing left to right, a dark joint beneath */
   r(ox,40,80,3,'#e6dcc2');r(ox,43,80,1,'#8a7a5a');
   r(ox,44,80,4,'#2f78c4');
@@ -89,8 +110,9 @@ var wl=function(ox){
   var px=ox+((t*0.35+30)%130)-25;var ws=Math.round(t/2)%2;
   ci(r,px,160,2,'#e8b890');r(px-2,158,4,2,'#5a3a20');r(px-2,162,4,6,'#7a4a2a');r(px-2,162,1,6,'#5a3a20');
   r(px-2,168,1,4+ws,'#3a2a20');r(px+1,168,1,4-ws,'#3a2a20');ln(r,px+4,157,px+4,173,'#6b4a2a');r(px+3,157,2,2,'#b8a880');
+  }
 };
-wl(0);wl(240);
+wl(0,false);wl(240,true);
 };
 D[3]=function(r,t){sky5(r,0,80);sky5(r,240,80);r(0,0,320,12,'#4aa8e0');
 ci(r,30,40,14,'#fff3a0');ci(r,30,40,11,'#fff9c8');for(var k=0;k<12;k++){var a=k*Math.PI/6+(t%2)*0.13;ln(r,30+Math.round(Math.cos(a)*17),40+Math.round(Math.sin(a)*17),30+Math.round(Math.cos(a)*(22+(k%2)*4)),40+Math.round(Math.sin(a)*(22+(k%2)*4)),'#fff3a0')}
@@ -605,22 +627,29 @@ for(var k3=0;k3<6;k3++){var sy=76-((t*3+k3*13)%44);r(8+k3*12+((t+k3)%3),sy,1,1,'
 /* smoke, two layers */
 for(var k4=0;k4<4;k4++){var sy2=60-((t*2+k4*11)%40);ci(r,18+k4*17,sy2,3+(k4%2),'rgba(70,64,62,.5)')}
 for(var k5=0;k5<3;k5++){var sy3=44-((t+k5*15)%30);ci(r,30+k5*18,sy3,5,'rgba(50,46,44,.35)')}
-/* right panel: the dome with ribs, lantern and fire inside */
-r(240,88,80,62,'#8a7f70'); r(240,84,80,5,'#6a6058');
-for(var y3=62;y3<88;y3++){var hw=Math.round(Math.sqrt(26*26-(88-y3)*(88-y3)));r(280-hw,y3,hw*2,1,'#9a9080');r(280-hw,y3,1,1,'#b0a494');r(280+hw-1,y3,1,1,'#6a6058')}
-for(var rb=-20;rb<=20;rb+=5)r(280+rb,64,1,22,'#7a7068');
-r(268,60,24,3,'#c0b8a8');
-r(276,50,8,14,'#7a7068'); r(274,48,12,3,'#c0b8a8'); r(279,44,2,5,'#6a6058');
-for(var x4=248;x4<316;x4+=12)for(var y4=96;y4<144;y4+=24){
-  r(x4-1,y4-1,8,12,'#3a342e');
-  r(x4,y4,6,10,((t+x4+y4)%4<2)?'#ff7a2a':'#2a1e18');
-  if(((t+x4+y4)%4<2))r(x4+1,y4+1,4,4,'#ffd060');
+/* right panel: a shopfront with a striped awning and a barrow of banknotes at the kerb; notes blow across the panel */
+r(240,84,80,66,'#8a7f70'); r(240,80,80,5,'#6a6058'); r(240,79,80,1,'#9a9080');
+for(var by2=86;by2<150;by2+=8)for(var bx2=240+((by2>>3)%2)*5;bx2<320;bx2+=10)r(bx2,by2,9,1,'#7a6f60');
+r(248,98,58,2,'#c0392b');
+for(var aw=248;aw<306;aw+=6)r(aw,100,3,10,(aw/6|0)%2?'#c0392b':'#f2ede0');
+r(250,110,54,34,'#3a342e');
+r(252,112,50,30,((t>>3)%2)?'#e8b060':'#d89a48');r(252,112,50,1,'#fff0c0');
+for(var sh=0;sh<4;sh++)r(252+sh*13,112,1,30,'#6a4a2a');
+r(256,118,8,6,'#f2ede0');r(278,122,8,6,'#f2ede0');r(296,118,6,6,'#f2ede0');
+/* barrow of banknotes at the kerb */
+r(258,148,28,8,'#5a4a30');r(258,148,28,1,'#7a6a4a');r(258,155,28,1,'#2a1e10');r(254,142,4,6,'#4a3a20');
+for(var bn=0;bn<6;bn++)r(262+bn*4,138-(bn%2),4,4,bn%2?'#7aa86a':'#d8c8a0');
+ci(r,266,158,3,'#111');ci(r,282,158,3,'#111');
+/* notes tumble in the wind: each turns (narrows) as it drifts across the panel, at its own speed */
+for(var nn=0;nn<10;nn++){
+  var nx=240+((nn*43+t*(1.4+(nn%3)*0.6))%110)-15;
+  var ny=12+((nn*29+t*(0.5+(nn%2)*0.3))%130);
+  var tw=(t+nn*3)%8, nw=tw<4?4:2, nc=nn%3?'#e6dcb8':'#b8d4a8';
+  if(nx>=240&&nx<320&&ny<150){r(nx,ny,nw,2,nc);r(nx,ny,nw,1,'#fff8e0');r(nx+1,ny+1,1,1,'#7a6a40')}
 }
-/* fire inside the dome opening */
-for(var k6=0;k6<7;k6++){var fh2=6+((t+k6*2)%5)*4,fx2=264+k6*6;
-  r(fx2,62-fh2,4,fh2,'#c8401a');r(fx2+1,62-fh2+1,2,fh2-2,'#ff7a2a');r(fx2+1,62-fh2+3,1,fh2-5,'#ffe060')}
-for(var k7=0;k7<4;k7++){var sy4=40-((t*2+k7*9)%34);ci(r,270+k7*12,sy4,4,'rgba(60,55,55,.45)')}
-/* two fire engines in the street, one per panel, pumping water up into the burning buildings */
+/* a few notes caught higher up, drifting over the top of the panel */
+for(var hn=0;hn<4;hn++){var hx=240+((hn*71+t*1.8)%100)-10, hy=4+((hn*17+t*0.4)%26);if(hx>=240&&hx<320){r(hx,hy,5,2,'#e8dcc0');r(hx+1,hy,3,1,'#fff8e0')}}
+/* a fire engine in the street, pumping water up into the burning west wing */
 var engine=function(x,base){
   r(x,base-14,14,10,'#b3261e');r(x,base-14,14,1,'#e05a48');
   r(x+3,base-12,6,4,'#9ad0e8');
@@ -636,7 +665,6 @@ var jet=function(nx,ny,tx,ty){
   ci(r,tx,ty,3,'rgba(200,230,255,.45)');
 };
 engine(6,172);jet(46,156,40,96);
-engine(250,172);jet(290,156,278,64);
 /* glow on the street */
 r(0,140,320,40,'rgba(255,120,40,.10)');
 }
