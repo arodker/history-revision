@@ -486,42 +486,36 @@ var fship=function(r,fx,fy,t,k){ci(r,fx+13,fy+2,18,'rgba(255,120,40,.14)');r(fx,
   for(var j=0;j<4;j++){var fl=(t+j+k)%4,x2=fx+3+j*5;r(x2,fy-12-fl*2,4,8+fl*2,(j+k)%2?'#ff7a2a':'#ffb030');r(x2+1,fy-16-fl*2,2,5,'#ffe060')}
   for(var s2=0;s2<4;s2++){var sy=fy-22-((t*2+s2*7+k*5)%34);ci(r,fx+8+s2*4,sy,2+(s2%2),'rgba(70,60,60,.55)')}};
 fship(r,2,146,t,0);fship(r,40,152,t,1);
-/* right panel: the camera is inside the yard of the Globe, looking across it: the top gallery and a balcony with a balustrade and hangings wrap the back wall, the stage stands on posts under a canopy, and groundlings fill the foreground */
-/* the back wall of the tiring house */
-r(240,86,80,62,'#e4d8bc');
-/* top gallery: timber posts and white infill */
-r(240,88,80,16,'#f2ead8');r(240,103,80,1,'#5a3418');
-for(var wp=240;wp<320;wp+=6)r(wp,88,2,16,'#5a3418');
-/* the balcony: a balustrade with close balusters, and red hangings at each end that move in the wind */
-r(240,104,80,2,'#5a3418');
-for(var bp=240;bp<320;bp+=2)r(bp,106,1,13,'#5a3418');
-r(240,119,80,1,'#5a3418');
-var hang=(t%4<2)?0:1;
-r(240,106,10,13+hang,'#a8282a');r(241,106,2,13+hang,'#c84a4a');
-r(310,106,10,13+(1-hang),'#a8282a');r(313,106,2,13+(1-hang),'#c84a4a');
-/* the tiring house doors behind the stage */
-r(268,108,8,12,'#2a1a10');r(268,107,8,1,'#2a1a10');
-r(248,110,6,10,'#3a2414');r(306,110,6,10,'#3a2414');
-/* canopy on two columns with capitals */
-r(254,90,4,32,'#7a5a30');r(302,90,4,32,'#7a5a30');
-r(252,88,8,3,'#c9a060');r(300,88,8,3,'#c9a060');
-r(250,86,60,3,'#3a2414');r(252,89,56,2,'#2a1a10');
-/* the stage: a raised platform with a lit top, a front face of boards */
-r(254,120,52,2,'#d8b478');
-r(254,122,52,7,'#8a6a40');
-for(var sb=254;sb<306;sb+=6)r(sb,122,1,7,'#5a3a20');
-r(254,129,52,1,'#3a2414');
-/* thatch overhang along the top, the reeds shimmering */
-for(var th2=0;th2<12;th2++){r(240,84-th2,80,1,(th2+(t>>2))%3?'#c9a050':'#b08a3a')}
-/* the flag over the yard, seen above the eaves */
-r(312,44,1,40,'#4a3420');var fv=(t%4<2)?0:1;r(313,44,6,5,'#c0392b');r(313,48+fv,6,2,'#e8c030');
-/* the yard floor in front of the stage */
-r(240,130,80,50,'#7a6a40');r(240,130,80,2,'#9a8a5a');
-for(var yq=0;yq<80;yq+=6)r(240+yq,138+(yq%3)*4,3,1,'#6a5a30');
-/* groundlings in the foreground, nearer and larger, facing the stage; some with a hand raised */
-for(var gi=0;gi<7;gi++){var gx2=242+gi*12+((gi*5)%4), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
-  r(gx2,154-bob,5,4,'#d8b890');r(gx2-1,158-bob,7,12,gcol);
-  if(gi%2===0&&(t>>2)%2)r(gx2+6,150-bob,1,6,'#d8b890')}
+/* right panel: a parish church under the Religious Settlement of 1559, seen from the nave: whitewashed walls, a plain-glass window with light falling across the pews, the royal arms over the table, an English Bible on a lectern, a pulpit, and candles on the table */
+r(240,0,80,180,'#ece6d6');
+for(var wq=0;wq<80;wq+=16)r(240+wq,0,1,180,'#e0d8c4');
+/* the window: arched, plain glass with leading */
+r(262,22,36,70,'#bfe0f0');
+for(var wa=0;wa<6;wa++)r(262+wa,22-wa,36-wa*2,1,'#5a4a3a');
+for(var lx=262;lx<298;lx+=9)r(lx,22,1,70,'#5a4a3a');
+for(var ly=22;ly<92;ly+=14)r(262,ly,36,1,'#5a4a3a');
+/* light falling from the window, widening as it reaches the pews */
+for(var lk=0;lk<50;lk++)r(Math.round(262-lk*0.4+Math.sin((t+lk)/4)),92+lk,Math.round(36+lk*0.3),1,'rgba(255,240,190,0.12)');
+/* the royal arms over the table: a shield, a crown and a gold border */
+r(266,98,28,18,'#f2e6b8');r(266,98,28,1,'#c9a030');r(266,115,28,1,'#c9a030');r(266,98,1,18,'#c9a030');r(293,98,1,18,'#c9a030');
+r(270,101,20,12,'#2a4a8a');r(270,101,20,1,'#c9a030');r(279,101,2,12,'#c9a030');r(271,106,18,1,'#c9a030');
+r(275,95,8,2,'#c9a030');
+/* the communion table with a white cloth and two candles that flicker */
+r(262,132,36,4,'#f8f4ea');r(262,136,36,2,'#d8d0c0');
+r(267,124,2,8,'#f2ead0');r(291,124,2,8,'#f2ead0');
+var fl=(t%3<1)?0:1;r(267,120+fl,2,3,'#ffb030');r(267,121+fl,1,1,'#fff2a0');r(291,120+(1-fl),2,3,'#ffb030');r(291,121+(1-fl),1,1,'#fff2a0');
+/* the lectern with an open English Bible */
+r(246,128,8,2,'#6a4a2a');r(249,130,2,14,'#6a4a2a');r(245,143,10,2,'#6a4a2a');
+r(245,124,12,4,'#f2ead8');r(245,124,12,1,'#7a6a50');r(251,124,1,4,'#7a6a50');
+/* the pulpit */
+r(302,118,16,28,'#7a5a34');r(302,118,16,2,'#a88050');
+for(var pl=122;pl<146;pl+=6)r(304,pl,12,1,'#5a3e22');
+/* the floor and box pews */
+r(240,146,80,34,'#8a6a40');
+for(var pb=146;pb<180;pb+=6)r(240,pb,80,1,'#6a4e2a');
+for(var pr=0;pr<2;pr++){var py=150+pr*14;r(240,py,80,5,'#4a3018');r(240,py-4,80,2,'#5a3e22')}
+/* dust motes drifting in the light */
+for(var dm=0;dm<8;dm++){var dmx=264+((dm*23+t*0.7)%34), dmy=30+((dm*17+t*0.4)%90);r(Math.floor(dmx),Math.floor(dmy),1,1,'#fff8e0')}
 
 };
 D[18]=function(r,t){
@@ -658,7 +652,7 @@ for(var k3=0;k3<6;k3++){var sy=76-((t*3+k3*13)%44);r(8+k3*12+((t+k3)%3),sy,1,1,'
 /* smoke, two layers */
 for(var k4=0;k4<4;k4++){var sy2=60-((t*2+k4*11)%40);ci(r,18+k4*17,sy2,3+(k4%2),'rgba(70,64,62,.5)')}
 for(var k5=0;k5<3;k5++){var sy3=44-((t+k5*15)%30);ci(r,30+k5*18,sy3,5,'rgba(50,46,44,.35)')}
-/* right panel: a shopfront with a striped awning and a barrow of banknotes at the kerb; notes blow across the panel */
+/* right panel: a shopfront on the street, a barrow heaped with banknotes at the kerb, a tower of bundles, and notes scattered over the cobbles and blowing across the panel */
 r(240,84,80,66,'#8a7f70'); r(240,80,80,5,'#6a6058'); r(240,79,80,1,'#9a9080');
 for(var by2=86;by2<150;by2+=8)for(var bx2=240+((by2>>3)%2)*5;bx2<320;bx2+=10)r(bx2,by2,9,1,'#7a6f60');
 r(248,98,58,2,'#c0392b');
@@ -666,27 +660,28 @@ for(var aw=248;aw<306;aw+=6)r(aw,100,3,10,(aw/6|0)%2?'#c0392b':'#f2ede0');
 r(250,110,54,34,'#3a342e');
 r(252,112,50,30,((t>>3)%2)?'#e8b060':'#d89a48');r(252,112,50,1,'#fff0c0');
 for(var sh=0;sh<4;sh++)r(252+sh*13,112,1,30,'#6a4a2a');
-r(256,118,8,6,'#f2ede0');r(278,122,8,6,'#f2ede0');r(296,118,6,6,'#f2ede0');
-/* barrow of banknotes at the kerb */
-r(258,148,28,8,'#5a4a30');r(258,148,28,1,'#7a6a4a');r(258,155,28,1,'#2a1e10');r(254,142,4,6,'#4a3a20');
-for(var bn=0;bn<6;bn++)r(262+bn*4,138-(bn%2),4,4,bn%2?'#7aa86a':'#d8c8a0');
-ci(r,266,158,3,'#111');ci(r,282,158,3,'#111');
-/* a tower of banknote bundles on the pavement, stacked in courses with paper bands; the top courses sway and a note lifts off */
-for(var tr=0;tr<9;tr++){
-  var ty2=150-(tr+1)*4, tw2=(tr%2)?22:20, tx2=292+(tr%2?0:1), sway=(tr>=6)?Math.round(Math.sin((t+tr)/2)*1):0;
-  r(tx2+sway,ty2,tw2,4,tr%3?'#d8c8a0':'#b8d4a8');
-  r(tx2+sway,ty2,tw2,1,'#fff8e0');
-  r(tx2+sway+Math.floor(tw2/2),ty2,1,4,'#c0392b');
-}
-if(t%5<3)r(304+(t%6),102-(t%4),5,3,'#e8dcc0');
-/* notes tumble in the wind: each turns (narrows) as it drifts across the panel, at its own speed */
+r(256,118,8,6,'#f2ede0');r(278,122,8,6,'#f2ede0');
+/* the street: a kerb and cobbles across the panel */
+r(240,150,80,30,'#3a2e26');r(240,150,80,2,'#6a5a48');
+for(var cy=156;cy<180;cy+=6)for(var cx3=240+((cy>>3)%2)*4;cx3<320;cx3+=8)r(cx3,cy,7,1,'#5a4a3a');
+/* barrow heaped with banknotes on the street: a handle reaching left, a wooden box, a heap of notes spilling over the rim, and a wheel on the cobbles */
+r(240,162,12,2,'#3a2a18');r(240,160,2,4,'#3a2a18');
+r(252,160,36,8,'#6a5230');r(252,160,36,1,'#8a7050');r(254,168,32,3,'#5a4228');
+for(var brow=0;brow<4;brow++)for(var bn=0;bn<7-brow;bn++)r(254+brow+bn*4,158-brow*3-(bn%2),5,3,(bn+brow)%2?'#8fbf7a':'#f2e6b8');
+ci(r,276,174,6,'#1a120a');ci(r,276,174,2,'#8a7a5a');
+/* a tower of banknote bundles on the street, its top courses swaying, a note lifting off */
+for(var tr=0;tr<9;tr++){var ty2=178-(tr+1)*4, tw2=(tr%2)?22:20, tx2=292+(tr%2?0:1), sway=(tr>=6)?Math.round(Math.sin((t+tr)/2)*1):0;
+  r(tx2+sway,ty2,tw2,4,tr%3?'#f2e6b8':'#8fbf7a');r(tx2+sway,ty2,tw2,1,'#fff8e0');r(tx2+sway+Math.floor(tw2/2),ty2,1,4,'#c0392b')}
+if(t%5<3)r(304+(t%6),130-(t%4),6,3,'#f2e6b8');
+/* notes scattered over the cobbles, stirring in the wind */
+for(var sc=0;sc<10;sc++){var scx=244+((sc*37)%66)+Math.round(Math.sin((t+sc)/2)), scy=160+((sc*11)%16);r(scx,scy,6,3,'#f2e6b8');r(scx,scy+1,6,1,'#6aa86a')}
+/* notes blowing across the panel, larger and brighter */
 for(var nn=0;nn<18;nn++){
   var nx=240+((nn*43+t*(1.4+(nn%3)*0.6))%110)-15;
   var ny=12+((nn*29+t*(0.5+(nn%2)*0.3))%130);
-  var tw=(t+nn*3)%8, nw=tw<4?4:2, nc=nn%3?'#e6dcb8':'#b8d4a8';
-  if(nx>=240&&nx<320&&ny<150){r(nx,ny,nw,2,nc);r(nx,ny,nw,1,'#fff8e0');r(nx+1,ny+1,1,1,'#7a6a40')}
+  var tw=(t+nn*3)%8, nw=tw<4?6:3, nc=nn%3?'#f2e6b8':'#8fbf7a';
+  if(nx>=240&&nx<320&&ny<150){r(nx,ny,nw,3,nc);r(nx,ny,nw,1,'#fff8e0');r(nx+1,ny+1,1,1,'#7a6a40')}
 }
-/* a few notes caught higher up, drifting over the top of the panel */
 for(var hn=0;hn<8;hn++){var hx=240+((hn*71+t*1.8)%100)-10, hy=4+((hn*17+t*0.4)%26);if(hx>=240&&hx<320){r(hx,hy,5,2,'#e8dcc0');r(hx+1,hy,3,1,'#fff8e0')}}
 /* a fire engine in the street, pumping water up into the burning west wing */
 var engine=function(x,base){
