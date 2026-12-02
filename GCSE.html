@@ -3451,9 +3451,9 @@ function ffPrefill() {
   if (fdMode !== 'fill' || !fdCurrent) return;
   const p = fdGetPartial(), k = fdKey(fdCurrent);
   if (p[k] === undefined) return;
-  const w = p[k];
-  for (let i = 0; i < 3; i++) if (i !== w) ffRes[i] = { ok: true, pick: ffFillFor(fdCurrent, i+1).gap, pre: true };
-  ffPre = true; ffI = w; ffDraw();
+  const w = [].concat(p[k]);
+  for (let i = 0; i < 3; i++) if (!w.includes(i)) ffRes[i] = { ok: true, pick: ffFillFor(fdCurrent, i+1).gap, pre: true };
+  ffPre = true; ffI = w[0]; ffDraw();
 }
 function ffPick(i) {
   if (ffLock) return; const f = ffFillFor(fdCurrent, ffI+1);
@@ -3511,9 +3511,9 @@ function ffFinish() {
   if (all) {
     after.innerHTML = '<div class="ff-msg ok">3 of 3 ✅ Mastered</div><button type="button" class="ff-next" onclick="fdAnswer(true)">Next card →</button>';
     try { bdgAward('gapfill'); } catch (e) {}
-  } else if (right === 2) {
-    fdHalfIdx = ffRes.findIndex(r => !r.ok);
-    after.innerHTML = '<div class="ff-msg" style="color:#BA7517">🟠 2 of 3, half right</div><button type="button" class="ff-next" onclick="fdAnswer(\'half\')">Next card →</button>';
+  } else if (right >= 1) {
+    fdHalfIdx = ffRes.map((r, i) => r.ok ? -1 : i).filter(i => i >= 0);
+    after.innerHTML = '<div class="ff-msg" style="color:#BA7517">🟠 ' + right + ' of 3, half right</div><button type="button" class="ff-next" onclick="fdAnswer(\'half\')">Next card →</button>';
   } else {
     after.innerHTML = '<button type="button" class="ff-next" onclick="fdAnswer(false)">Next card →</button>';
   }
