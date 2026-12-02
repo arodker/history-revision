@@ -703,3 +703,6 @@ engine(6,172);jet(46,156,40,96);
 r(0,140,320,40,'rgba(255,120,40,.10)');
 }
 })();
+
+/* special backgrounds (Roman wall, Spanish Armada, Weimar Berlin): only the two side panels are drawn, like the Roman wall, and the middle is left clear */
+(function(){var D=window.GCSE_BORDERS&&window.GCSE_BORDERS.D;if(!D)return;[1,17,20].forEach(function(i){var f=D[i];if(!f)return;D[i]=function(r,t,W,H){var side=function(a,b,w,h,c){var x0=a,x1=a+w;if(x0<80)r(x0,b,Math.min(x1,80)-x0,h,c);if(x1>240)r(Math.max(x0,240),b,x1-Math.max(x0,240),h,c)};return f(side,t,W,H)}})})();
