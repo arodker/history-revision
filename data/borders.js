@@ -603,20 +603,25 @@ r(hx+68,hy-6,4,8,'#222');
 for(var k=0;k<4;k++)r(hx+6+k*10,hy-2,6,4,'#1a1a1a');
 for(var sm=0;sm<5;sm++){var sa2=(t*1.2+sm*11)%50;ci(r,hx+31+(sa2>>3),hy-28-sa2*0.9,2+(sa2/12|0),'rgba(70,70,80,'+(0.55-sa2/110).toFixed(2)+')')}ci(r,hx+10,hy+17,2,'#fff3b0');for(var bs=0;bs<4;bs++)r(hx+72+((t+bs*3)%5),hy+10-((t+bs)%4),1,1,'#fff');window.GCSE_BORDERS._u.gull(r,(t*1.3)%90-5,50+(t%2)*3,t);
 r(hx-2,hy+26,80,4,'#8a7a6a');
-// right: a Viking longship moored at a medieval stone quay, its striped sail billowing, shields along the side and a dragon prow
-r(240,132,80,18,'#8a8070');for(var x=240;x<320;x+=10)r(x,132,1,18,'#6a6058');r(240,132,80,1,'#a8a090');
-r(300,124,6,8,'#6a6058');r(301,122,4,2,'#5a5048');
-r(244,150,70,2,'#5a5048');
-/* mast and yard arm */
-r(278,70,2,58,'#6b4a2a');r(262,72,34,2,'#6b4a2a');
-/* the striped sail, each column falling to its own length as the wind moves it */
-for(var sx2=0;sx2<28;sx2++){var sh=46+Math.round(Math.sin((t+sx2)/3)*2);r(266+sx2,74,1,sh,(sx2>>2)%2?'#f2ead8':'#c0392b')}
-/* the hull: strakes, and shields along the gunwale */
-r(244,128,68,6,'#6b3d1a');r(244,134,68,6,'#4a2a10');r(250,140,56,6,'#3a1e08');r(262,146,32,4,'#2a1404');
-for(var shl=248;shl<310;shl+=8)ci(r,shl,131,2,(shl/8|0)%2?'#c0392b':'#e8c030');
-/* dragon prow at the right, curled tail at the left */
-r(312,118,4,12,'#6b3d1a');r(312,114,6,5,'#6b3d1a');r(316,115,1,1,'#fff');
-r(240,118,4,12,'#6b3d1a');r(238,116,4,4,'#6b3d1a');
+// right: Jorvik on the Ouse: thatched timber-framed houses with wattle walls behind a plank jetty, and a longship moored at the water's edge
+[[240,26],[266,28],[294,26]].forEach(function(h){var hx3=h[0], hw=h[1], hc=hx3+hw/2;
+  r(hx3,104,hw,26,'#d8c8a0');
+  for(var px3=hx3;px3<=hx3+hw;px3+=6)r(px3,104,1,26,'#4a2e18');
+  r(hx3,114,hw,1,'#4a2e18');
+  for(var k=0;k<20;k++){var rw=Math.max(1,Math.round((hw/2+3)*(1-k/20)));r(Math.round(hc-rw),104-k,rw*2,1,(k+(t>>3))%2?'#b8903a':'#a07a2a')}
+  r(Math.round(hc)-3,116,6,14,'#2a1a10');
+  r(hx3+3,108,4,4,'#2a1a10');
+});
+/* the plank jetty and its piles */
+r(240,130,80,8,'#7a5a34');for(var jx=240;jx<320;jx+=4)r(jx,130,1,8,'#5a4024');
+for(var pxj=242;pxj<320;pxj+=20)r(pxj,138,2,10,'#4a2e18');
+/* the mast and the striped sail, each column falling to its own length as the wind moves it */
+r(280,108,2,36,'#6b4a2a');
+for(var sx3=0;sx3<26;sx3++){var sh3=20+Math.round(Math.sin((t+sx3)/3)*1.5);r(266+sx3,112,1,sh3,(sx3>>2)%2?'#f2ead8':'#c0392b')}
+/* the longship: hull, strakes, shields along the gunwale, and a dragon prow */
+r(246,142,70,4,'#6b3d1a');r(246,146,70,4,'#4a2a10');r(254,150,56,4,'#3a1e08');r(266,154,32,3,'#2a1404');
+for(var shl=250;shl<312;shl+=8)ci(r,shl,143,2,(shl/8|0)%2?'#c0392b':'#e8c030');
+r(312,134,4,12,'#6b3d1a');r(312,130,6,5,'#6b3d1a');r(316,131,1,1,'#fff');
 };
 D[20]=function(r,t){
 /* night sky with a red glow from the fire, stars */
@@ -704,4 +709,4 @@ r(0,140,320,40,'rgba(255,120,40,.10)');
 })();
 
 /* special backgrounds (Roman wall, Spanish Armada, Weimar Berlin): only the two side panels are drawn, like the Roman wall, and the middle is left clear */
-(function(){var D=window.GCSE_BORDERS&&window.GCSE_BORDERS.D;if(!D)return;[1,17,20].forEach(function(i){var f=D[i];if(!f)return;D[i]=function(r,t,W,H){var side=function(a,b,w,h,c){var x0=a,x1=a+w;if(x0<80)r(x0,b,Math.min(x1,80)-x0,h,c);if(x1>240)r(Math.max(x0,240),b,x1-Math.max(x0,240),h,c)};return f(side,t,W,H)}})})();
+(function(){var D=window.GCSE_BORDERS&&window.GCSE_BORDERS.D;if(!D)return;[1,17,19,20].forEach(function(i){var f=D[i];if(!f)return;D[i]=function(r,t,W,H){var side=function(a,b,w,h,c){var x0=a,x1=a+w;if(x0<80)r(x0,b,Math.min(x1,80)-x0,h,c);if(x1>240)r(Math.max(x0,240),b,x1-Math.max(x0,240),h,c)};return f(side,t,W,H)}})})();
