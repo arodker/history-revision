@@ -486,32 +486,27 @@ var fship=function(r,fx,fy,t,k){ci(r,fx+13,fy+2,18,'rgba(255,120,40,.14)');r(fx,
   for(var j=0;j<4;j++){var fl=(t+j+k)%4,x2=fx+3+j*5;r(x2,fy-12-fl*2,4,8+fl*2,(j+k)%2?'#ff7a2a':'#ffb030');r(x2+1,fy-16-fl*2,2,5,'#ffe060')}
   for(var s2=0;s2<4;s2++){var sy=fy-22-((t*2+s2*7+k*5)%34);ci(r,fx+8+s2*4,sy,2+(s2%2),'rgba(70,60,60,.55)')}};
 fship(r,2,146,t,0);fship(r,40,152,t,1);
-/* right panel: the Globe Theatre on the Bankside: a polygonal timber drum of three galleries, a thatched roof with a flagpole, a stage canopy on posts, and groundlings standing in the yard */
+/* right panel: the camera is inside the yard of the Globe, looking across it. The galleries rise around the walls, the thatch overhangs the top, the stage with its canopy stands ahead, and groundlings fill the yard in the foreground */
+/* the galleries on the walls, seen from inside: three tiers of timber posts and white infill */
+r(240,86,80,62,'#e4d8bc');
+for(var tt=0;tt<3;tt++){var wy0=[90,108,126][tt], wh=[18,18,20][tt];
+  r(240,wy0,80,wh,tt===2?'#2a1a10':'#f2ead8');
+  r(240,wy0+wh-1,80,1,'#5a3418');
+  for(var wp=240;wp<320;wp+=6)r(wp,wy0,2,wh,'#5a3418')}
+/* thatch overhang along the top, the reeds shimmering */
+for(var th2=0;th2<12;th2++){r(240,84-th2,80,1,(th2+(t>>2))%3?'#c9a050':'#b08a3a')}
+/* the flag over the yard, seen above the eaves */
+r(302,44,1,40,'#4a3420');var fv=(t%4<2)?0:1;r(303,44,10,5,'#c0392b');r(303,48+fv,10,2,'#e8c030');
+/* stage canopy on two posts, and the stage platform in front of the tiring house */
+r(262,96,36,3,'#3a2414');r(264,99,2,28,'#5a3418');r(294,99,2,28,'#5a3418');
+r(262,124,36,4,'#8a6a40');r(262,124,36,1,'#c9a060');
+/* the yard floor */
 r(240,146,80,34,'#7a6a40');r(240,146,80,2,'#9a8a5a');
-for(var q=0;q<80;q+=6)r(240+q,162+(q%3),3,1,'#6a5a30');
-/* Bankside houses behind, so no river shows */
-for(var hx2=240;hx2<320;hx2+=20){var htop=106+((hx2*3)%8),hh2=146-htop;r(hx2,htop,20,hh2,'#e8dcc0');r(hx2,htop,20,2,'#5a3418');r(hx2,htop,1,hh2,'#5a3418');r(hx2+19,htop,1,hh2,'#5a3418');for(var hb=htop+6;hb<146;hb+=8)r(hx2+1,hb,18,1,'#5a3418');for(var hk=0;hk<5;hk++)r(hx2+hk,htop-hk,20-hk*2,1,'#6a3a20');r(hx2+3,htop+5,5,4,'#3a2a18');r(hx2+12,htop+5,5,4,'#3a2a18')}
-/* the drum: facets between posts, the posts bunching towards the edges to suggest a polygon; three galleries, the ground floor open */
-var gcx=280, tiers=[[98,112],[112,128],[128,146]], pxs=[];
-for(var pa=-4;pa<=4;pa++)pxs.push(gcx+Math.round(32*Math.sin(pa*Math.PI/9)));
-for(var ti=0;ti<3;ti++){var ty0=tiers[ti][0], ty1=tiers[ti][1], th=ty1-ty0;
-  for(var pi=0;pi<pxs.length-1;pi++){var fx0=pxs[pi], fw=pxs[pi+1]-fx0;
-    r(fx0,ty0,fw,th,pi%2?'#f2ead8':'#e4d8bc');
-    if(ti===2)r(fx0+2,ty0+4,Math.max(1,fw-4),th-6,'#2a1a10');
-    r(fx0,ty1-1,fw,1,'#8a7a60')}
-  /* groundlings inside the yard, seen through the open ground floor, standing on the floor and shifting on their feet */
-  if(ti===2)for(var gi=0;gi<9;gi++){var gx2=252+gi*6+((gi*5)%3), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
-    r(gx2,139-bob,2,2,'#d8b890');r(gx2-1,141-bob,4,5,gcol);
-    if(gi%3===0&&(t>>2)%2)r(gx2+3,137-bob,1,4,'#d8b890')}
-  for(var pj=0;pj<pxs.length;pj++)r(pxs[pj],ty0,2,th,'#5a3418');
-  r(gcx-34,ty1-1,68,2,'#5a3418')}
-/* thatched roof: a steep cone, the reeds shimmering as the wind moves over them, a ridge on top */
-for(var ry=0;ry<15;ry++){var rhw=Math.round(33-ry*1.5);r(gcx-rhw,97-ry,rhw*2,1,(ry+(t>>2))%3?'#c9a050':'#b08a3a')}
-r(gcx-10,81,20,2,'#8a6a30');
-/* flagpole and a flag that flaps */
-r(gcx,58,1,25,'#4a3420');var fwv=(t%4<2)?0:1;r(gcx+1,58,11,5,'#c0392b');r(gcx+1,62+fwv,11,2,'#e8c030');
-/* stage canopy on posts, in front of the ground floor */
-r(gcx-18,130,36,3,'#3a2414');r(gcx-16,133,2,13,'#5a3418');r(gcx+14,133,2,13,'#5a3418');
+for(var yq=0;yq<80;yq+=6)r(240+yq,156+(yq%3)*4,3,1,'#6a5a30');
+/* groundlings in the foreground, nearer and larger, facing the stage; some with a hand raised */
+for(var gi=0;gi<7;gi++){var gx2=242+gi*12+((gi*5)%4), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
+  r(gx2,154-bob,5,4,'#d8b890');r(gx2-1,158-bob,7,12,gcol);
+  if(gi%2===0&&(t>>2)%2)r(gx2+6,150-bob,1,6,'#d8b890')}
 
 };
 D[18]=function(r,t){
