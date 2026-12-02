@@ -452,11 +452,11 @@ var pg=function(x,y,c,ph){var b=(t+ph)%8<4?0:-1;y+=b;
   r(x-2,y-10,5,5,c);r(x-3,y-6,7,6,c);r(x-2,y-5,5,5,'#f4f4f2');
   r(x+3,y-8,2,1,'#f0a030');r(x-4,y-5,1,3,c);r(x+4,y-5,1,3,c);
   r(x-2,y,2,1,'#f0a030');r(x+1,y,2,1,'#f0a030')};
-/* background orca, further back in the sea: it rises through the wave line, shows its dorsal fin and back, then dives beneath the wave; it returns on a cycle */
-var OWV=117, oph=(t%18)/18;
+/* background orca, further back in the sea: it breaks the sea surface, shows its dorsal fin and back, then dives beneath the surface; it returns on a cycle */
+var OWV=118, OTOP=110, oph=(t%18)/18;
 var oup=oph<0.3?oph/0.3:(oph<0.55?1:(oph<0.85?1-(oph-0.55)/0.3:0));
-var ohx=248+Math.round(Math.sin(t/3)), ohy=Math.round(OWV-oup*16);
-var ocl=function(x,y,w,h,c){var hh=Math.min(h,OWV-y);if(hh>0)r(x,y,w,hh,c)};
+var ohx=248+Math.round(Math.sin(t/3)), ohy=Math.round(OWV-oup*8);
+var ocl=function(x,y,w,h,c){var y0=Math.max(y,OTOP),y1=Math.min(y+h,OWV);if(y1>y0)r(x,y0,w,y1-y0,c)};
 if(oup>0){
   var ob='#14141c', owh='#f0f0f0';
   ocl(ohx+6,ohy-4,2,1,ob);ocl(ohx+5,ohy-3,3,1,ob);ocl(ohx+5,ohy-2,2,1,ob);
