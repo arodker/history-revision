@@ -651,6 +651,7 @@ select.sel-p3{background:#E6F1FB;color:#185FA5;border-color:#378ADD}
 .fd-summary-row { display:flex; gap:1rem; justify-content:center; margin:.75rem 0; }
 .fd-badge-got  { background:#d1fae5; color:#065f46; padding:4px 12px; border-radius:20px; font-size:.82rem; font-weight:700; }
 .fd-badge-miss { background:#fee2e2; color:#991b1b; padding:4px 12px; border-radius:20px; font-size:.82rem; font-weight:700; }
+.fd-badge-half { background:#FAEEDA; color:#854F0B; padding:4px 12px; border-radius:20px; font-size:.82rem; font-weight:700; }
 .fd-outstanding-note { font-size:.78rem; color:var(--text); background:var(--subtle); border-radius:8px; padding:.5rem .75rem; margin-top:.75rem; line-height:1.45; }
 
 /* FLASHCARD TRACKER WHEELS */
@@ -1466,6 +1467,10 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
           <div>
             <div class="fd-summary-stat" id="fd-sum-miss">0</div>
             <div class="fd-badge-miss" style="margin-top:.3rem">❌ Missed</div>
+          </div>
+          <div>
+            <div class="fd-summary-stat" id="fd-sum-half">0</div>
+            <div class="fd-badge-half" style="margin-top:.3rem">½ Half right</div>
           </div>
         </div>
         <div class="fd-outstanding-note" id="fd-sum-note"></div>
@@ -3332,6 +3337,7 @@ let fdSeen       = [];   // cards seen this round (in order)
 let fdMissed     = [];   // missed this round (to recycle)
 let fdGot        = 0;    // ✅ count this round
 let fdMissCount  = 0;    // ❌ count this round
+let fdHalfCount  = 0;    // ½ count this round (2 of 3 gaps right)
 let fdCurrent    = null; // card currently shown
 let fdFlipped    = false;
 let fdHintsOn    = localStorage.getItem('gcse_fd_hints') !== '0'; // persists across cards within a session
@@ -3809,6 +3815,7 @@ function fdStart(mode) {
   fdMissed    = [];
   fdGot       = 0;
   fdMissCount = 0;
+  fdHalfCount = 0;
   fdTotal     = combined.length;
 
   document.getElementById('fd-setup').style.display   = 'none';
@@ -3929,7 +3936,7 @@ function fdAnswer(got) {
     fdSetOutstanding(outstanding);
     fdOutstanding = outstanding;
   } else {
-    if (half) { fdGot += 0.5; partial[key] = fdHalfIdx; } else { fdMissCount++; delete partial[key]; }
+    if (half) { fdHalfCount++; partial[key] = fdHalfIdx; } else { fdMissCount++; delete partial[key]; }
     fdSetPartial(partial);
     fdMissed.push(fdCurrent);
     // Add to outstanding cross-session list
@@ -3997,7 +4004,7 @@ function fdShowSummary() {
   unitCards = unitCards.filter(fdUnitOk);
   const unitTotal = unitCards.length;
   const allMastered = unitTotal > 0 && unitCards.every(c => mastered[fdKey(c)]);
-  const cleanSweep  = !fdPinnedRun && fdMissCount === 0 && fdGot >= 10;
+  const cleanSweep  = !fdPinnedRun && fdMissCount === 0 && fdHalfCount === 0 && fdGot >= 10;
 
   if (allMastered || cleanSweep) {
     document.getElementById('fd-drill').style.display    = 'none';
@@ -4015,6 +4022,7 @@ function fdShowSummary() {
   document.getElementById('fd-summary').style.display = 'block';
   document.getElementById('fd-sum-got').textContent   = fdGot;
   document.getElementById('fd-sum-miss').textContent  = fdMissCount;
+  document.getElementById('fd-sum-half').textContent  = fdHalfCount;
 
   const outstanding = fdGetOutstanding();
   const note = document.getElementById('fd-sum-note');
@@ -4025,14 +4033,14 @@ function fdShowSummary() {
   }
 
   const drillBtn = document.getElementById('fd-drill-again-btn');
-  drillBtn.style.display = fdMissCount > 0 ? 'block' : 'none';
+  drillBtn.style.display = (fdMissCount + fdHalfCount) > 0 ? 'block' : 'none';
 
   // Check if this paper hit 100% today
   const session = fdGetSession();
   const paperTotal = FD.filter(c => c.paper === currentPaper).length;
   const sessionGot = session.got[currentPaper] || 0;
   const sessionSeen = session.total[currentPaper] || 0;
-  const isPerfect = fdMissCount === 0 && sessionGot >= paperTotal;
+  const isPerfect = fdMissCount === 0 && fdHalfCount === 0 && sessionGot >= paperTotal;
 
   const summaryCard = document.querySelector('#fd-summary .fd-summary-card');
   const summaryHeading = document.querySelector('#fd-summary .fd-summary-card div:first-child');
@@ -4069,6 +4077,7 @@ function fdStartPinned() {
   fdMissed    = [];
   fdGot       = 0;
   fdMissCount = 0;
+  fdHalfCount = 0;
   fdTotal     = pinnedCards.length;
   document.getElementById('fd-setup').style.display   = 'none';
   document.getElementById('fd-drill').style.display   = 'block';
@@ -4095,6 +4104,7 @@ function fdDrillMissed() {
   fdMissed    = [];
   fdGot       = 0;
   fdMissCount = 0;
+  fdHalfCount = 0;
   fdTotal     = missedCards.length;
 
   // Shuffle
