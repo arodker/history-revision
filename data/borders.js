@@ -452,12 +452,18 @@ var pg=function(x,y,c,ph){var b=(t+ph)%8<4?0:-1;y+=b;
   r(x-2,y-10,5,5,c);r(x-3,y-6,7,6,c);r(x-2,y-5,5,5,'#f4f4f2');
   r(x+3,y-8,2,1,'#f0a030');r(x-4,y-5,1,3,c);r(x+4,y-5,1,3,c);
   r(x-2,y,2,1,'#f0a030');r(x+1,y,2,1,'#f0a030')};
-/* background orca: its head rises above the ice, hangs there, then sinks and fades away; it returns on a cycle */
-var oph=(t%18)/18, oa=oph<0.5?1:Math.max(0,1-(oph-0.5)/0.25);
-if(oa>0){var ohx=246+Math.round(Math.sin(t/3)), ohy=Math.round(152-(oph<0.25?oph/0.25*34:34)+(oph>0.5?(oph-0.5)*8:0)), oc='rgba(16,16,24,'+oa.toFixed(2)+')', ow='rgba(240,240,240,'+oa.toFixed(2)+')';
-  r(ohx,ohy,12,8,oc);r(ohx+2,ohy-1,8,1,oc);
-  r(ohx+8,ohy+2,2,2,ow);r(ohx,ohy+7,10,1,ow);r(ohx+2,ohy+6,8,2,oc);
-  if(oph<0.35)ci(r,ohx+5,ohy-3,1,'rgba(230,240,255,'+(oa*0.6).toFixed(2)+')');
+/* background orca, further back in the sea: it rises through the wave line, shows its dorsal fin and back, then dives beneath the wave; it returns on a cycle */
+var OWV=117, oph=(t%18)/18;
+var oup=oph<0.3?oph/0.3:(oph<0.55?1:(oph<0.85?1-(oph-0.55)/0.3:0));
+var ohx=248+Math.round(Math.sin(t/3)), ohy=Math.round(OWV-oup*16);
+var ocl=function(x,y,w,h,c){var hh=Math.min(h,OWV-y);if(hh>0)r(x,y,w,hh,c)};
+if(oup>0){
+  var ob='#14141c', owh='#f0f0f0';
+  ocl(ohx+6,ohy-4,2,1,ob);ocl(ohx+5,ohy-3,3,1,ob);ocl(ohx+5,ohy-2,2,1,ob);
+  ocl(ohx+1,ohy,12,5,ob);
+  ocl(ohx-1,ohy+1,3,2,ob);ocl(ohx-3,ohy-1,2,2,ob);ocl(ohx-3,ohy+3,2,2,ob);
+  ocl(ohx+3,ohy+3,8,2,owh);
+  ocl(ohx+9,ohy+1,2,1,owh);
 }
 floe(242,140,76,12);
 pg(256,140,'#14141c',0);pg(270,140,'#14141c',3);pg(298,140,'#14141c',5);pg(312,140,'#14141c',1);
