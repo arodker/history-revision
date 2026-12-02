@@ -455,7 +455,7 @@ var pg=function(x,y,c,ph){var b=(t+ph)%8<4?0:-1;y+=b;
 /* background orca, further back in the sea: it breaks the sea surface, shows its dorsal fin and back, then dives beneath the surface; it returns on a cycle */
 var OWV=118, OTOP=110, oph=(t%18)/18;
 var oup=oph<0.3?oph/0.3:(oph<0.55?1:(oph<0.85?1-(oph-0.55)/0.3:0));
-var ohx=248+Math.round(Math.sin(t/3)), ohy=Math.round(OWV-oup*8);
+var ohx=292+Math.round(Math.sin(t/3)), ohy=Math.round(OWV-oup*8);
 var ocl=function(x,y,w,h,c){var y0=Math.max(y,OTOP),y1=Math.min(y+h,OWV);if(y1>y0)r(x,y0,w,y1-y0,c)};
 if(oup>0){
   var ob='#14141c', owh='#f0f0f0';
