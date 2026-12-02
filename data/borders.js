@@ -489,6 +489,8 @@ fship(r,2,146,t,0);fship(r,40,152,t,1);
 /* right panel: the Globe Theatre on the Bankside, a timber drum with three galleries and a thatched roof with a flag, groundlings standing in the yard */
 r(240,146,80,34,'#7a6a40');r(240,146,80,2,'#9a8a5a');
 for(var q=0;q<80;q+=6)r(240+q,162+(q%3),3,1,'#6a5a30');
+/* Bankside houses behind the playhouse, so no river shows on the panel */
+for(var hx2=240;hx2<320;hx2+=20){var htop=106+((hx2*3)%8),hh2=146-htop;r(hx2,htop,20,hh2,'#e8dcc0');r(hx2,htop,20,2,'#5a3418');r(hx2,htop,1,hh2,'#5a3418');r(hx2+19,htop,1,hh2,'#5a3418');for(var hb=htop+6;hb<146;hb+=8)r(hx2+1,hb,18,1,'#5a3418');for(var hk=0;hk<5;hk++)r(hx2+hk,htop-hk,20-hk*2,1,'#6a3a20');r(hx2+3,htop+5,5,4,'#3a2a18');r(hx2+12,htop+5,5,4,'#3a2a18')}
 /* stage roof on posts, projecting into the yard */
 r(262,136,36,3,'#3a2414');r(264,139,2,8,'#5a3418');r(294,139,2,8,'#5a3418');
 /* the drum: timber frame with white infill, three galleries */
@@ -654,15 +656,23 @@ r(256,118,8,6,'#f2ede0');r(278,122,8,6,'#f2ede0');r(296,118,6,6,'#f2ede0');
 r(258,148,28,8,'#5a4a30');r(258,148,28,1,'#7a6a4a');r(258,155,28,1,'#2a1e10');r(254,142,4,6,'#4a3a20');
 for(var bn=0;bn<6;bn++)r(262+bn*4,138-(bn%2),4,4,bn%2?'#7aa86a':'#d8c8a0');
 ci(r,266,158,3,'#111');ci(r,282,158,3,'#111');
+/* a tower of banknote bundles on the pavement, stacked in courses with paper bands; the top courses sway and a note lifts off */
+for(var tr=0;tr<9;tr++){
+  var ty2=150-(tr+1)*4, tw2=(tr%2)?22:20, tx2=292+(tr%2?0:1), sway=(tr>=6)?Math.round(Math.sin((t+tr)/2)*1):0;
+  r(tx2+sway,ty2,tw2,4,tr%3?'#d8c8a0':'#b8d4a8');
+  r(tx2+sway,ty2,tw2,1,'#fff8e0');
+  r(tx2+sway+Math.floor(tw2/2),ty2,1,4,'#c0392b');
+}
+if(t%5<3)r(304+(t%6),102-(t%4),5,3,'#e8dcc0');
 /* notes tumble in the wind: each turns (narrows) as it drifts across the panel, at its own speed */
-for(var nn=0;nn<10;nn++){
+for(var nn=0;nn<18;nn++){
   var nx=240+((nn*43+t*(1.4+(nn%3)*0.6))%110)-15;
   var ny=12+((nn*29+t*(0.5+(nn%2)*0.3))%130);
   var tw=(t+nn*3)%8, nw=tw<4?4:2, nc=nn%3?'#e6dcb8':'#b8d4a8';
   if(nx>=240&&nx<320&&ny<150){r(nx,ny,nw,2,nc);r(nx,ny,nw,1,'#fff8e0');r(nx+1,ny+1,1,1,'#7a6a40')}
 }
 /* a few notes caught higher up, drifting over the top of the panel */
-for(var hn=0;hn<4;hn++){var hx=240+((hn*71+t*1.8)%100)-10, hy=4+((hn*17+t*0.4)%26);if(hx>=240&&hx<320){r(hx,hy,5,2,'#e8dcc0');r(hx+1,hy,3,1,'#fff8e0')}}
+for(var hn=0;hn<8;hn++){var hx=240+((hn*71+t*1.8)%100)-10, hy=4+((hn*17+t*0.4)%26);if(hx>=240&&hx<320){r(hx,hy,5,2,'#e8dcc0');r(hx+1,hy,3,1,'#fff8e0')}}
 /* a fire engine in the street, pumping water up into the burning west wing */
 var engine=function(x,base){
   r(x,base-14,14,10,'#b3261e');r(x,base-14,14,1,'#e05a48');
