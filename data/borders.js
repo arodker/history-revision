@@ -486,23 +486,28 @@ var fship=function(r,fx,fy,t,k){ci(r,fx+13,fy+2,18,'rgba(255,120,40,.14)');r(fx,
   for(var j=0;j<4;j++){var fl=(t+j+k)%4,x2=fx+3+j*5;r(x2,fy-12-fl*2,4,8+fl*2,(j+k)%2?'#ff7a2a':'#ffb030');r(x2+1,fy-16-fl*2,2,5,'#ffe060')}
   for(var s2=0;s2<4;s2++){var sy=fy-22-((t*2+s2*7+k*5)%34);ci(r,fx+8+s2*4,sy,2+(s2%2),'rgba(70,60,60,.55)')}};
 fship(r,2,146,t,0);fship(r,40,152,t,1);
-/* right panel: the Globe Theatre on the Bankside, a timber drum with three galleries and a thatched roof with a flag, groundlings standing in the yard */
+/* right panel: the Globe Theatre on the Bankside: a polygonal timber drum of three galleries, a thatched roof with a flagpole, a stage canopy on posts, and groundlings standing in the yard */
 r(240,146,80,34,'#7a6a40');r(240,146,80,2,'#9a8a5a');
 for(var q=0;q<80;q+=6)r(240+q,162+(q%3),3,1,'#6a5a30');
-/* Bankside houses behind the playhouse, so no river shows on the panel */
+/* Bankside houses behind, so no river shows */
 for(var hx2=240;hx2<320;hx2+=20){var htop=106+((hx2*3)%8),hh2=146-htop;r(hx2,htop,20,hh2,'#e8dcc0');r(hx2,htop,20,2,'#5a3418');r(hx2,htop,1,hh2,'#5a3418');r(hx2+19,htop,1,hh2,'#5a3418');for(var hb=htop+6;hb<146;hb+=8)r(hx2+1,hb,18,1,'#5a3418');for(var hk=0;hk<5;hk++)r(hx2+hk,htop-hk,20-hk*2,1,'#6a3a20');r(hx2+3,htop+5,5,4,'#3a2a18');r(hx2+12,htop+5,5,4,'#3a2a18')}
-/* stage roof on posts, projecting into the yard */
-r(262,136,36,3,'#3a2414');r(264,139,2,8,'#5a3418');r(294,139,2,8,'#5a3418');
-/* the drum: timber frame with white infill, three galleries */
-r(246,104,68,44,'#f2ead8');
-for(var gy2=104;gy2<148;gy2+=14)r(246,gy2,68,2,'#5a3418');
-for(var px2=246;px2<314;px2+=8)r(px2,104,2,44,'#5a3418');
-for(var y5=108;y5<146;y5+=14)for(var x5=248;x5<312;x5+=8)r(x5,y5,1,1,'#8a7a60');
-/* thatch roof: a tapering cone, the reeds shimmering as the wind moves over them */
-for(var ry=0;ry<14;ry++){var rw=Math.round(30-ry*1.6);r(280-rw,96+ry,rw*2,1,(ry+(t>>2))%3?'#c9a050':'#b08a3a')}
+/* the drum: facets between posts, the posts bunching towards the edges to suggest a polygon; three galleries, the ground floor open */
+var gcx=280, tiers=[[98,112],[112,128],[128,146]], pxs=[];
+for(var pa=-4;pa<=4;pa++)pxs.push(gcx+Math.round(32*Math.sin(pa*Math.PI/9)));
+for(var ti=0;ti<3;ti++){var ty0=tiers[ti][0], ty1=tiers[ti][1], th=ty1-ty0;
+  for(var pi=0;pi<pxs.length-1;pi++){var fx0=pxs[pi], fw=pxs[pi+1]-fx0;
+    r(fx0,ty0,fw,th,pi%2?'#f2ead8':'#e4d8bc');
+    if(ti===2)r(fx0+2,ty0+4,Math.max(1,fw-4),th-6,'#2a1a10');
+    r(fx0,ty1-1,fw,1,'#8a7a60')}
+  for(var pj=0;pj<pxs.length;pj++)r(pxs[pj],ty0,2,th,'#5a3418');
+  r(gcx-34,ty1-1,68,2,'#5a3418')}
+/* thatched roof: a steep cone, the reeds shimmering as the wind moves over them, a ridge on top */
+for(var ry=0;ry<15;ry++){var rhw=Math.round(33-ry*1.5);r(gcx-rhw,97-ry,rhw*2,1,(ry+(t>>2))%3?'#c9a050':'#b08a3a')}
+r(gcx-10,81,20,2,'#8a6a30');
 /* flagpole and a flag that flaps */
-r(280,74,1,22,'#4a3420');
-var fw=(t%4<2)?0:1;r(281,74,9,5,'#c0392b');r(281,79+fw,9,2,'#e8c030');
+r(gcx,58,1,25,'#4a3420');var fwv=(t%4<2)?0:1;r(gcx+1,58,11,5,'#c0392b');r(gcx+1,62+fwv,11,2,'#e8c030');
+/* stage canopy on posts, in front of the ground floor */
+r(gcx-18,136,36,3,'#3a2414');r(gcx-16,139,2,8,'#5a3418');r(gcx+14,139,2,8,'#5a3418');
 /* groundlings in the yard: standing, shifting on their feet, some with a hand raised */
 for(var gi=0;gi<9;gi++){var gx2=249+gi*7+((gi*3)%4), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
   r(gx2,150-bob,3,3,'#d8b890');r(gx2-1,153-bob,5,5,gcol);
