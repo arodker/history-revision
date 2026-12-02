@@ -4854,7 +4854,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') xpCloseLevel
 // ANIMATED BACKGROUNDS (one scene per level, shown behind the main menu)
 // ═══════════════════════════════════════════
 const LS_BG = 'gcse_bg';
-const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock','Shackleton','Spanish Armada','Cold War','Windrush arrival','Weimar Berlin'];
+const BG_NAMES = ['Cave fire','Roman wall','Scriptorium','Longship','Norman castle','Merchant harbour','Tudor hall','Battlefield','Industrial town','Explorer steamer','Trench','Searchlights','Rock stage','London fireworks','Rocket and moon','Galaxy clock','Shackleton','Spanish Armada','Cold War','Migration','Weimar Berlin'];
 // Bonus backgrounds (indices 16+). Each unlocks by a badge id.
 const BG_BONUS = [
   {i:16, id:'shackleton', how:'Beat Mr Rodker'},
@@ -4968,7 +4968,7 @@ function bgbLoad(cb) {
   BG.bq = (BG.bq || []); BG.bq.push(cb);
   if (BG.bloading) return; BG.bloading = true;
   const sc = document.createElement('script');
-  sc.src = 'data/borders.js?v=20261202i';
+  sc.src = 'data/borders.js?v=20261202j';
   sc.onload = () => { const q = BG.bq; BG.bq = []; q.forEach(f => f()); };
   sc.onerror = () => { BG.bloading = false; };
   document.head.appendChild(sc);
@@ -6415,7 +6415,7 @@ const BADGES = [
   {id:'shackleton', e:'🐧', n:'Endurance', h:'Defeat Mr Rodker. Unlocks the Shackleton background.', c:['#E6F1FB','#185FA5']},
   {id:'armada', e:'⛵', n:'Armada', h:'Master every Paper 2B flashcard. Unlocks the Spanish Armada background.', c:['#E1F5EE','#0F6E56']},
   {id:'coldwar', e:'🛰️', n:'Cold warrior', h:'Master every Paper 2A flashcard. Unlocks the Cold War background.', c:['#FBEAF0','#993556']},
-  {id:'windrush', e:'🚢', n:'Windrush', h:'Master every Paper 1 flashcard. Unlocks the Windrush background.', c:['#FAEEDA','#854F0B']},
+  {id:'windrush', e:'🚢', n:'Migration', h:'Master every Paper 1 flashcard. Unlocks the Migration background.', c:['#FAEEDA','#854F0B']},
   {id:'weimar', e:'🎭', n:'Weimar', h:'Master every Paper 3 flashcard. Unlocks the Weimar Berlin background.', c:['#E6F1FB','#185FA5']},
   {id:'collector', e:'🏴‍☠️', n:'Boss collector', h:'Defeat all six bosses', c:['#F1EFE8','#444441']},
   {id:'buzzer', e:'🔔', n:'Buzzer beater', h:'Get a boss answer right with under a second left', c:['#FAECE7','#D85A30']},

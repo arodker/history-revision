@@ -262,7 +262,7 @@ r(0,28,64,12,'#3a3a40');r(10,30,8,10,'#555');r(14,22,1,8,'#888');r(30,28,6,12,'#
 ci(4,24,1,'#fff')},
 x:function(g,t){var r=g.r;var on=t%6<3;r(40,18,2,2,on?'#ff4a4a':'#400')}};
 
-S[19]={n:'Windrush arrival',sky:'#f2c48a',d:function(g,t){var r=g.r,f=g.f,ci=g.ci;
+S[19]={n:'Migration',sky:'#f2c48a',d:function(g,t){var r=g.r,f=g.f,ci=g.ci;
 f(0,16,'#f6d8a8');r(0,0,64,6,'#f8e8c8');ci(48,8,4,'#ffe6a0');
 f(22,18,'#4a7ea0');for(var y=24;y<36;y+=3)for(var x=(y%6?0:3);x<64;x+=6)r(x+((t+y)%6),y,3,1,'#9ac8e0');
 r(2,18,40,6,'#f4f4f4');r(2,22,40,2,'#a22');r(8,12,8,6,'#eee');r(30,14,4,4,'#333');r(36,12,3,6,'#eee');r(42,14,4,1,'#c33');
@@ -713,7 +713,7 @@ S[18].x=function(g,t){var r=g.r;
 for(var k=0;k<3;k++){var p=(t*1+k*7)%20;r(10+k*20+(p%3),p,1,1,'#9a9aa0')}
 };
 
-/* 19 Windrush arrival (ship and quay) */
+/* 19 Migration (Windrush ship and quay; Viking longship on the right) */
 S[19].d=function(g,t){var r=g.r,f=g.f,ci=g.ci;
 f(0,18,'#f6d8a8');r(0,0,64,6,'#f8e8c8');
 ci(48,8,5,'#ffe6a0');ci(48,8,3,'#fff3c0');

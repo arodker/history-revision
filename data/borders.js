@@ -603,21 +603,20 @@ r(hx+68,hy-6,4,8,'#222');
 for(var k=0;k<4;k++)r(hx+6+k*10,hy-2,6,4,'#1a1a1a');
 for(var sm=0;sm<5;sm++){var sa2=(t*1.2+sm*11)%50;ci(r,hx+31+(sa2>>3),hy-28-sa2*0.9,2+(sa2/12|0),'rgba(70,70,80,'+(0.55-sa2/110).toFixed(2)+')')}ci(r,hx+10,hy+17,2,'#fff3b0');for(var bs=0;bs<4;bs++)r(hx+72+((t+bs*3)%5),hy+10-((t+bs)%4),1,1,'#fff');window.GCSE_BORDERS._u.gull(r,(t*1.3)%90-5,50+(t%2)*3,t);
 r(hx-2,hy+26,80,4,'#8a7a6a');
-// right: Tilbury quay with cranes, cases and shed
-r(240,132,80,48,'#8a7a6a');for(var x=240;x<320;x+=10)r(x,132,1,48,'#6a5a4a');r(240,150,80,2,'#6a5a4a');
-bx(r,250,112,52,22,'#c8b8a0','#e0d0b0','#8a7a6a');for(var x=252;x<300;x+=4)r(x,114,1,18,'#9a8a70');r(252,116,48,2,'#a8402a');
-r(266,120,10,12,'#3a2a1a');
-var cx=296;r(cx,38,4,96,'#c9a030');r(cx-2,38,28,4,'#c9a030');r(cx-2,38,4,96,'#c9a030');
-for(var y=44;y<130;y+=8)r(cx+1,y,1,6,'#8a6a10');ln(r,cx+26,42,cx+26,70,'#8a6a10');r(cx+24,70,4,4,'#333');r(cx+20,74+(t%6),12,3,'#333');
-var kc=(t%8);r(cx+24,76+kc,1,6,'#555');
-var stk=[[246,140],[262,140],[278,140],[254,132],[270,132]];
-stk.forEach(function(p,i){bx(r,p[0],p[1],16,8,'#8a5a2a','#a8703a','#3a2010');r(p[0]+2,p[1]+3,12,1,'#c9a030')});
-bx(r,250,130,14,6,'#2a3a7a','#4a5a9a','#1a2050');r(253,132,8,1,'#c9a030');
-bx(r,266,127,14,6,'#5a2a1a','#7a4a2a','#3a1a10');r(268,130,10,1,'#c9a030');
-r(264,152,10,10,'#2a3a7a');r(264,152,10,2,'#c0392b');
-bx(r,280,144,20,10,'#6b3d1a','#8a5a2a','#3a2010');r(284,146,12,1,'#c9a030');
-r(304,144,8,10,'#eee');r(304,144,8,2,'#c0392b');
-for(var k=0;k<3;k++)ci(r,246+k*26,172,1,'#222');
+// right: a Viking longship moored at a medieval stone quay, its striped sail billowing, shields along the side and a dragon prow
+r(240,132,80,18,'#8a8070');for(var x=240;x<320;x+=10)r(x,132,1,18,'#6a6058');r(240,132,80,1,'#a8a090');
+r(300,124,6,8,'#6a6058');r(301,122,4,2,'#5a5048');
+r(244,150,70,2,'#5a5048');
+/* mast and yard arm */
+r(278,70,2,58,'#6b4a2a');r(262,72,34,2,'#6b4a2a');
+/* the striped sail, each column falling to its own length as the wind moves it */
+for(var sx2=0;sx2<28;sx2++){var sh=46+Math.round(Math.sin((t+sx2)/3)*2);r(266+sx2,74,1,sh,(sx2>>2)%2?'#f2ead8':'#c0392b')}
+/* the hull: strakes, and shields along the gunwale */
+r(244,128,68,6,'#6b3d1a');r(244,134,68,6,'#4a2a10');r(250,140,56,6,'#3a1e08');r(262,146,32,4,'#2a1404');
+for(var shl=248;shl<310;shl+=8)ci(r,shl,131,2,(shl/8|0)%2?'#c0392b':'#e8c030');
+/* dragon prow at the right, curled tail at the left */
+r(312,118,4,12,'#6b3d1a');r(312,114,6,5,'#6b3d1a');r(316,115,1,1,'#fff');
+r(240,118,4,12,'#6b3d1a');r(238,116,4,4,'#6b3d1a');
 };
 D[20]=function(r,t){
 /* night sky with a red glow from the fire, stars */
