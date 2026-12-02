@@ -3986,14 +3986,14 @@ function fdAnswer(got) {
 }
 
 function fdUpdateProgress() {
-  const seen = fdGot + fdMissCount;
+  const seen = fdGot + fdHalfCount + fdMissCount;
   const pct  = fdTotal > 0 ? Math.round((seen / fdTotal) * 100) : 0;
   const bar  = document.getElementById('fd-bar');
   const col  = {p1:'#F0B429', p2a:'#D4537E', p2b:'#1D9E75', p3:'#378ADD'}[currentPaper] || '#555';
   bar.style.width      = pct + '%';
   bar.style.background = col;
   document.getElementById('fd-prog-text').textContent  = `${seen} of ${fdTotal} cards`;
-  document.getElementById('fd-prog-count').textContent = `✅ ${fdGot}  ❌ ${fdMissCount}`;
+  document.getElementById('fd-prog-count').textContent = `✅ ${fdGot}  ½ ${fdHalfCount}  ❌ ${fdMissCount}`;
 }
 
 function fdShowSummary() {
