@@ -452,8 +452,20 @@ var pg=function(x,y,c,ph){var b=(t+ph)%8<4?0:-1;y+=b;
   r(x-2,y-10,5,5,c);r(x-3,y-6,7,6,c);r(x-2,y-5,5,5,'#f4f4f2');
   r(x+3,y-8,2,1,'#f0a030');r(x-4,y-5,1,3,c);r(x+4,y-5,1,3,c);
   r(x-2,y,2,1,'#f0a030');r(x+1,y,2,1,'#f0a030')};
+/* background orca: swims slowly across the right panel behind the floe, lifting out of the water and sinking back */
+var oxx=246+((t*0.6)%70), oyy=126-Math.round(Math.max(0,Math.sin(t/6))*5);
+r(oxx,oyy,22,6,'#101018');r(oxx+2,oyy-1,16,1,'#101018');r(oxx+18,oyy-1,4,7,'#101018');
+r(oxx+4,oyy+4,14,2,'#f0f0f0');r(oxx+14,oyy+3,4,1,'#f0f0f0');r(oxx+17,oyy+1,2,2,'#f0f0f0');
+r(oxx+12,oyy+1,3,2,'#e0e0e0');
+r(oxx+9,oyy-5,3,5,'#101018');
+r(oxx-4,oyy-3,4,6,'#101018');r(oxx-6,oyy-4,3,2,'#101018');r(oxx-6,oyy+1,3,2,'#101018');
+var spt=(t%10)<4?2:0;ci(r,oxx+11,oyy-6-spt,1,'rgba(230,240,255,.6)');
 floe(242,140,76,12);
-pg(256,140,'#14141c',0);pg(270,140,'#14141c',3);pg(284,140,'#9a9aa6',2);pg(298,140,'#14141c',5);pg(312,140,'#14141c',1);
+pg(256,140,'#14141c',0);pg(270,140,'#14141c',3);pg(298,140,'#14141c',5);pg(312,140,'#14141c',1);
+/* the chick: smaller and darker grey, with a fluffy white belly, so it reads against the ice */
+var cb=(t+2)%8<4?0:-1;
+r(281,146+cb,6,5,'#4a4a56');r(280,148+cb,8,4,'#4a4a56');r(282,148+cb,4,3,'#e8e8ea');r(280,149+cb,1,2,'#4a4a56');r(287,149+cb,1,2,'#4a4a56');
+r(283,144+cb,3,3,'#4a4a56');r(282,147+cb,1,1,'#f0a030');r(284,150+cb,1,1,'#f0a030');
 /* snow storm over the whole scene */
 r(0,0,320,180,'rgba(220,236,246,0.10)');
 for(var k=0;k<70;k++){var sx2=((k*37+t*5-k%4*3)%340)-10,sy2=((k*53+t*7)%190)-6;var fz=k%3;r(sx2,sy2,fz?1:2,fz?1:2,fz?'rgba(255,255,255,.9)':'rgba(255,255,255,.7)');if(k%2)r(sx2-3,sy2-1,3,1,'rgba(255,255,255,.4)')}
