@@ -499,6 +499,10 @@ for(var ti=0;ti<3;ti++){var ty0=tiers[ti][0], ty1=tiers[ti][1], th=ty1-ty0;
     r(fx0,ty0,fw,th,pi%2?'#f2ead8':'#e4d8bc');
     if(ti===2)r(fx0+2,ty0+4,Math.max(1,fw-4),th-6,'#2a1a10');
     r(fx0,ty1-1,fw,1,'#8a7a60')}
+  /* groundlings inside the yard, seen through the open ground floor, standing on the floor and shifting on their feet */
+  if(ti===2)for(var gi=0;gi<9;gi++){var gx2=252+gi*6+((gi*5)%3), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
+    r(gx2,139-bob,2,2,'#d8b890');r(gx2-1,141-bob,4,5,gcol);
+    if(gi%3===0&&(t>>2)%2)r(gx2+3,137-bob,1,4,'#d8b890')}
   for(var pj=0;pj<pxs.length;pj++)r(pxs[pj],ty0,2,th,'#5a3418');
   r(gcx-34,ty1-1,68,2,'#5a3418')}
 /* thatched roof: a steep cone, the reeds shimmering as the wind moves over them, a ridge on top */
@@ -507,11 +511,7 @@ r(gcx-10,81,20,2,'#8a6a30');
 /* flagpole and a flag that flaps */
 r(gcx,58,1,25,'#4a3420');var fwv=(t%4<2)?0:1;r(gcx+1,58,11,5,'#c0392b');r(gcx+1,62+fwv,11,2,'#e8c030');
 /* stage canopy on posts, in front of the ground floor */
-r(gcx-18,136,36,3,'#3a2414');r(gcx-16,139,2,8,'#5a3418');r(gcx+14,139,2,8,'#5a3418');
-/* groundlings in the yard: standing, shifting on their feet, some with a hand raised */
-for(var gi=0;gi<9;gi++){var gx2=249+gi*7+((gi*3)%4), bob=((t+gi*2)%5<2)?1:0, gcol=['#4a3020','#5a4a6a','#3a4a3a','#6a3a2a'][gi%4];
-  r(gx2,150-bob,3,3,'#d8b890');r(gx2-1,153-bob,5,5,gcol);
-  if(gi%3===0&&(t>>2)%2)r(gx2+4,146-bob,1,4,'#d8b890')}
+r(gcx-18,130,36,3,'#3a2414');r(gcx-16,133,2,13,'#5a3418');r(gcx+14,133,2,13,'#5a3418');
 
 };
 D[18]=function(r,t){
