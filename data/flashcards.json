@@ -792,22 +792,33 @@
   "paper": "p3",
   "unit": "Unit 1 – Weimar Republic",
   "front": "How did Stresemann improve Germany's foreign relations?",
-  "p1": "1925: Locarno Pact — France left the Ruhr; improved relations with Britain and France.",
-  "p2": "1926: Germany admitted to the League of Nations — accepted back into the international community.",
-  "p3": "1928: Kellogg-Briand Pact — 61 nations agreed to renounce war as a tool of foreign policy.",
+  "p1": "Stresemann works with French foreign minister Briand to improve relations between their countries.",
+  "p2": "Signs Locarno Pact in 1925. French agree to leave the Ruhr and Germany accepts new Treaty of Versailles borders. Joins League of Nations next year.",
+  "p3": "1928 - Kellogg-Briand Pact: Germany and 61 countries agree to outlaw war. A symbolic agreement without much impact.",
   "hints": [
+   "Briand",
    "Locarno",
    "League",
    "Kellogg-Briand"
   ],
   "s": [
-   "1925: Locarno Pact — France left the Ruhr; improved relations with Britain and France.",
-   "1926: Germany admitted to the League of Nations — accepted back into the international community.",
-   "1928: Kellogg-Briand Pact — 61 nations agreed to renounce war as a tool of foreign policy."
+   "Stresemann works with French foreign minister Briand to improve relations between their countries.",
+   "Signs Locarno Pact in 1925. French agree to leave the Ruhr and Germany accepts new Treaty of Versailles borders. Joins League of Nations next year.",
+   "1928 - Kellogg-Briand Pact: Germany and 61 countries agree to outlaw war. A symbolic agreement without much impact."
   ],
   "fill": [
    {
     "p": 1,
+    "gap": "Briand",
+    "alt": [],
+    "d": [
+     "Poincaré",
+     "Clemenceau",
+     "Chamberlain"
+    ]
+   },
+   {
+    "p": 2,
     "gap": "Locarno Pact",
     "alt": [],
     "d": [
@@ -818,34 +829,24 @@
    },
    {
     "p": 2,
-    "gap": "the League of Nations",
+    "gap": "leave the Ruhr",
+    "alt": [],
+    "d": [
+     "occupy the Rhineland",
+     "pay reparations in full",
+     "give back Alsace-Lorraine"
+    ]
+   },
+   {
+    "p": 2,
+    "gap": "League of Nations",
     "alt": [
-     "League of Nations"
+     "the League of Nations"
     ],
     "d": [
      "the United Nations",
      "the Warsaw Pact",
      "the Commonwealth"
-    ]
-   },
-   {
-    "p": 3,
-    "gap": "renounce war",
-    "alt": [],
-    "d": [
-     "form alliances",
-     "disarm completely",
-     "share colonies"
-    ]
-   },
-   {
-    "p": 2,
-    "gap": "1926",
-    "alt": [],
-    "d": [
-     "1924",
-     "1927",
-     "1930"
     ]
    },
    {
