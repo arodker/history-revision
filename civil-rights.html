@@ -112,6 +112,7 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
 .fd-summary-row{display:flex;justify-content:space-around;margin:.75rem 0}.fd-summary-stat{font-size:2.5rem;font-weight:800}
 .fd-badge-got{background:var(--c-ok-bg);color:var(--c-ok-txt);font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block}
 .fd-badge-miss{background:var(--c-err-bg);color:var(--c-err-txt);font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block}
+.fd-badge-half{background:#FAEEDA;color:#854F0B;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block}
 .fd-outstanding-note{font-size:.78rem;color:var(--muted);margin-top:.5rem;padding:.5rem .75rem;background:var(--subtle);border-radius:8px}
 .fd-outstanding-banner{font-size:.78rem;color:var(--muted);background:var(--subtle);border-radius:8px;padding:.6rem .75rem;margin-bottom:.75rem;display:none}
 @keyframes sout-r{to{transform:translateX(110%);opacity:0}}@keyframes sout-l{to{transform:translateX(-110%);opacity:0}}
@@ -985,7 +986,7 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
       <div class="fd-btn-row" id="fd-btn-row" style="display:none"><button class="fd-btn fd-miss" onclick="fdAnswer(false)">Missed</button><button class="fd-btn fd-got" onclick="fdAnswer(true)">Got it</button></div>
     </div>
     <div id="fd-summary" style="display:none">
-      <div class="fd-summary-card"><div style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem">Session complete!</div><div class="fd-summary-row"><div><div class="fd-summary-stat" id="fd-sum-got">0</div><div class="fd-badge-got" style="margin-top:.3rem">Got it</div></div><div><div class="fd-summary-stat" id="fd-sum-miss">0</div><div class="fd-badge-miss" style="margin-top:.3rem">Missed</div></div></div><div class="fd-outstanding-note" id="fd-sum-note"></div></div>
+      <div class="fd-summary-card"><div style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem">Session complete!</div><div class="fd-summary-row"><div><div class="fd-summary-stat" id="fd-sum-got">0</div><div class="fd-badge-got" style="margin-top:.3rem">Got it</div></div><div><div class="fd-summary-stat" id="fd-sum-miss">0</div><div class="fd-badge-miss" style="margin-top:.3rem">Missed</div></div><div><div class="fd-summary-stat" id="fd-sum-half">0</div><div class="fd-badge-half" style="margin-top:.3rem">🟠 Half right</div></div></div><div class="fd-outstanding-note" id="fd-sum-note"></div></div>
       <button class="btn-go" id="fd-drill-again-btn" onclick="fdDrillMissed()" style="margin-bottom:.75rem">Review missed cards</button>
       <button class="btn-go c-dark" onclick="fdFinish()">Finish and return</button>
     </div>
@@ -1046,6 +1047,14 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
   <div class="xp-card" style="cursor:default" id="pg-level"></div>
   <div class="pg-h">Units to revisit</div>
   <div id="pg-units"></div>
+  <div class="pg-h">Flashcard analysis</div>
+  <div id="pg-fc-note" style="font-size:.85rem;color:var(--muted);margin:.25rem 0 .5rem"></div>
+  <div class="pg-h">Needs reteaching</div>
+  <div id="pg-fc-reteach"></div>
+  <div class="pg-h">Accuracy by unit (flashcards)</div>
+  <div id="pg-fc-units"></div>
+  <div class="pg-h">Gaps most missed (flashcards)</div>
+  <div id="pg-fc-gaps"></div>
   <div class="pg-h">Most missed questions</div>
   <div id="pg-weak"></div>
   <div class="pg-h">Levels</div>
@@ -1635,20 +1644,23 @@ else{rqElPool=pool;rqElIdx=0;rqElOK=0;rqElBad=0;rqElStreak=0;document.getElement
 function rqMark(correct){document.getElementById('rq-answer-btns').style.display='none';if(!correct)rqWrong.push(rqPool[rqOneIdx]);rqOneIdx++;rqSinceWrong++;if(rqMode==='endless'&&rqSinceWrong>=4&&rqWrong.length>0){rqPool.splice(rqOneIdx,0,rqWrong.shift());rqSinceWrong=0;}renderRQOne();}
 
 var LS_M='cr_fd_mastered',LS_P='cr_fd_missed',LS_S='cr_fd_session',LS_H='cr_fd_hints',LS_STREAK='cr_fd_streak';
+var LS_GAPSTATS='cr_gap_stats',LS_PARTIAL='cr_fd_partial';
 var fdDeck=[],fdMissed=[],fdGot=0,fdMissCount=0,fdCurrent=null,fdFlipped=false,fdHintsOn=false,fdTotal=0,fdOutstanding=[],fdBusy=false;
+var fdHalfCount=0,fdHalfIdx=0,ffPre=false; // ffPre: pinned half-right review (other gaps already filled)
 function fdTodayStr(){return localDate();}
 /* Picker rings show the last 7 days; cards got today are drawn in the full colour */
 const LS_WEEK = 'cr_fd_week';
 function fdWeekStart(today) { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); }
 function fdWeekLog(slot, got, extra) {
   if (!got) return;
+  const inc = got === 'half' ? 0.5 : 1;
   try {
     const t = fdTodayStr(), from = fdWeekStart(t);
     let w = JSON.parse(localStorage.getItem(LS_WEEK) || '{}');
     Object.keys(w).forEach(function (d) { if (d < from) delete w[d]; });
     w[t] = w[t] || {};
-    w[t][slot] = (w[t][slot] || 0) + 1;
-    if (extra) w[t][extra] = (w[t][extra] || 0) + 1;
+    w[t][slot] = (w[t][slot] || 0) + inc;
+    if (extra) w[t][extra] = (w[t][extra] || 0) + inc;
     localStorage.setItem(LS_WEEK, JSON.stringify(w));
   } catch (e) {}
 }
@@ -1699,11 +1711,27 @@ function fdWeekPaint(slots, totalOf) {
 }
 function fdGetSession(){var s=JSON.parse(localStorage.getItem(LS_S)||'null'),t=fdTodayStr();if(!s||s.date!==t){var f={date:t,got:{aa:0,lab:0,na:0,wom:0},total:{aa:0,lab:0,na:0,wom:0},ds_got:{aa:0,lab:0,na:0,wom:0},them_got:{aa:0,lab:0,na:0,wom:0}};localStorage.setItem(LS_S,JSON.stringify(f));return f;}if(!s.ds_got)s.ds_got={aa:0,lab:0,na:0,wom:0};if(!s.them_got)s.them_got={aa:0,lab:0,na:0,wom:0};return s;}
 function fdSetSession(s){localStorage.setItem(LS_S,JSON.stringify(s));}
-function fdRecordCard(sec,got,isDS){fdWeekLog(sec,got,isDS?'ds:'+sec:'th:'+sec);var s=fdGetSession();s.total[sec]=(s.total[sec]||0)+1;if(got){s.got[sec]=(s.got[sec]||0)+1;if(isDS){s.ds_got[sec]=(s.ds_got[sec]||0)+1;}else{s.them_got[sec]=(s.them_got[sec]||0)+1;}}fdSetSession(s);}
+function fdRecordCard(sec,got,isDS){var inc=got==='half'?0.5:(got?1:0);fdWeekLog(sec,got,isDS?'ds:'+sec:'th:'+sec);var s=fdGetSession();s.total[sec]=(s.total[sec]||0)+1;if(inc){s.got[sec]=(s.got[sec]||0)+inc;if(isDS){s.ds_got[sec]=(s.ds_got[sec]||0)+inc;}else{s.them_got[sec]=(s.them_got[sec]||0)+inc;}}fdSetSession(s);}
 function fdGetMastered(){var raw=JSON.parse(localStorage.getItem(LS_M)||'{}');var today=localDate();if(!raw.date||raw.date!==today)return{};return raw.cards||{};}
 function fdSetMastered(o){var today=localDate();localStorage.setItem(LS_M,JSON.stringify({date:today,cards:o}));}
 function fdGetOutstanding(){return JSON.parse(localStorage.getItem(LS_P)||'[]');}
 function fdSetOutstanding(a){localStorage.setItem(LS_P,JSON.stringify(a));}
+function gsLoad() { try { return JSON.parse(localStorage.getItem(LS_GAPSTATS) || '{}'); } catch (e) { return {}; } }
+function gsRecord(card, gap, ok) {
+  if (!card || !gap) return;
+  const g = gsLoad(), k = fdKey(card) + '|' + gap;
+  const r = g[k] || (g[k] = { gap: gap, label: 'Card ' + card.no + ' (' + ((UNITS[card.section] || {}).label || card.section) + ')', paper: '', unit: card.section, seen: 0, miss: 0 });
+  r.seen++; if (!ok) r.miss++;
+  try { localStorage.setItem(LS_GAPSTATS, JSON.stringify(g)); } catch (e) {}
+}
+function gapSummary_() {
+  const g = gsLoad();
+  return Object.keys(g).map(k => g[k]).sort((a, b) => b.miss - a.miss || b.seen - a.seen).slice(0, 60)
+    .map(r => [r.label, r.gap, r.paper || '', r.unit || '', r.seen, r.miss]);
+}
+function gsEsc(t) { return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fdGetPartial() { try { return JSON.parse(localStorage.getItem(LS_PARTIAL) || '{}'); } catch (e) { return {}; } }
+function fdSetPartial(o) { localStorage.setItem(LS_PARTIAL, JSON.stringify(o)); }
 function fdKey(c){return c.section+'|'+c.no;}
 function buildFdSelects(){}
 function fdSyncHints(on){fdHintsOn=on;localStorage.setItem(LS_H,on?'1':'0');['fd-hints-on','fd-hints-on-drill'].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=on;});if(!fdCurrent)return;var chips=document.getElementById('fd-hint-chips');if(fdHintsOn&&fdCurrent.hints&&fdCurrent.hints.length){chips.innerHTML=fdCurrent.hints.map(function(h){return '<span class="tag t-'+currentUnit+'">'+h+'</span>';}).join('');chips.style.display='flex';}else{chips.innerHTML='';chips.style.display='none';}}
@@ -1847,7 +1875,7 @@ function ffSentHtml(i) {
   if (!m) return ffEsc(s);
   const pre = ffEsc(s.slice(0, m.index)), post = ffEsc(s.slice(m.index + m[0].length));
   let mid;
-  if (i < ffI) {
+  if (i < ffI || (ffRes[i] && ffRes[i].pre)) {
     const r = ffRes[i];
     mid = (r.ok ? '' : (r.pick ? '<span class="ff-wrong">' + ffEsc(r.pick) + '</span>' : '')) + '<span class="ff-ok">' + ffEsc(m[0]) + '</span>';
   } else {
@@ -1856,7 +1884,7 @@ function ffSentHtml(i) {
   return pre + mid + post;
 }
 function ffRender() {
-  ffTok++; ffI = 0; ffRes = []; ffLock = false;
+  ffTok++; ffI = 0; ffRes = []; ffLock = false; ffPre = false;
   const tag = document.getElementById('ff-tag'), src = document.getElementById('fd-tag');
   tag.className = src.className; tag.textContent = src.textContent;
   document.getElementById('ff-no').textContent = fdCurrent.no != null ? '#' + fdCurrent.no : '';
@@ -1874,7 +1902,7 @@ function ffGo() {
   card.classList.remove('ff-intro'); ffDraw();
 }
 function ffDraw() {
-  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, Math.min(ffI,2) + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
+  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, ffPre ? 3 : Math.min(ffI,2) + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
   document.getElementById('ff-after').innerHTML = '';
   const box = document.getElementById('ff-input');
   if (ffI >= 3) { box.innerHTML = ''; return; }
@@ -1883,6 +1911,15 @@ function ffDraw() {
     for (let i = ffOpts.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ffOpts[i],ffOpts[j]] = [ffOpts[j],ffOpts[i]]; }
     box.innerHTML = '<div class="ff-opts">' + ffOpts.map((o,i) => '<button type="button" class="ff-opt" data-i="' + i + '" onclick="ffPick(' + i + ')">' + ffEsc(o) + '</button>').join('') + '</div>';
   ffLock = false;
+}
+function ffPrefill() {
+  // a half-right card returns on its pin with the right gaps already filled; only the missed gap is asked
+  if (fdMode !== 'fill' || !fdCurrent) return;
+  const p = fdGetPartial(), k = fdKey(fdCurrent);
+  if (p[k] === undefined) return;
+  const w = [].concat(p[k]);
+  for (let i = 0; i < 3; i++) if (!w.includes(i)) ffRes[i] = { ok: true, pick: ffFillFor(fdCurrent, i+1).gap, pre: true };
+  ffPre = true; ffI = w[0]; ffDraw();
 }
 function ffPick(i) {
   if (ffLock) return; const f = ffFillFor(fdCurrent, ffI+1);
@@ -1898,10 +1935,11 @@ function ffResolve(ok, pick) {
   ffLock = true;
   const tok = ffTok, f = ffFillFor(fdCurrent, ffI+1);
   ffRes[ffI] = { ok: ok, pick: pick };
+  gsRecord(fdCurrent, f && f.gap, ok);
   const idx = ffI;
   // show the filled sentence for this gap straight away
   ffI = idx + 1;
-  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, idx + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
+  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, ffPre ? 3 : idx + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
   ffI = idx;
   const after = document.getElementById('ff-after');
   if (ok) {
@@ -1914,6 +1952,7 @@ function ffResolve(ok, pick) {
 function ffAdvance() {
   if (ffI > 2) return;
   ffI++;
+  while (ffI < 3 && ffRes[ffI] && ffRes[ffI].pre) ffI++;
   if (ffI < 3) { ffDraw(); return; }
   ffFinish();
 }
@@ -1923,6 +1962,9 @@ function ffFinish() {
   const after = document.getElementById('ff-after');
   if (all) {
     after.innerHTML = '<div class="ff-msg ok">3 of 3 ✅ Mastered</div><button type="button" class="ff-next" onclick="fdAnswer(true)">Next card →</button>';
+  } else if (right >= 1) {
+    fdHalfIdx = ffRes.map((r, i) => r.ok ? -1 : i).filter(i => i >= 0);
+    after.innerHTML = '<div class="ff-msg" style="color:#BA7517">🟠 ' + right + ' of 3, half right</div><button type="button" class="ff-next" onclick="fdAnswer(\'half\')">Next card →</button>';
   } else {
     after.innerHTML = '<button type="button" class="ff-next" onclick="fdAnswer(false)">Next card →</button>';
   }
@@ -1937,18 +1979,18 @@ function ffShow(on) {
 
 function gapTried(){try{return !!localStorage.getItem('cr_gap_tried');}catch(e){return false;}}
 document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('fd-gap-new');if(n&&gapTried())n.remove();});
-function fdStart(mode){fdMode=(mode==='fill')?'fill':'flip';if(fdMode==='fill'){try{localStorage.setItem('cr_gap_tried','1');}catch(e){}var gn=document.getElementById('fd-gap-new');if(gn)gn.remove();var gf=document.getElementById('gap-flag');if(gf)gf.style.display='none';}if(!FD.length){alert('No flashcards loaded.');return;}var mastered=fdGetMastered();var base=fdFilteredCards();var unitTotal=base.length;base=base.filter(function(c){return!mastered[fdKey(c)];});if(base.length===0&&unitTotal>0){['fd-setup','fd-drill','fd-summary'].forEach(function(id){document.getElementById(id).style.display='none';});document.getElementById('fd-complete').style.display='block';document.getElementById('fd-complete-count').textContent='All '+unitTotal+' card'+(unitTotal!==1?'s':'')+' mastered ✅';return;}if(!base.length){alert('No cards match this selection.');return;}fdOutstanding=fdGetOutstanding().filter(function(k){return FD.find(function(c){return fdKey(c)===k;});});var outCards=fdOutstanding.map(function(k){return FD.find(function(c){return fdKey(c)===k;});}).filter(Boolean).filter(function(c){return c.section!==currentUnit;});var combined=shuffle(base.slice());outCards.forEach(function(oc,i){combined.splice(Math.min((i+1)*6,combined.length),0,oc);});fdDeck=combined;fdMissed=[];fdGot=0;fdMissCount=0;fdTotal=combined.length;document.getElementById('fd-setup').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
-function fdNext(){if(fdDeck.length===0){fdShowSummary();return;}fdCurrent=fdDeck.shift();delete fdCurrent._ffKey;fdFlipped=false;var col=UNITS[fdCurrent.section]?UNITS[fdCurrent.section].colour:'#888',tc='t-'+(fdCurrent.section||currentUnit);var PLABELS=ERA_LABELS;var allPeriods=fdCurrent.periods&&fdCurrent.periods.length?fdCurrent.periods:[fdCurrent.period];var periodLabel=allPeriods.map(function(p){return PLABELS[p]?PLABELS[p][1]:p;}).join(' · ');if(fdCurrent.depthStudy)periodLabel+=' 🔑';document.getElementById('fd-tag').className='fd-tag '+tc;document.getElementById('fd-tag').textContent=periodLabel;document.getElementById('fd-tag-back').className='fd-tag '+tc;document.getElementById('fd-tag-back').textContent=periodLabel;var cardNo=fdCurrent.no!=null?'#'+fdCurrent.no:'';document.getElementById('fd-card-no').textContent=cardNo;document.getElementById('fd-card-no-back').textContent=cardNo;var out=fdGetOutstanding();document.getElementById('fd-question').innerHTML=(out.indexOf(fdKey(fdCurrent))!==-1?'<span style="margin-right:4px">📌</span>':'')+fdCurrent.front.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');var pts=document.getElementById('fd-points');pts.innerHTML=['p1','p2','p3'].map(function(k,i){return fdCurrent[k]?'<li>'+boldHints(fdCurrent[k],fdCurrent.hints&&fdCurrent.hints[i]?[fdCurrent.hints[i]]:[])+'</li>':'';}).join('');document.querySelectorAll('#fd-points li').forEach(function(li){li.classList.remove('fd-pt-show');});var chips=document.getElementById('fd-hint-chips');if(fdHintsOn&&fdCurrent.hints&&fdCurrent.hints.length){chips.innerHTML=fdCurrent.hints.map(function(h){return '<span class="tag '+tc+'">'+h+'</span>';}).join('');chips.style.display='flex';}else{chips.innerHTML='';chips.style.display='none';}document.getElementById('fd-front').style.borderLeftColor=col;document.getElementById('fd-back').style.borderLeftColor=col;document.getElementById('fd-card-inner').classList.remove('flipped');document.getElementById('fd-btn-row').style.display='none';fdUpdateProgress();if(fdMode==='fill'&&fdCurrent.fill&&fdCurrent.fill.length===3){ffShow(true);ffRender();}else{ffShow(false);}}
+function fdStart(mode){fdMode=(mode==='fill')?'fill':'flip';if(fdMode==='fill'){try{localStorage.setItem('cr_gap_tried','1');}catch(e){}var gn=document.getElementById('fd-gap-new');if(gn)gn.remove();var gf=document.getElementById('gap-flag');if(gf)gf.style.display='none';}if(!FD.length){alert('No flashcards loaded.');return;}var mastered=fdGetMastered();var base=fdFilteredCards();var unitTotal=base.length;base=base.filter(function(c){return!mastered[fdKey(c)];});if(base.length===0&&unitTotal>0){['fd-setup','fd-drill','fd-summary'].forEach(function(id){document.getElementById(id).style.display='none';});document.getElementById('fd-complete').style.display='block';document.getElementById('fd-complete-count').textContent='All '+unitTotal+' card'+(unitTotal!==1?'s':'')+' mastered ✅';return;}if(!base.length){alert('No cards match this selection.');return;}fdOutstanding=fdGetOutstanding().filter(function(k){return FD.find(function(c){return fdKey(c)===k;});});var outCards=fdOutstanding.map(function(k){return FD.find(function(c){return fdKey(c)===k;});}).filter(Boolean).filter(function(c){return c.section!==currentUnit;});var combined=shuffle(base.slice());outCards.forEach(function(oc,i){combined.splice(Math.min((i+1)*6,combined.length),0,oc);});fdDeck=combined;fdMissed=[];fdGot=0;fdMissCount=0;fdHalfCount=0;fdTotal=combined.length;document.getElementById('fd-setup').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
+function fdNext(){if(fdDeck.length===0){fdShowSummary();return;}fdCurrent=fdDeck.shift();delete fdCurrent._ffKey;fdFlipped=false;var col=UNITS[fdCurrent.section]?UNITS[fdCurrent.section].colour:'#888',tc='t-'+(fdCurrent.section||currentUnit);var PLABELS=ERA_LABELS;var allPeriods=fdCurrent.periods&&fdCurrent.periods.length?fdCurrent.periods:[fdCurrent.period];var periodLabel=allPeriods.map(function(p){return PLABELS[p]?PLABELS[p][1]:p;}).join(' · ');if(fdCurrent.depthStudy)periodLabel+=' 🔑';document.getElementById('fd-tag').className='fd-tag '+tc;document.getElementById('fd-tag').textContent=periodLabel;document.getElementById('fd-tag-back').className='fd-tag '+tc;document.getElementById('fd-tag-back').textContent=periodLabel;var cardNo=fdCurrent.no!=null?'#'+fdCurrent.no:'';document.getElementById('fd-card-no').textContent=cardNo;document.getElementById('fd-card-no-back').textContent=cardNo;var out=fdGetOutstanding();document.getElementById('fd-question').innerHTML=(out.indexOf(fdKey(fdCurrent))!==-1?'<span style="margin-right:4px">📌</span>':'')+fdCurrent.front.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');var pts=document.getElementById('fd-points');pts.innerHTML=['p1','p2','p3'].map(function(k,i){return fdCurrent[k]?'<li>'+boldHints(fdCurrent[k],fdCurrent.hints&&fdCurrent.hints[i]?[fdCurrent.hints[i]]:[])+'</li>':'';}).join('');document.querySelectorAll('#fd-points li').forEach(function(li){li.classList.remove('fd-pt-show');});var chips=document.getElementById('fd-hint-chips');if(fdHintsOn&&fdCurrent.hints&&fdCurrent.hints.length){chips.innerHTML=fdCurrent.hints.map(function(h){return '<span class="tag '+tc+'">'+h+'</span>';}).join('');chips.style.display='flex';}else{chips.innerHTML='';chips.style.display='none';}document.getElementById('fd-front').style.borderLeftColor=col;document.getElementById('fd-back').style.borderLeftColor=col;document.getElementById('fd-card-inner').classList.remove('flipped');document.getElementById('fd-btn-row').style.display='none';fdUpdateProgress();if(fdMode==='fill'&&fdCurrent.fill&&fdCurrent.fill.length===3){ffShow(true);ffRender();ffPrefill();}else{ffShow(false);}}
 function boldHints(text,hints){var out=text;(hints||[]).forEach(function(h){var e=h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');var re=new RegExp('('+e+')','gi');if(re.test(out)){out=out.replace(new RegExp('('+e+')','gi'),'<strong>$1</strong>');}else{h.split(/[\s\/\-]+/).forEach(function(w){if(w.length>=4){var we=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out=out.replace(new RegExp('('+we+')','gi'),'<strong>$1</strong>');}});}});return out;}
 function fdSyncHeight(){var inner=document.getElementById('fd-card-inner'),front=document.getElementById('fd-front'),back=document.getElementById('fd-back');if(!inner||!front||!back)return;inner.style.height=Math.max(fdFlipped?back.offsetHeight:front.offsetHeight,140)+'px';}
 function fdFlip(){if(fdBusy)return;var inner=document.getElementById('fd-card-inner');if(!fdFlipped){fdFlipped=true;inner.classList.add('flipped');var items=document.querySelectorAll('#fd-points li');items.forEach(function(li,i){setTimeout(function(){li.classList.add('fd-pt-show');fdSyncHeight();},300+i*700);});setTimeout(function(){document.getElementById('fd-btn-row').style.display='grid';fdSyncHeight();},300+items.length*700+400);setTimeout(fdSyncHeight,50);}else if(inner.classList.contains('flipped')){inner.classList.remove('flipped');fdFlipped=false;setTimeout(fdSyncHeight,50);}else{inner.classList.add('flipped');fdFlipped=true;setTimeout(fdSyncHeight,50);}}
-function fdAnswer(got){var key=fdKey(fdCurrent),mastered=fdGetMastered(),outstanding=fdGetOutstanding();fdRecordCard(fdCurrent.section||currentUnit,got,fdCurrent.isDepthStudy||false);if(got){fdGot++;mastered[key]=true;fdSetMastered(mastered);var idx=outstanding.indexOf(key);if(idx!==-1)outstanding.splice(idx,1);fdSetOutstanding(outstanding);fdOutstanding=outstanding;}else{fdMissCount++;fdMissed.push(fdCurrent);if(outstanding.indexOf(key)===-1)outstanding.push(key);fdSetOutstanding(outstanding);fdOutstanding=outstanding;if(mastered[key]){delete mastered[key];fdSetMastered(mastered);}}if(fdMode==='fill'){fdNext();renderFdWheels();renderFdHubWheel();renderFdSetupWheel();return;}document.getElementById('fd-btn-row').style.display='none';fdBusy=true;var st=document.getElementById('fd-stamp');if(st){st.textContent=got?'MASTERED':'REVISIT';st.className='fd-stamp '+(got?'got':'miss');void st.offsetWidth;st.classList.add('on');}var inner=document.getElementById('fd-card-inner');var wait=(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)?120:460;setTimeout(function(){if(st)st.className='fd-stamp';inner.classList.remove('flipped');inner.classList.add(got?'slide-out-right':'slide-out-left');setTimeout(function(){inner.classList.remove('slide-out-right','slide-out-left');fdNext();inner.classList.add(got?'slide-in-r':'slide-in-l');setTimeout(function(){inner.classList.remove('slide-in-r','slide-in-l');},250);renderFdWheels();renderFdHubWheel();renderFdSetupWheel();fdBusy=false;},220);},wait);}
-function fdUpdateProgress(){var seen=fdGot+fdMissCount,pct=fdTotal>0?Math.round(seen/fdTotal*100):0;var bar=document.getElementById('fd-bar');bar.style.width=pct+'%';bar.style.background=UNITS[currentUnit].colour;document.getElementById('fd-prog-text').textContent=seen+' of '+fdTotal+' cards';document.getElementById('fd-prog-count').textContent='Got '+fdGot+'  Missed '+fdMissCount;}
-function fdShowSummary(){var mastered=fdGetMastered();var allMastered=fdFilteredCards().filter(function(c){return!mastered[fdKey(c)];}).length===0;var cleanSweep=fdMissCount===0&&fdGot>0;if(cleanSweep||(allMastered&&fdMissCount===0)){['fd-drill','fd-summary'].forEach(function(id){document.getElementById(id).style.display='none';});document.getElementById('fd-complete').style.display='block';var total=fdFilteredCards().length;document.getElementById('fd-complete-count').textContent=allMastered?'All '+total+' card'+(total!==1?'s':'')+' mastered \u2705':fdGot+' card'+(fdGot!==1?'s':'')+' \u2014 clean sweep! \u2705';fdFireConfetti();fdUpdateStreak();return;}document.getElementById('fd-drill').style.display='none';document.getElementById('fd-summary').style.display='block';document.getElementById('fd-sum-got').textContent=fdGot;document.getElementById('fd-sum-miss').textContent=fdMissCount;var out=fdGetOutstanding();document.getElementById('fd-sum-note').innerHTML=out.length>0?'<strong>'+out.length+' card'+(out.length>1?'s':'')+' missed</strong> - will be woven into future sessions.':'';var drb=document.getElementById('fd-drill-again-btn');drb.style.display=fdMissCount>0?'block':'none';drb.style.background=UNITS[currentUnit].colour;fdUpdateStreak();}
-function fdDrillMissed(){if(!fdMissed.length)return;fdDeck=shuffle(fdMissed);fdMissed=[];fdGot=0;fdMissCount=0;fdTotal=fdDeck.length;document.getElementById('fd-summary').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
+function fdAnswer(got){var key=fdKey(fdCurrent),mastered=fdGetMastered(),outstanding=fdGetOutstanding(),half=got==='half',partial=fdGetPartial();fdRecordCard(fdCurrent.section||currentUnit,got,fdCurrent.isDepthStudy||false);if(got===true){fdGot++;delete partial[key];fdSetPartial(partial);mastered[key]=true;fdSetMastered(mastered);var idx=outstanding.indexOf(key);if(idx!==-1)outstanding.splice(idx,1);fdSetOutstanding(outstanding);fdOutstanding=outstanding;}else{if(half){fdHalfCount++;partial[key]=fdHalfIdx;}else{fdMissCount++;delete partial[key];}fdSetPartial(partial);fdMissed.push(fdCurrent);if(outstanding.indexOf(key)===-1)outstanding.push(key);fdSetOutstanding(outstanding);fdOutstanding=outstanding;if(mastered[key]){delete mastered[key];fdSetMastered(mastered);}}if(fdMode==='fill'){fdNext();renderFdWheels();renderFdHubWheel();renderFdSetupWheel();return;}document.getElementById('fd-btn-row').style.display='none';fdBusy=true;var st=document.getElementById('fd-stamp');if(st){st.textContent=got?'MASTERED':'REVISIT';st.className='fd-stamp '+(got?'got':'miss');void st.offsetWidth;st.classList.add('on');}var inner=document.getElementById('fd-card-inner');var wait=(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)?120:460;setTimeout(function(){if(st)st.className='fd-stamp';inner.classList.remove('flipped');inner.classList.add(got?'slide-out-right':'slide-out-left');setTimeout(function(){inner.classList.remove('slide-out-right','slide-out-left');fdNext();inner.classList.add(got?'slide-in-r':'slide-in-l');setTimeout(function(){inner.classList.remove('slide-in-r','slide-in-l');},250);renderFdWheels();renderFdHubWheel();renderFdSetupWheel();fdBusy=false;},220);},wait);}
+function fdUpdateProgress(){var seen=fdGot+fdHalfCount+fdMissCount,pct=fdTotal>0?Math.round(seen/fdTotal*100):0;var bar=document.getElementById('fd-bar');bar.style.width=pct+'%';bar.style.background=UNITS[currentUnit].colour;document.getElementById('fd-prog-text').textContent=seen+' of '+fdTotal+' cards';document.getElementById('fd-prog-count').textContent='Got '+fdGot+'  🟠 '+fdHalfCount+'  Missed '+fdMissCount;}
+function fdShowSummary(){var mastered=fdGetMastered();var allMastered=fdFilteredCards().filter(function(c){return!mastered[fdKey(c)];}).length===0;var cleanSweep=fdMissCount===0&&fdHalfCount===0&&fdGot>0;if(cleanSweep||(allMastered&&fdMissCount===0&&fdHalfCount===0)){['fd-drill','fd-summary'].forEach(function(id){document.getElementById(id).style.display='none';});document.getElementById('fd-complete').style.display='block';var total=fdFilteredCards().length;document.getElementById('fd-complete-count').textContent=allMastered?'All '+total+' card'+(total!==1?'s':'')+' mastered \u2705':fdGot+' card'+(fdGot!==1?'s':'')+' \u2014 clean sweep! \u2705';fdFireConfetti();fdUpdateStreak();return;}document.getElementById('fd-drill').style.display='none';document.getElementById('fd-summary').style.display='block';document.getElementById('fd-sum-got').textContent=fdGot;document.getElementById('fd-sum-miss').textContent=fdMissCount;document.getElementById('fd-sum-half').textContent=fdHalfCount;var out=fdGetOutstanding();document.getElementById('fd-sum-note').innerHTML=out.length>0?'<strong>'+out.length+' card'+(out.length>1?'s':'')+' missed</strong> - will be woven into future sessions.':'';var drb=document.getElementById('fd-drill-again-btn');drb.style.display=(fdMissCount+fdHalfCount)>0?'block':'none';drb.style.background=UNITS[currentUnit].colour;fdUpdateStreak();}
+function fdDrillMissed(){if(!fdMissed.length)return;fdDeck=shuffle(fdMissed);fdMissed=[];fdGot=0;fdMissCount=0;fdHalfCount=0;fdTotal=fdDeck.length;document.getElementById('fd-summary').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
 function fdFinish(){fdSetup();showScreen('s-hub');}
 function fdResetUnit(){var mastered=fdGetMastered();var base=fdFilteredCards();base.forEach(function(c){delete mastered[fdKey(c)];});fdSetMastered(mastered);document.getElementById('fd-complete').style.display='none';renderFdSetupWheel();fdStart(fdMode);}
-function fdStartPinned(){var out=fdGetOutstanding(),cards=out.map(function(k){return FD.find(function(c){return fdKey(c)===k;});}).filter(Boolean);if(!cards.length){alert('No pinned cards!');return;}fdDeck=shuffle(cards);fdMissed=[];fdGot=0;fdMissCount=0;fdTotal=fdDeck.length;document.getElementById('fd-setup').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
+function fdStartPinned(){var out=fdGetOutstanding(),cards=out.map(function(k){return FD.find(function(c){return fdKey(c)===k;});}).filter(Boolean);if(!cards.length){alert('No pinned cards!');return;}fdDeck=shuffle(cards);fdMissed=[];fdGot=0;fdMissCount=0;fdHalfCount=0;fdTotal=fdDeck.length;document.getElementById('fd-setup').style.display='none';document.getElementById('fd-drill').style.display='block';fdNext();}
 var CIRC=150.8;
 function fdWheelDash(got,miss,deckSize){if(!deckSize)return{got:'0 '+CIRC,miss:'0 '+CIRC};var g=Math.min(Math.round(got/deckSize*CIRC),CIRC),m=Math.min(Math.round(miss/deckSize*CIRC),CIRC-g);return{got:g+' '+(CIRC-g),miss:m+' '+(CIRC-m)};}
 
@@ -2399,7 +2441,7 @@ function xpAward(mode, ok, key, label, unit) {
 var _fdAnswer = fdAnswer;
 fdAnswer = function (got) {
   var c = fdCurrent;
-  if (c) xpAward('flash', !!got, 'fd|' + fdKey(c), c.front, c.section);
+  if (c) xpAward('flash', got === true, 'fd|' + fdKey(c), c.front, c.section);
   _fdAnswer(got);
 };
 var _checkAns = checkAns;
@@ -2556,6 +2598,18 @@ function progressRender() {
     var a = x.acc[m], p = a.n ? Math.round(a.ok / a.n * 100) : 0;
     return '<div class="pg-bar"><span class="t">' + names[m] + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (a.n ? p + '% of ' + a.n : 'no answers yet') + '</span></div>';
   }).join('');
+  var gsAll = gsLoad(), fcG = Object.keys(gsAll).map(function (k) { return gsAll[k]; }), fcU = {};
+  fcG.forEach(function (r) { var a = fcU[r.unit] || (fcU[r.unit] = {seen: 0, miss: 0}); a.seen += r.seen; a.miss += r.miss; });
+  var fcSeen = fcG.reduce(function (t, r) { return t + r.seen; }, 0);
+  document.getElementById('pg-fc-note').textContent = fcSeen ? fcSeen + ' gap answers recorded. Units need 10+ answers before they are flagged; gaps need 3+ attempts.' : 'No flashcard gap answers yet. Analysis appears once you have answered fill-the-gaps cards.';
+  var seenFc = {}, fcUnits = [];
+  FD.forEach(function (c) { var k = c.section; if (!k || seenFc[k]) return; seenFc[k] = 1; var a = fcU[k] || {seen: 0, miss: 0}; fcUnits.push({unit: k, name: (UNITS[k] || {}).label || k, seen: a.seen, ok: a.seen - a.miss}); });
+  var reteachUnits = fcUnits.filter(function (u) { return u.seen >= 10 && u.ok / u.seen < 0.6; });
+  document.getElementById('pg-fc-reteach').innerHTML = (reteachUnits.length ? reteachUnits.map(function (u) { return '<div class="pg-bar"><span class="t">' + gsEsc(u.name) + '</span><span class="n">' + Math.round(u.ok / u.seen * 100) + '% of ' + u.seen + ' gaps</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No unit below 60% yet.</span></div>') +
+    '<div style="font-weight:600;margin:.6rem 0 .25rem">Gaps to reteach</div>' + (function () { var g = fcG.filter(function (r) { return r.seen >= 3 && r.miss / r.seen >= 0.5; }).sort(function (a, b) { return (b.miss / b.seen) - (a.miss / a.seen) || b.miss - a.miss; }).slice(0, 8); return g.length ? g.map(function (r) { return '<div class="pg-bar"><span class="t">' + gsEsc(r.gap) + '</span><span class="n">missed ' + r.miss + ' of ' + r.seen + ' · ' + gsEsc(r.label) + '</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No gap missed half the time yet.</span></div>'; })();
+  document.getElementById('pg-fc-units').innerHTML = fcUnits.map(function (u) { var p = u.seen ? Math.round(u.ok / u.seen * 100) : 0; return '<div class="pg-bar"><span class="t">' + gsEsc(u.name) + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (u.seen ? p + '% of ' + u.seen : 'no answers yet') + '</span></div>'; }).join('');
+  var topG = fcG.filter(function (r) { return r.miss > 0; }).sort(function (a, b) { return b.miss - a.miss; }).slice(0, 8);
+  document.getElementById('pg-fc-gaps').innerHTML = topG.length ? topG.map(function (g) { return '<div class="pg-bar"><span class="t">' + gsEsc(g.gap) + '</span><span class="n">missed ' + g.miss + ' of ' + g.seen + ' · ' + gsEsc(g.label) + '</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No gap misses yet.</span></div>';
   var mast = fdGetMastered(), out = fdGetOutstanding();
   document.getElementById('pg-mastery').innerHTML = COURSE_ORDER.map(function (u) {
     var tot = FD.filter(function (c) { return c.section === u; }).length;
@@ -3874,6 +3928,7 @@ function gapNewShow() {
     try { miss = Object.keys(x.miss || {}).map(function (k) { var m = x.miss[k]; return [k, String(m.label || '').slice(0, 90), String(m.unit || ''), m.n || 0]; }).sort(function (p, q) { return q[3] - p[3]; }).slice(0, 10); } catch (e) {}
     o.weak = weak; o.miss = miss;
     try { o.use = window.hsUsage(); } catch (e) {}
+    try { o.use = Object.assign(o.use || {}, {g: gapSummary_()}); } catch (e) {}
     o.pos = slidePos(); o.posL = SLIDE_LBL[slidePos() - 1];
     return o;
   }
@@ -3914,7 +3969,7 @@ function pinLabel() {
 function setClearPinned() {
   if (!fdGetOutstanding().length) { setMenuClose(); return; }
   if (Date.now() - pinAsk >= 4000) { pinAsk = Date.now(); setMenuRender(); return; }
-  pinAsk = 0; fdSetOutstanding([]); fdOutstanding = [];
+  pinAsk = 0; fdSetOutstanding([]); fdOutstanding = []; localStorage.removeItem(LS_PARTIAL);
   var b = document.getElementById('fd-pinned-btn'); if (b) b.style.display = 'none';
   var n = document.getElementById('fd-outstanding-banner'); if (n) n.style.display = 'none';
   setMenuClose();
