@@ -1484,7 +1484,7 @@
   "p2": "Economy had improved because of Stresemann's economic policies and American loans. People less likely to vote extremists.",
   "p3": "Right-wing nationalists more likely to support the Weimar Republic with war-hero Hindenburg as President after 1925.",
   "hints": [
-   "2.6%",
+   "12 seats",
    "American loans",
    "Hindenburg"
   ],
@@ -1496,22 +1496,12 @@
   "fill": [
    {
     "p": 1,
-    "gap": "2.6%",
-    "alt": [],
-    "d": [
-     "12%",
-     "26%",
-     "0.6%"
-    ]
-   },
-   {
-    "p": 1,
     "gap": "12 seats",
     "alt": [],
     "d": [
-     "2 seats",
-     "32 seats",
-     "107 seats"
+     "0 seats",
+     "107 seats",
+     "230 seats"
     ]
    },
    {
