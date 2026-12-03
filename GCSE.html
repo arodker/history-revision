@@ -253,6 +253,7 @@ function usageStats() {
   let badges = 0; try { const b = JSON.parse(localStorage.getItem(LS_BADGES) || '{}'); badges = (Array.isArray(b) ? b : Object.keys(b)).filter(function (i) { return BADGES.some(function (x) { return x.id === i; }); }).length; } catch (e) {}
   let miss = []; try { miss = Object.keys(x.miss || {}).map(k => [k, String(x.miss[k].label || '').slice(0, 90), x.miss[k].paper || '', x.miss[k].n || 0]).sort((p, q) => q[3] - p[3]).slice(0, 10); } catch (e) {}
   let use = null; try { use = window.hsUsage(); } catch (e) {}
+  try { use = Object.assign(use || {}, { g: gapSummary_() }); } catch (e) {}
   return {xp: x.total, level: xpLevelIdx(x.total), days14: d14, badges: badges, acc: x.acc, pos: uptoPos(), weak: weak, miss: miss, use: use};
 }
 function usagePing(force) {
@@ -3687,6 +3688,11 @@ function gsRecord(card, gap, ok) {
   const r = g[k] || (g[k] = { gap: gap, label: 'Card ' + card.no, paper: card.paper, unit: card.unit, seen: 0, miss: 0 });
   r.seen++; if (!ok) r.miss++;
   try { localStorage.setItem(LS_GAPSTATS, JSON.stringify(g)); } catch (e) {}
+}
+function gapSummary_() {
+  const g = gsLoad();
+  return Object.keys(g).map(k => g[k]).sort((a, b) => b.miss - a.miss || b.seen - a.seen).slice(0, 60)
+    .map(r => [r.label, r.gap, r.paper || '', r.unit || '', r.seen, r.miss]);
 }
 function gsEsc(t) { return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fdGetPartial() { try { return JSON.parse(localStorage.getItem(LS_PARTIAL) || '{}'); } catch (e) { return {}; } }
