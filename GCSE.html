@@ -3487,7 +3487,7 @@ function ffResolve(ok, pick, canOverride) {
   ffRes[ffI] = { ok: ok, pick: pick };
   const idx = ffI;
   gsRecord(fdCurrent, f && f.gap, ok);
-  try { xpAward('flash', ok, 'ff|' + (fdCurrent.front || '') + '|' + (idx + 1), fdCurrent.front, fdCurrent.paper, fdCurrent.unit); } catch (e) {}
+  try { xpAward('flash', ok, 'ff|' + (fdCurrent.front || '') + '|' + (idx + 1), fdCurrent.front, fdCurrent.paper, fdCurrent.unit, false); } catch (e) {}
   // show the filled sentence for this gap straight away
   ffI = idx + 1;
   document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, ffPre ? 3 : idx + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
@@ -3505,7 +3505,7 @@ function ffResolve(ok, pick, canOverride) {
 function ffOverride() {
   if (!ffRes[ffI]) return;
   ffRes[ffI].ok = true;
-  try { xpAward('flash', true, 'ff|' + (fdCurrent.front || '') + '|' + (ffI + 1) + '|ov', fdCurrent.front, fdCurrent.paper, fdCurrent.unit); } catch (e) {}
+  try { xpAward('flash', true, 'ff|' + (fdCurrent.front || '') + '|' + (ffI + 1) + '|ov', fdCurrent.front, fdCurrent.paper, fdCurrent.unit, false); } catch (e) {}
   ffAdvance();
 }
 function ffAdvance() {
@@ -5151,12 +5151,13 @@ function bdgUnits() {
   if (!RQ.length || !DATES.length) return;
   bdgPapers();
 }
-function xpAward(mode, ok, key, label, paper, unit) {
+function xpAward(mode, ok, key, label, paper, unit, countAcc) {
+  if (countAcc === undefined) countAcc = true; // false: award XP and units but leave the accuracy count alone
   bnTrack(ok);
   bsWeek(ok);
   const x = xpLoad();
   const a = x.acc[mode] || (x.acc[mode] = {ok:0, n:0});
-  a.n++;
+  if (countAcc) a.n++;
   const uk = (paper || '') + '|' + (unit || '');
   const ub = x.units[uk] || (x.units[uk] = {ok:0, n:0, last:''});
   ub.n++; if (ok) ub.ok++; ub.last = localDate();
@@ -5164,7 +5165,7 @@ function xpAward(mode, ok, key, label, paper, unit) {
   const arc = typeof ARC !== 'undefined' && !!ARC.g && !ARC.g.over;
   if (arc && paper) { ARC.g.paper = paper; ARC.g.unit = unit; }
   if (ok) {
-    a.ok++;
+    if (countAcc) a.ok++;
     if (mode === 'rapid' || mode === 'date') ucRecord(mode, paper, label);
     const repeat = key && x.seen.keys[key];
     if (key) x.seen.keys[key] = 1;
