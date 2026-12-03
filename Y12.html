@@ -379,6 +379,7 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
 .fd-summary-row{display:flex;gap:1rem;justify-content:center;margin:.75rem 0}
 .fd-badge-got{background:#d1fae5;color:#065f46;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700}
 .fd-badge-miss{background:#fee2e2;color:#991b1b;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700}
+.fd-badge-half{background:#FAEEDA;color:#854F0B;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700}
 .fd-outstanding-note{font-size:.78rem;color:var(--text);background:var(--subtle);border-radius:8px;padding:.5rem .75rem;margin-top:.75rem;line-height:1.45}
 @keyframes slide-out-r{to{transform:translateX(110%);opacity:0}}
 @keyframes slide-out-l{to{transform:translateX(-110%);opacity:0}}
@@ -1181,6 +1182,7 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
         <div class="fd-summary-row">
           <div><div class="fd-summary-stat" id="fd-sum-got">0</div><div class="fd-badge-got" style="margin-top:.3rem">✅ Got it</div></div>
           <div><div class="fd-summary-stat" id="fd-sum-miss">0</div><div class="fd-badge-miss" style="margin-top:.3rem">❌ Missed</div></div>
+          <div><div class="fd-summary-stat" id="fd-sum-half">0</div><div class="fd-badge-half" style="margin-top:.3rem">🟠 Half right</div></div>
         </div>
         <div class="fd-outstanding-note" id="fd-sum-note"></div>
       </div>
@@ -1222,6 +1224,14 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
   <div class="xp-card" style="cursor:default" id="pg-level"></div>
   <div class="pg-h">Sections to revisit</div>
   <div id="pg-units"></div>
+  <div class="pg-h">Flashcard analysis</div>
+  <div id="pg-fc-note" style="font-size:.85rem;color:var(--muted);margin:.25rem 0 .5rem"></div>
+  <div class="pg-h">Needs reteaching</div>
+  <div id="pg-fc-reteach"></div>
+  <div class="pg-h">Accuracy by unit (flashcards)</div>
+  <div id="pg-fc-units"></div>
+  <div class="pg-h">Gaps most missed (flashcards)</div>
+  <div id="pg-fc-gaps"></div>
   <div class="pg-h">Most missed questions</div>
   <div id="pg-weak"></div>
   <div class="pg-h">Levels</div>
@@ -2642,6 +2652,8 @@ function rqElNext() {
 const LS_MASTERED = 'alevel_fd_mastered';
 const LS_MISSED   = 'alevel_fd_missed';
 const LS_SESSION  = 'alevel_fd_session';
+const LS_GAPSTATS = 'alevel_gap_stats';
+const LS_PARTIAL  = 'alevel_fd_partial';
 const LS_HINTS    = 'alevel_fd_hints';
 const LS_STREAK   = 'alevel_fd_streak';
 
@@ -2654,6 +2666,8 @@ let fdDeck=[], fdMissed=[], fdGot=0, fdMissCount=0, fdCurrent=null, fdFlipped=fa
 let fdMode = 'flip';
 let ffMode = 'match';
 let ffI = 0, ffRes = [], ffOpts = [], ffLock = false, ffTok = 0;
+let ffPre = false, fdHalfIdx = 0; // ffPre: pinned half-right review (other gaps already filled)
+let fdHalfCount = 0;
 function ffEsc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function ffFillFor(card, p) { const k = card._ffKey || (card._ffKey = {}); if (!k[p]) { const o = (card.fill || []).filter(f => f.p === p); k[p] = o[Math.floor(Math.random() * o.length)]; } return k[p]; }
 function ffUsable(card) {
@@ -2691,7 +2705,7 @@ function ffSentHtml(i) {
   if (!m) return ffEsc(s);
   const pre = ffEsc(s.slice(0, m.index)), post = ffEsc(s.slice(m.index + m[0].length));
   let mid;
-  if (i < ffI) {
+  if (i < ffI || (ffRes[i] && ffRes[i].pre)) {
     const r = ffRes[i];
     mid = (r.ok ? '' : (r.pick ? '<span class="ff-wrong">' + ffEsc(r.pick) + '</span>' : '')) + '<span class="ff-ok">' + ffEsc(m[0]) + '</span>';
   } else {
@@ -2700,7 +2714,7 @@ function ffSentHtml(i) {
   return pre + mid + post;
 }
 function ffRender() {
-  ffTok++; ffI = 0; ffRes = []; ffLock = false;
+  ffTok++; ffI = 0; ffRes = []; ffLock = false; ffPre = false;
   const cardSec = fdCurrent.section || currentSection;
   const col = S[cardSec] ? S[cardSec].colour : '#888';
   const tagCls = cardSec === 'elizabeth' ? 't-elizabeth' : cardSec === 'coldwar' ? 't-coldwar' : 't-mtc';
@@ -2730,7 +2744,7 @@ function ffSetMode(m) {
   if (fdMode === 'fill' && fdCurrent && ffI < 3 && !ffLock) ffDraw();
 }
 function ffDraw() {
-  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, Math.min(ffI,2) + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
+  document.getElementById('ff-sents').innerHTML = [0,1,2].slice(0, ffPre ? 3 : Math.min(ffI,2) + 1).map(i => '<p class="ff-s">' + ffSentHtml(i) + '</p>').join('');
   document.getElementById('ff-after').innerHTML = '';
   const box = document.getElementById('ff-input');
   if (ffI >= 3) { box.innerHTML = ''; return; }
@@ -2744,6 +2758,15 @@ function ffDraw() {
     const inp = document.getElementById('ff-text'); if (inp) setTimeout(() => { try { inp.focus({preventScroll:true}); } catch(e) {} }, 50);
   }
   ffLock = false;
+}
+function ffPrefill() {
+  // a half-right card returns on its pin with the right gaps already filled; only the missed gap is asked
+  if (fdMode !== 'fill' || !fdCurrent) return;
+  const p = fdGetPartial(), k = fdKey(fdCurrent);
+  if (p[k] === undefined) return;
+  const w = [].concat(p[k]);
+  for (let i = 0; i < 3; i++) if (!w.includes(i)) ffRes[i] = { ok: true, pick: ffFillFor(fdCurrent, i+1).gap, pre: true };
+  ffPre = true; ffI = w[0]; ffDraw();
 }
 function ffPick(i) {
   if (ffLock) return; const f = ffFillFor(fdCurrent, ffI+1);
@@ -2765,6 +2788,7 @@ function ffResolve(ok, pick, canOverride) {
   ffLock = true;
   const tok = ffTok, f = ffFillFor(fdCurrent, ffI+1);
   ffRes[ffI] = { ok: ok, pick: pick };
+  gsRecord(fdCurrent, f && f.gap, ok);
   const idx = ffI;
   // show the filled sentence for this gap straight away
   ffI = idx + 1;
@@ -2788,6 +2812,7 @@ function ffOverride() {
 function ffAdvance() {
   if (ffI > 2) return;
   ffI++;
+  while (ffI < 3 && ffRes[ffI] && ffRes[ffI].pre) ffI++;
   if (ffI < 3) { ffDraw(); return; }
   ffFinish();
 }
@@ -2797,6 +2822,9 @@ function ffFinish() {
   const after = document.getElementById('ff-after');
   if (all) {
     after.innerHTML = '<div class="ff-msg ok">3 of 3 ✅ Mastered</div><button type="button" class="ff-next" onclick="fdAnswer(true)">Next card →</button>';
+  } else if (right >= 1) {
+    fdHalfIdx = ffRes.map((r, i) => r.ok ? -1 : i).filter(i => i >= 0);
+    after.innerHTML = '<div class="ff-msg" style="color:#BA7517">🟠 ' + right + ' of 3, half right</div><button type="button" class="ff-next" onclick="fdAnswer(\'half\')">Next card →</button>';
   } else {
     after.innerHTML = '<button type="button" class="ff-next" onclick="fdAnswer(false)">Next card →</button>';
   }
@@ -2820,13 +2848,14 @@ const LS_WEEK = 'alevel_fd_week';
 function fdWeekStart(today) { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); }
 function fdWeekLog(slot, got, extra) {
   if (!got) return;
+  const inc = got === 'half' ? 0.5 : 1;
   try {
     const t = fdTodayStr(), from = fdWeekStart(t);
     let w = JSON.parse(localStorage.getItem(LS_WEEK) || '{}');
     Object.keys(w).forEach(function (d) { if (d < from) delete w[d]; });
     w[t] = w[t] || {};
-    w[t][slot] = (w[t][slot] || 0) + 1;
-    if (extra) w[t][extra] = (w[t][extra] || 0) + 1;
+    w[t][slot] = (w[t][slot] || 0) + inc;
+    if (extra) w[t][extra] = (w[t][extra] || 0) + inc;
     localStorage.setItem(LS_WEEK, JSON.stringify(w));
   } catch (e) {}
 }
@@ -2888,13 +2917,13 @@ function fdGetSession() {
 function fdSetSession(s) { localStorage.setItem(LS_SESSION, JSON.stringify(s)); }
 function fdRecordSessionCard(sec, got) {
   fdWeekLog(sec, got, fdCurrent && fdCurrent.unit ? 'u|' + sec + '|' + fdCurrent.unit : null);
-  const s = fdGetSession();
+  const s = fdGetSession(), inc = got === 'half' ? 0.5 : (got ? 1 : 0);
   s.total[sec] = (s.total[sec]||0) + 1;
-  if (got) s.got[sec] = (s.got[sec]||0) + 1;
+  s.got[sec] = (s.got[sec]||0) + inc;
   if (fdCurrent && fdCurrent.unit) {
     const uk = sec + '|' + fdCurrent.unit;
     s.unitTotal[uk] = (s.unitTotal[uk]||0) + 1;
-    if (got) s.unitGot[uk] = (s.unitGot[uk]||0) + 1;
+    s.unitGot[uk] = (s.unitGot[uk]||0) + inc;
   }
   fdSetSession(s);
 }
@@ -2911,6 +2940,22 @@ function fdSetMastered(obj) {
 }
 function fdGetOutstanding() { return JSON.parse(localStorage.getItem(LS_MISSED) || '[]'); }
 function fdSetOutstanding(a) { localStorage.setItem(LS_MISSED, JSON.stringify(a)); }
+function gsLoad() { try { return JSON.parse(localStorage.getItem(LS_GAPSTATS) || '{}'); } catch (e) { return {}; } }
+function gsRecord(card, gap, ok) {
+  if (!card || !gap) return;
+  const g = gsLoad(), k = fdKey(card) + '|' + gap;
+  const r = g[k] || (g[k] = { gap: gap, label: 'Card ' + card.no, paper: card.section, unit: card.unit, seen: 0, miss: 0 });
+  r.seen++; if (!ok) r.miss++;
+  try { localStorage.setItem(LS_GAPSTATS, JSON.stringify(g)); } catch (e) {}
+}
+function gapSummary_() {
+  const g = gsLoad();
+  return Object.keys(g).map(k => g[k]).sort((a, b) => b.miss - a.miss || b.seen - a.seen).slice(0, 60)
+    .map(r => [r.label, r.gap, r.paper || '', r.unit || '', r.seen, r.miss]);
+}
+function gsEsc(t) { return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fdGetPartial() { try { return JSON.parse(localStorage.getItem(LS_PARTIAL) || '{}'); } catch (e) { return {}; } }
+function fdSetPartial(o) { localStorage.setItem(LS_PARTIAL, JSON.stringify(o)); }
 function fdKey(card) { return card.section + '|' + card.no; }
 
 function fdSyncHints(on) {
@@ -3018,7 +3063,7 @@ function fdStart(mode) {
     const j = Math.floor(Math.random()*(i+1));
     [combined[i],combined[j]] = [combined[j],combined[i]];
   }
-  fdDeck=[...combined]; fdMissed=[]; fdGot=0; fdMissCount=0; fdTotal=combined.length;
+  fdDeck=[...combined]; fdMissed=[]; fdGot=0; fdMissCount=0; fdHalfCount=0; fdTotal=combined.length;
   document.getElementById('fd-setup').style.display='none';
   document.getElementById('fd-drill').style.display='block';
   document.getElementById('fd-summary').style.display='none';
@@ -3060,7 +3105,7 @@ function fdNext() {
   document.getElementById('fd-card-inner').classList.remove('flipped');
   document.getElementById('fd-btn-row').style.display = 'none';
   fdUpdateProgress();
-  if (fdMode === 'fill' && ffUsable(fdCurrent)) { ffShow(true); ffRender(); } else { ffShow(false); }
+  if (fdMode === 'fill' && ffUsable(fdCurrent)) { ffShow(true); ffRender(); ffPrefill(); } else { ffShow(false); }
 }
 
 function fdSyncHeight() {
@@ -3102,21 +3147,23 @@ function fdAnswer(got) {
   const key = fdKey(fdCurrent);
   const mastered = fdGetMastered();
   const outstanding = fdGetOutstanding();
+  const half = got === 'half', partial = fdGetPartial();
   fdRecordSessionCard(fdCurrent.section || currentSection, got);
-  if (got) {
-    fdGot++; mastered[key] = true; fdSetMastered(mastered);
+  if (got === true) {
+    fdGot++; delete partial[key]; fdSetPartial(partial); mastered[key] = true; fdSetMastered(mastered);
     const idx = outstanding.indexOf(key);
     if (idx !== -1) outstanding.splice(idx,1);
     fdSetOutstanding(outstanding); fdOutstanding = outstanding;
   } else {
-    fdMissCount++; fdMissed.push(fdCurrent);
+    if (half) { fdHalfCount++; partial[key] = fdHalfIdx; } else { fdMissCount++; delete partial[key]; }
+    fdSetPartial(partial); fdMissed.push(fdCurrent);
     if (!outstanding.includes(key)) outstanding.push(key);
     fdSetOutstanding(outstanding); fdOutstanding = outstanding;
     if (mastered[key]) { delete mastered[key]; fdSetMastered(mastered); }
   }
   const inner = document.getElementById('fd-card-inner');
-  const slideInClass = got ? 'slide-in-r' : 'slide-in-l';
-  inner.classList.add(got ? 'slide-out-right' : 'slide-out-left');
+  const slideInClass = got === true ? 'slide-in-r' : 'slide-in-l';
+  inner.classList.add(got === true ? 'slide-out-right' : 'slide-out-left');
   setTimeout(() => {
     inner.classList.remove('slide-out-right','slide-out-left','flipped');
     // Reset height before loading new content to avoid jump
@@ -3138,12 +3185,12 @@ function fdAnswer(got) {
 }
 
 function fdUpdateProgress() {
-  const seen = fdGot + fdMissCount, pct = fdTotal > 0 ? Math.round((seen/fdTotal)*100) : 0;
+  const seen = fdGot + fdHalfCount + fdMissCount, pct = fdTotal > 0 ? Math.round((seen/fdTotal)*100) : 0;
   const bar = document.getElementById('fd-bar');
   bar.style.width = pct + '%';
   bar.style.background = S[currentSection].colour;
   document.getElementById('fd-prog-text').textContent  = `${seen} of ${fdTotal} cards`;
-  document.getElementById('fd-prog-count').textContent = `✅ ${fdGot}  ❌ ${fdMissCount}`;
+  document.getElementById('fd-prog-count').textContent = `✅ ${fdGot}  🟠 ${fdHalfCount}  ❌ ${fdMissCount}`;
 }
 
 function fdShowSummary() {
@@ -3154,7 +3201,7 @@ function fdShowSummary() {
   if (unit !== 'all') unitCards = unitCards.filter(c => c.unit === unit); unitCards = fdScope(unitCards);
   const unitTotal = unitCards.length;
   const allMastered = unitTotal > 0 && unitCards.every(c => mastered[fdKey(c)]);
-  const cleanSweep  = fdMissCount === 0 && fdGot > 0;
+  const cleanSweep  = fdMissCount === 0 && fdHalfCount === 0 && fdGot > 0;
   if (allMastered || cleanSweep) {
     document.getElementById('fd-drill').style.display    = 'none';
     document.getElementById('fd-summary').style.display  = 'none';
@@ -3170,17 +3217,18 @@ function fdShowSummary() {
   document.getElementById('fd-summary').style.display = 'block';
   document.getElementById('fd-sum-got').textContent   = fdGot;
   document.getElementById('fd-sum-miss').textContent  = fdMissCount;
+  document.getElementById('fd-sum-half').textContent  = fdHalfCount;
   const outstanding = fdGetOutstanding();
   const note = document.getElementById('fd-sum-note');
   note.innerHTML = outstanding.length > 0
     ? `📌 <strong>${outstanding.length} card${outstanding.length>1?'s':''} missed</strong> — these will be woven into your future flashcard modes automatically (marked 📌).`
     : '';
   const drillBtn = document.getElementById('fd-drill-again-btn');
-  drillBtn.style.display = fdMissCount > 0 ? 'block' : 'none';
+  drillBtn.style.display = (fdMissCount + fdHalfCount) > 0 ? 'block' : 'none';
   const session = fdGetSession();
   const secTotal = FD.filter(c => c.section === currentSection).length;
   const sessionGot = session.got[currentSection] || 0;
-  const isPerfect = fdMissCount === 0 && sessionGot >= secTotal && secTotal > 0;
+  const isPerfect = fdMissCount === 0 && fdHalfCount === 0 && sessionGot >= secTotal && secTotal > 0;
   const summaryCard = document.querySelector('#fd-summary .fd-summary-card');
   const summaryHeading = document.querySelector('#fd-summary .fd-summary-card div:first-child');
   if (isPerfect) { summaryCard.classList.add('is-perfect'); summaryHeading.textContent = 'All cards mastered today! 🏆'; fdFireConfetti(); }
@@ -3193,7 +3241,7 @@ function fdStartPinned() {
   const pinnedCards = outstanding.map(k => FD.find(c => fdKey(c) === k)).filter(Boolean);
   if (!pinnedCards.length) { alert('No pinned cards to review!'); return; }
   for (let i = pinnedCards.length-1; i > 0; i--) { const j=Math.floor(Math.random()*(i+1)); [pinnedCards[i],pinnedCards[j]]=[pinnedCards[j],pinnedCards[i]]; }
-  fdDeck=[...pinnedCards]; fdMissed=[]; fdGot=0; fdMissCount=0; fdTotal=pinnedCards.length;
+  fdDeck=[...pinnedCards]; fdMissed=[]; fdGot=0; fdMissCount=0; fdHalfCount=0; fdTotal=pinnedCards.length;
   document.getElementById('fd-setup').style.display='none';
   document.getElementById('fd-drill').style.display='block';
   document.getElementById('fd-summary').style.display='none';
@@ -3205,7 +3253,7 @@ function fdDrillMissed() {
   const outstanding = fdGetOutstanding();
   const missedCards = outstanding.map(k => FD.find(c => fdKey(c) === k)).filter(Boolean);
   if (!missedCards.length) { fdShowComplete(); return; }
-  fdDeck=[...missedCards]; fdMissed=[]; fdGot=0; fdMissCount=0; fdTotal=missedCards.length;
+  fdDeck=[...missedCards]; fdMissed=[]; fdGot=0; fdMissCount=0; fdHalfCount=0; fdTotal=missedCards.length;
   for (let i=fdDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fdDeck[i],fdDeck[j]]=[fdDeck[j],fdDeck[i]];}
   document.getElementById('fd-summary').style.display='none';
   document.getElementById('fd-drill').style.display='block';
@@ -3826,7 +3874,7 @@ function xpAward(mode, ok, key, label, unit) {
 var _fdAnswer = fdAnswer;
 fdAnswer = function (got) {
   var c = fdCurrent;
-  if (c) xpAward('flash', !!got, 'fd|' + fdKey(c), c.front, secOf(c));
+  if (c) xpAward('flash', got === true, 'fd|' + fdKey(c), c.front, secOf(c));
   _fdAnswer(got);
 };
 var _checkAns = checkAns;
@@ -3975,6 +4023,18 @@ function progressRender() {
     var a = x.acc[m], p = a.n ? Math.round(a.ok / a.n * 100) : 0;
     return '<div class="pg-bar"><span class="t">' + names[m] + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (a.n ? p + '% of ' + a.n : 'no answers yet') + '</span></div>';
   }).join('');
+  var gsAll = gsLoad(), fcG = Object.keys(gsAll).map(function (k) { return gsAll[k]; }), fcU = {};
+  fcG.forEach(function (r) { var uk = r.paper + '|' + r.unit; var a = fcU[uk] || (fcU[uk] = {seen: 0, miss: 0}); a.seen += r.seen; a.miss += r.miss; });
+  var fcSeen = fcG.reduce(function (t, r) { return t + r.seen; }, 0);
+  document.getElementById('pg-fc-note').textContent = fcSeen ? fcSeen + ' gap answers recorded. Units need 10+ answers before they are flagged; gaps need 3+ attempts.' : 'No flashcard gap answers yet. Analysis appears once you have answered fill-the-gaps cards.';
+  var seenFc = {}, fcUnits = [];
+  FD.forEach(function (c) { var k = c.section + '|' + c.unit; if (!c.unit || seenFc[k]) return; seenFc[k] = 1; var a = fcU[k] || {seen: 0, miss: 0}; fcUnits.push({unit: c.unit, seen: a.seen, ok: a.seen - a.miss}); });
+  var reteachUnits = fcUnits.filter(function (u) { return u.seen >= 10 && u.ok / u.seen < 0.6; });
+  document.getElementById('pg-fc-reteach').innerHTML = (reteachUnits.length ? reteachUnits.map(function (u) { return '<div class="pg-bar"><span class="t">' + gsEsc(u.unit) + '</span><span class="n">' + Math.round(u.ok / u.seen * 100) + '% of ' + u.seen + ' gaps</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No unit below 60% yet.</span></div>') +
+    '<div style="font-weight:600;margin:.6rem 0 .25rem">Gaps to reteach</div>' + (function () { var g = fcG.filter(function (r) { return r.seen >= 3 && r.miss / r.seen >= 0.5; }).sort(function (a, b) { return (b.miss / b.seen) - (a.miss / a.seen) || b.miss - a.miss; }).slice(0, 8); return g.length ? g.map(function (r) { return '<div class="pg-bar"><span class="t">' + gsEsc(r.gap) + '</span><span class="n">missed ' + r.miss + ' of ' + r.seen + ' · ' + gsEsc(r.label) + ' (' + gsEsc(r.paper || '') + ')</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No gap missed half the time yet.</span></div>'; })();
+  document.getElementById('pg-fc-units').innerHTML = fcUnits.map(function (u) { var p = u.seen ? Math.round(u.ok / u.seen * 100) : 0; return '<div class="pg-bar"><span class="t">' + gsEsc(u.unit) + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (u.seen ? p + '% of ' + u.seen : 'no answers yet') + '</span></div>'; }).join('');
+  var topG = fcG.filter(function (r) { return r.miss > 0; }).sort(function (a, b) { return b.miss - a.miss; }).slice(0, 8);
+  document.getElementById('pg-fc-gaps').innerHTML = topG.length ? topG.map(function (g) { return '<div class="pg-bar"><span class="t">' + gsEsc(g.gap) + '</span><span class="n">missed ' + g.miss + ' of ' + g.seen + ' · ' + gsEsc(g.label) + ' (' + gsEsc(g.paper || '') + ')</span></div>'; }).join('') : '<div class="pg-bar"><span class="n">No gap misses yet.</span></div>';
   var mast = fdGetMastered(), out = fdGetOutstanding();
   document.getElementById('pg-mastery').innerHTML = COURSE_ORDER.map(function (u) {
     var tot = FD.filter(function (c) { return c.section === u; }).length;
@@ -5262,6 +5322,7 @@ uptoRender(); xpRender();
     try { miss = Object.keys(x.miss || {}).map(function (k) { var m = x.miss[k]; return [k, String(m.label || '').slice(0, 90), String(m.unit || ''), m.n || 0]; }).sort(function (p, q) { return q[3] - p[3]; }).slice(0, 10); } catch (e) {}
     o.weak = weak; o.miss = miss;
     try { o.use = window.hsUsage(); } catch (e) {}
+    try { o.use = Object.assign(o.use || {}, {g: gapSummary_()}); } catch (e) {}
     o.pos = posTs(); o.posL = tudLabel(posTs()); o.pos2 = posC(); o.pos2L = cwLabel(posC());
     return o;
   }
@@ -5302,7 +5363,7 @@ function pinLabel() {
 function setClearPinned() {
   if (!fdGetOutstanding().length) { setMenuClose(); return; }
   if (Date.now() - pinAsk >= 4000) { pinAsk = Date.now(); setMenuRender(); return; }
-  pinAsk = 0; fdSetOutstanding([]); fdOutstanding = [];
+  pinAsk = 0; fdSetOutstanding([]); fdOutstanding = []; localStorage.removeItem(LS_PARTIAL);
   var b = document.getElementById('fd-pinned-btn'); if (b) b.style.display = 'none';
   var n = document.getElementById('fd-outstanding-banner'); if (n) n.style.display = 'none';
   setMenuClose();
