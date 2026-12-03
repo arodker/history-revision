@@ -1636,6 +1636,10 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
   <div id="pg-legend" class="pg-legend"></div>
   <div class="pg-h">Accuracy</div>
   <div id="pg-acc"></div>
+  <div class="pg-h">Accuracy by unit</div>
+  <div id="pg-units"></div>
+  <div class="pg-h">Gaps most missed</div>
+  <div id="pg-gaps"></div>
   <div class="pg-h">Flashcards mastered today</div>
   <div id="pg-mastery"></div>
   <div class="pg-h">Badges <span id="bdg-count" style="font-weight:500;color:var(--muted);font-size:.8rem"></span></div>
@@ -3324,6 +3328,7 @@ Promise.all([
 // localStorage keys
 const LS_MASTERED   = 'gcse_fd_mastered';    // {cardKey: true} — cards ever ticked ✅
 const LS_MISSED     = 'gcse_fd_missed';       // [cardKey, ...] — outstanding missed cards (cross-session)
+const LS_GAPSTATS  = 'gcse_gap_stats';    // {cardKey|gap: {gap, label, paper, unit, seen, miss}} per-gap answers
 const LS_PARTIAL    = 'gcse_fd_partial';      // {cardKey: gapIndex} — half-right cards: the one gap still to get
 const LS_STREAK     = 'gcse_fd_streak';       // {date:'YYYY-MM-DD', count:N}
 const LS_SESSION    = 'gcse_fd_session';      // {date:'YYYY-MM-DD', got:{p1:N,...}, total:{p1:N,...}}
@@ -3476,6 +3481,7 @@ function ffResolve(ok, pick, canOverride) {
   const tok = ffTok, f = ffFillFor(fdCurrent, ffI+1);
   ffRes[ffI] = { ok: ok, pick: pick };
   const idx = ffI;
+  gsRecord(fdCurrent, f && f.gap, ok);
   try { xpAward('flash', ok, 'ff|' + (fdCurrent.front || '') + '|' + (idx + 1), fdCurrent.front, fdCurrent.paper, fdCurrent.unit); } catch (e) {}
   // show the filled sentence for this gap straight away
   ffI = idx + 1;
@@ -3670,6 +3676,15 @@ function fdGetOutstanding() {
 function fdSetOutstanding(arr) {
   localStorage.setItem(LS_MISSED, JSON.stringify(arr));
 }
+function gsLoad() { try { return JSON.parse(localStorage.getItem(LS_GAPSTATS) || '{}'); } catch (e) { return {}; } }
+function gsRecord(card, gap, ok) {
+  if (!card || !gap) return;
+  const g = gsLoad(), k = fdKey(card) + '|' + gap;
+  const r = g[k] || (g[k] = { gap: gap, label: 'Card ' + card.no, paper: card.paper, unit: card.unit, seen: 0, miss: 0 });
+  r.seen++; if (!ok) r.miss++;
+  try { localStorage.setItem(LS_GAPSTATS, JSON.stringify(g)); } catch (e) {}
+}
+function gsEsc(t) { return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fdGetPartial() { try { return JSON.parse(localStorage.getItem(LS_PARTIAL) || '{}'); } catch (e) { return {}; } }
 function fdSetPartial(o) { localStorage.setItem(LS_PARTIAL, JSON.stringify(o)); }
 
@@ -5346,6 +5361,11 @@ function progressRender() {
     const a = x.acc[m]; const p = a.n ? Math.round(a.ok / a.n * 100) : 0;
     return '<div class="pg-bar"><span class="t">' + names[m] + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (a.n ? p + '% of ' + a.n : 'no answers yet') + '</span></div>';
   }).join('');
+  const ug = [], seenUg = {};
+  COURSE_FLAT.forEach(c => { const k = c.paper + '|' + c.unit; if (seenUg[k]) return; seenUg[k] = 1; const r = x.units[k]; ug.push({ unit: c.unit, n: r ? r.n : 0, ok: r ? r.ok : 0 }); });
+  document.getElementById('pg-units').innerHTML = ug.map(u => { const p = u.n ? Math.round(u.ok / u.n * 100) : 0; return '<div class="pg-bar"><span class="t">' + gsEsc(u.unit.replace(/^Unit \d+ – /, '')) + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (u.n ? p + '% of ' + u.n : 'no answers yet') + '</span></div>'; }).join('');
+  const gs = gsLoad(), topG = Object.keys(gs).map(k => gs[k]).filter(g => g.miss > 0).sort((a, b) => b.miss - a.miss).slice(0, 8);
+  document.getElementById('pg-gaps').innerHTML = topG.length ? topG.map(g => '<div class="pg-bar"><span class="t">' + gsEsc(g.gap) + '</span><span class="n">missed ' + g.miss + ' of ' + g.seen + ' · ' + gsEsc(g.label) + ' (' + gsEsc(g.paper || '') + ')</span></div>').join('') : '<div class="pg-bar"><span class="n">No gap misses yet.</span></div>';
   const mast = fdGetMastered(), out = fdGetOutstanding();
   document.getElementById('pg-mastery').innerHTML = COURSE_ORDER.map(p => {
     const tot = FD.filter(c => c.paper === p).length;
