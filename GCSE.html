@@ -1532,6 +1532,7 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
     <p id="rq-counter" style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:-.75rem;margin-bottom:.5rem"></p>
     <div id="rq-err" class="empty" style="display:none">Not enough questions match these filters. Try adding more papers or increasing difficulty.</div>
     <button id="rq-resume-btn" class="btn-sm" onclick="resumeRQ()" style="width:100%;margin-top:.5rem;display:none">↩️ Resume unfinished quiz</button>
+    <div class="up-card" id="rq-up-card" style="margin-top:.9rem;padding:.7rem .9rem"><div class="up-head"><span class="up-title">Set units studied</span><span class="up-pos" id="rq-up-pos"></span></div><div style="position:relative;margin-top:.9rem"><div id="rq-up-mock" aria-hidden="true" style="position:absolute;top:-.85rem;bottom:0;width:0;border-left:1px dashed rgba(220,38,38,.55);pointer-events:none;z-index:1"><span style="position:absolute;top:0;right:4px;transform:translateY(-2px);font-size:.56rem;font-weight:500;color:rgba(220,38,38,.7);white-space:nowrap;line-height:1">Y11 mocks</span></div><input type="range" id="rq-up-range" min="1" max="15" step="1" value="15" oninput="uptoPreview(this.value)" onchange="uptoSave(this.value)" aria-label="Set units studied" style="position:relative"></div><div class="up-ticks" id="rq-up-ticks"></div></div>
   </div>
   <!-- Grid mode output -->
   <div id="rq-out" style="display:none">
@@ -2416,6 +2417,20 @@ function showRapidSetup() {
   });
   [1,2,3].forEach(i => {
     document.getElementById('rqs-' + i).classList.toggle('sel', i === rqDiff);
+  });
+  updateRQCounter();
+}
+
+function rqSyncLocks() {
+  ['p1','p2a','p2b','p3'].forEach(p => {
+    const btn = document.getElementById('rqp-' + p);
+    if (!btn) return;
+    const lock = !paperReached(p);
+    if (lock) { rqPapers[p] = false; rqAutoOff[p] = true; }
+    else if (rqAutoOff[p]) { rqPapers[p] = true; rqAutoOff[p] = false; }
+    btn.classList.toggle('rq-locked', lock);
+    btn.title = lock ? 'Not covered in class yet' : '';
+    btn.classList.toggle('on-' + p, !!rqPapers[p]);
   });
   updateRQCounter();
 }
@@ -4746,8 +4761,12 @@ function uptoRender() {
   if (mk) mk.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
   const fmk = document.getElementById('fd-up-mock');
   if (fmk) fmk.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
+  const rr = document.getElementById('rq-up-range'), rp = document.getElementById('rq-up-pos'), rm = document.getElementById('rq-up-mock');
+  if (rr) rr.value = uptoPos();
+  if (rp) rp.textContent = uptoLabel(uptoPos());
+  if (rm) rm.style.left = 'calc(9px + (100% - 18px) * ' + ((pvScopes()[2].pos - 1) / 14) + ')';
   uptoPaint(uptoPos());
-  ['up-ticks', 'pv-ticks', 'fd-up-ticks'].forEach(id => {
+  ['up-ticks', 'pv-ticks', 'fd-up-ticks', 'rq-up-ticks'].forEach(id => {
     const t = document.getElementById(id);
     if (t && !t.children.length) {
       // band edges use the same mapping as the slider thumb, so each unit end sits under its thumb position
@@ -4766,7 +4785,7 @@ const COURSE_YEAR = {p3:'Y9', p2a:'Y10', p2b:'Y10', p1:'Y11'};
 const UPTO_COL = '#7C5CD6'; // fixed purple, deliberately not one of the paper colours
 function uptoPaint() {
   const col = UPTO_COL;
-  ['up-range', 'pv-range', 'fd-up-range'].forEach(id => {
+  ['up-range', 'pv-range', 'fd-up-range', 'rq-up-range'].forEach(id => {
     const r = document.getElementById(id);
     if (r) r.style.accentColor = col;
     const card = r && r.closest('.up-card');
@@ -4782,11 +4801,15 @@ function uptoPreview(v) {
   if (fr && fr.value !== String(v)) fr.value = v;
   if (pp) pp.textContent = uptoLabel(v);
   if (fp) fp.textContent = uptoLabel(v);
+  const rr = document.getElementById('rq-up-range'), rp = document.getElementById('rq-up-pos');
+  if (rr && rr.value !== String(v)) rr.value = v;
+  if (rp) rp.textContent = uptoLabel(v);
   uptoPaint(v);
 }
 function uptoSave(v) {
   localStorage.setItem(LS_UPTO, String(parseInt(v, 10)));
   uptoRender();
+  rqSyncLocks();
   /* the flashcard card's unit list shows locks from the course position, so redraw it to unlock or lock units straight away */
   if (document.getElementById('hub-fc') && typeof hubRender === 'function') { try { hubRender(); } catch (e) {} }
   if (typeof buildKPool === 'function' && currentPaper) buildKPool();
