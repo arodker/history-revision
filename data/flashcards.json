@@ -796,7 +796,7 @@
   "p2": "Signs Locarno Pact in 1925. French agree to leave the Ruhr and Germany accepts new Treaty of Versailles borders. Joins League of Nations next year.",
   "p3": "1928 - Kellogg-Briand Pact: Germany and 61 countries agree to outlaw war. A symbolic agreement without much impact.",
   "hints": [
-   "Briand",
+   "French",
    "Locarno",
    "League",
    "Kellogg-Briand"
@@ -809,12 +809,12 @@
   "fill": [
    {
     "p": 1,
-    "gap": "Briand",
+    "gap": "French",
     "alt": [],
     "d": [
-     "Poincaré",
-     "Clemenceau",
-     "Chamberlain"
+     "German",
+     "British",
+     "Italian"
     ]
    },
    {
