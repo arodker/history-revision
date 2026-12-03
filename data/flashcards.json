@@ -1480,50 +1480,20 @@
   "paper": "p3",
   "unit": "Unit 2 – Hitler's Rise",
   "front": "Why did the Nazis not gain much support in 1924–29?",
-  "p1": "Stresemann's economic recovery restored faith in Weimar — only 2.6% of the vote in 1928.",
-  "p2": "Germany's improved international standing (League of Nations, Locarno) cut support for nationalist parties.",
-  "p3": "Election of war hero Hindenburg as President in 1925 → increased public trust in Weimar; even opponents of the republic more willing to support it.",
+  "p1": "Nazis only won 2.6% of the vote in 1928 elections which was 12 seats in the Reichstag.",
+  "p2": "Economy had improved because of Stresemann's economic policies and American loans. People less likely to vote extremists.",
+  "p3": "Right-wing nationalists more likely to support the Weimar Republic with war-hero Hindenburg as President after 1925.",
   "hints": [
    "2.6%",
-   "League",
+   "American loans",
    "Hindenburg"
   ],
   "s": [
-   "Stresemann's economic recovery restored faith in Weimar — only 2.6% of the vote in 1928.",
-   "Germany's improved international standing (League of Nations, Locarno) cut support for nationalist parties.",
-   "Election of war hero Hindenburg as President in 1925 → increased public trust in Weimar; even opponents of the republic more willing to support it."
+   "Nazis only won 2.6% of the vote in 1928 elections which was 12 seats in the Reichstag.",
+   "Economy had improved because of Stresemann's economic policies and American loans. People less likely to vote extremists.",
+   "Right-wing nationalists more likely to support the Weimar Republic with war-hero Hindenburg as President after 1925."
   ],
   "fill": [
-   {
-    "p": 1,
-    "gap": "Stresemann",
-    "alt": [],
-    "d": [
-     "Ebert",
-     "Brüning",
-     "Rathenau"
-    ]
-   },
-   {
-    "p": 2,
-    "gap": "Locarno",
-    "alt": [],
-    "d": [
-     "Dawes",
-     "Kellogg-Briand",
-     "Young"
-    ]
-   },
-   {
-    "p": 3,
-    "gap": "Hindenburg",
-    "alt": [],
-    "d": [
-     "Ludendorff",
-     "Ebert",
-     "Kaiser Wilhelm"
-    ]
-   },
    {
     "p": 1,
     "gap": "2.6%",
@@ -1535,13 +1505,43 @@
     ]
    },
    {
-    "p": 2,
-    "gap": "League of Nations",
+    "p": 1,
+    "gap": "12 seats",
     "alt": [],
     "d": [
-     "United Nations",
-     "Council of Europe",
-     "Hague Tribunal"
+     "2 seats",
+     "32 seats",
+     "107 seats"
+    ]
+   },
+   {
+    "p": 2,
+    "gap": "American loans",
+    "alt": [],
+    "d": [
+     "French reparations",
+     "Soviet grain",
+     "British tariffs"
+    ]
+   },
+   {
+    "p": 3,
+    "gap": "Right-wing nationalists",
+    "alt": [],
+    "d": [
+     "Communists",
+     "trade unionists",
+     "Social Democrats"
+    ]
+   },
+   {
+    "p": 3,
+    "gap": "Hindenburg",
+    "alt": [],
+    "d": [
+     "Ludendorff",
+     "Ebert",
+     "Kaiser Wilhelm"
     ]
    }
   ]
