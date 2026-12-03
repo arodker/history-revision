@@ -5462,7 +5462,7 @@ function pvBuild(n, excl) {
   const nFlash = 0, nDate = Math.round(n * 0.5), nRq = n - nDate; // parent view: no flashcards (too hard to mark for a non-specialist)
   const easy = rqs.filter(q => q.d !== 'hard');
   if (easy.length >= nRq) rqs = easy;
-  rqs = shuffle(rqs.map(q => ({kind:'rq', paper:q.paper, q:q.q, ans:q.a, key:'rq|' + q.q, label:q.q, unit:q.unit})));
+  rqs = shuffle(rqs.map(q => ({kind:'rq', paper:q.paper, q:q.q, ans:q.a, alt:(Array.isArray(q.alt) ? q.alt : []), key:'rq|' + q.q, label:q.q, unit:q.unit})));
   const pinned = shuffle(fcs.filter(c => out.includes(fdKey(c))));
   const fresh = shuffle(fcs.filter(c => !out.includes(fdKey(c)) && !mast[fdKey(c)]));
   const done = shuffle(fcs.filter(c => !out.includes(fdKey(c)) && mast[fdKey(c)]));
@@ -5508,7 +5508,7 @@ function pvShow() {
   const a = document.getElementById('pv-ans');
   a.innerHTML = it.kind === 'flash'
     ? '<div class="pr-lbl">Listen for</div><ul>' + it.points.map(p => '<li>' + p + '</li>').join('') + '</ul>'
-    : '<div class="pr-lbl">Answer</div><div class="pr-ans-t">' + it.ans + '</div>';
+    : '<div class="pr-lbl">Answer</div><div class="pr-ans-t">' + it.ans + '</div>' + (it.alt && it.alt.length ? '<div class="pr-lbl" style="margin-top:.6rem">Also accept</div><ul>' + it.alt.map(a => '<li>' + a + '</li>').join('') + '</ul>' : '');
   a.style.display = 'block';
   document.getElementById('pv-btns').innerHTML =
     '<div class="pr-hint">Did they get the main idea?</div>' +
