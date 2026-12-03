@@ -1627,6 +1627,14 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
   <div class="xp-card" style="cursor:default" id="pg-level"></div>
   <div class="pg-h">Units to revisit</div>
   <div id="pg-units"></div>
+  <div class="pg-h">Flashcard analysis</div>
+  <div id="pg-fc-note" style="font-size:.85rem;color:var(--muted);margin:.25rem 0 .5rem"></div>
+  <div class="pg-h">Needs reteaching</div>
+  <div id="pg-fc-reteach"></div>
+  <div class="pg-h">Accuracy by unit (flashcards)</div>
+  <div id="pg-fc-units"></div>
+  <div class="pg-h">Gaps most missed (flashcards)</div>
+  <div id="pg-fc-gaps"></div>
   <div class="pg-h">Most missed questions</div>
   <div id="pg-weak"></div>
   <div class="pg-h">Levels</div>
@@ -1636,10 +1644,6 @@ body.bg-intro .screen.active{opacity:0;pointer-events:none}
   <div id="pg-legend" class="pg-legend"></div>
   <div class="pg-h">Accuracy</div>
   <div id="pg-acc"></div>
-  <div class="pg-h">Accuracy by unit</div>
-  <div id="pg-units"></div>
-  <div class="pg-h">Gaps most missed</div>
-  <div id="pg-gaps"></div>
   <div class="pg-h">Flashcards mastered today</div>
   <div id="pg-mastery"></div>
   <div class="pg-h">Badges <span id="bdg-count" style="font-weight:500;color:var(--muted);font-size:.8rem"></span></div>
@@ -5361,11 +5365,18 @@ function progressRender() {
     const a = x.acc[m]; const p = a.n ? Math.round(a.ok / a.n * 100) : 0;
     return '<div class="pg-bar"><span class="t">' + names[m] + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (a.n ? p + '% of ' + a.n : 'no answers yet') + '</span></div>';
   }).join('');
-  const ug = [], seenUg = {};
-  COURSE_FLAT.forEach(c => { const k = c.paper + '|' + c.unit; if (seenUg[k]) return; seenUg[k] = 1; const r = x.units[k]; ug.push({ unit: c.unit, n: r ? r.n : 0, ok: r ? r.ok : 0 }); });
-  document.getElementById('pg-units').innerHTML = ug.map(u => { const p = u.n ? Math.round(u.ok / u.n * 100) : 0; return '<div class="pg-bar"><span class="t">' + gsEsc(u.unit.replace(/^Unit \d+ – /, '')) + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (u.n ? p + '% of ' + u.n : 'no answers yet') + '</span></div>'; }).join('');
-  const gs = gsLoad(), topG = Object.keys(gs).map(k => gs[k]).filter(g => g.miss > 0).sort((a, b) => b.miss - a.miss).slice(0, 8);
-  document.getElementById('pg-gaps').innerHTML = topG.length ? topG.map(g => '<div class="pg-bar"><span class="t">' + gsEsc(g.gap) + '</span><span class="n">missed ' + g.miss + ' of ' + g.seen + ' · ' + gsEsc(g.label) + ' (' + gsEsc(g.paper || '') + ')</span></div>').join('') : '<div class="pg-bar"><span class="n">No gap misses yet.</span></div>';
+  const gsAll = gsLoad(), fcU = {}, fcG = Object.keys(gsAll).map(k => gsAll[k]);
+  fcG.forEach(r => { const uk = r.paper + '|' + r.unit; const a = fcU[uk] || (fcU[uk] = { seen: 0, miss: 0 }); a.seen += r.seen; a.miss += r.miss; });
+  const fcSeen = fcG.reduce((t, r) => t + r.seen, 0);
+  document.getElementById('pg-fc-note').textContent = fcSeen ? fcSeen + ' gap answers recorded. Units need 10+ answers before they are flagged; gaps need 3+ attempts.' : 'No flashcard gap answers yet. Analysis appears once you have answered fill-the-gaps cards.';
+  const seenFc = {}, fcUnits = [];
+  COURSE_FLAT.forEach(c => { const k = c.paper + '|' + c.unit; if (seenFc[k]) return; seenFc[k] = 1; const a = fcU[k] || { seen: 0, miss: 0 }; fcUnits.push({ k, unit: c.unit, seen: a.seen, ok: a.seen - a.miss }); });
+  const reteachUnits = fcUnits.filter(u => u.seen >= 10 && u.ok / u.seen < 0.6);
+  document.getElementById('pg-fc-reteach').innerHTML = (reteachUnits.length ? reteachUnits.map(u => '<div class="pg-bar"><span class="t">' + gsEsc(u.unit.replace(/^Unit \d+ – /, '')) + '</span><span class="n">' + Math.round(u.ok / u.seen * 100) + '% of ' + u.seen + ' gaps</span></div>').join('') : '<div class="pg-bar"><span class="n">No unit below 60% yet.</span></div>') +
+    '<div style="font-weight:600;margin:.6rem 0 .25rem">Gaps to reteach</div>' + (function () { const g = fcG.filter(r => r.seen >= 3 && r.miss / r.seen >= 0.5).sort((a, b) => (b.miss / b.seen) - (a.miss / a.seen) || b.miss - a.miss).slice(0, 8); return g.length ? g.map(r => '<div class="pg-bar"><span class="t">' + gsEsc(r.gap) + '</span><span class="n">missed ' + r.miss + ' of ' + r.seen + ' · ' + gsEsc(r.label) + ' (' + gsEsc(r.paper || '') + ')</span></div>').join('') : '<div class="pg-bar"><span class="n">No gap missed half the time yet.</span></div>'; })();
+  document.getElementById('pg-fc-units').innerHTML = fcUnits.map(u => { const p = u.seen ? Math.round(u.ok / u.seen * 100) : 0; return '<div class="pg-bar"><span class="t">' + gsEsc(u.unit.replace(/^Unit \d+ – /, '')) + '</span><span class="b"><i style="width:' + p + '%"></i></span><span class="n">' + (u.seen ? p + '% of ' + u.seen : 'no answers yet') + '</span></div>'; }).join('');
+  const topG = fcG.filter(r => r.miss > 0).sort((a, b) => b.miss - a.miss).slice(0, 8);
+  document.getElementById('pg-fc-gaps').innerHTML = topG.length ? topG.map(g => '<div class="pg-bar"><span class="t">' + gsEsc(g.gap) + '</span><span class="n">missed ' + g.miss + ' of ' + g.seen + ' · ' + gsEsc(g.label) + ' (' + gsEsc(g.paper || '') + ')</span></div>').join('') : '<div class="pg-bar"><span class="n">No gap misses yet.</span></div>';
   const mast = fdGetMastered(), out = fdGetOutstanding();
   document.getElementById('pg-mastery').innerHTML = COURSE_ORDER.map(p => {
     const tot = FD.filter(c => c.paper === p).length;
