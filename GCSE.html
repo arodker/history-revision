@@ -85,9 +85,24 @@ function pmLoadUI(long) {
     '<button class="pr-start" style="margin:0" onclick="pmDoLoad(' + (short ? 'false' : 'true') + ')">Load my progress</button>' +
     (SYNC_URL ? '<div style="margin-top:1rem;font-size:.75rem;color:var(--muted)">' + (short ? '<a href="#" onclick="pmLoadUI(true);return false" style="' + PM_LINK + '">Have a long code instead?</a>' : '<a href="#" onclick="pmLoadUI(false);return false" style="' + PM_LINK + '">Have a short code instead?</a>') + '</div>' : ''));
 }
+// Teacher code ROD-KER: unlocks every background, bonus background and course unit on this device.
+function rodkerUnlockAll() {
+  const x = xpLoad();
+  x.total = XP_LEVELS[XP_LEVELS.length - 1].xp;
+  xpSave(x);
+  const b = bdgLoad();
+  BADGES.forEach(bd => { b[bd.id] = true; });
+  BG_BONUS.forEach(bg => { b[bg.id] = true; });
+  localStorage.setItem(LS_BADGES, JSON.stringify(b));
+  localStorage.setItem(LS_UPTO, String(COURSE_FLAT.length));
+  localStorage.setItem('gcse_tour_done', '1');
+  localStorage.setItem('gcse_loaded', '1');
+  location.reload();
+}
 async function pmDoLoad(long) {
   const m = document.getElementById('pm-msg'); m.style.color = '#dc2626';
   const val = document.getElementById('pm-in').value;
+  if (/^\s*rod-?ker\s*$/i.test(val)) { rodkerUnlockAll(); return; }
   let data = val;
   if (!long) {
     const code = val.toUpperCase().replace(/[^A-Z0-9]/g, '');
