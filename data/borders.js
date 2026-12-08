@@ -259,7 +259,7 @@ for(var i=0;i<5;i++){ci(r,12+i*13+(t%3),22-i,5+i,'rgba(110,110,120,.5)');ci(r,25
 r(0,128,80,52,'#5a7a2a');r(240,128,80,52,'#5a7a2a');r(0,128,80,3,'#74a03a');r(240,128,80,3,'#74a03a');
 for(var x=8;x<76;x+=11){r(x,60,1,70,'#8a6a3a');r(x-1,56,3,5,'#ccc')}
 for(var x=250;x<316;x+=12){r(x,70,1,60,'#8a6a3a');r(x-1,66,3,4,'#ccc')}
-flag(r,6,12,t,'#e8802a','#fff');flag(r,254,12,t+1,'#c0392b','#fff');
+flag(r,6,12,t,'#2a4a8a','#fff');flag(r,254,12,t+1,'#8a1c1c','#e8c030');
 ln(r,40,70,20,150,'#8a6a3a');ln(r,41,70,21,150,'#8a6a3a');ln(r,40,70,60,150,'#8a6a3a');ln(r,41,70,61,150,'#8a6a3a');ln(r,40,70,40,150,'#8a6a3a');r(38,62,4,10,'#ddd');r(26,150,6,2,'#8a6a3a');
 bx(r,30,100,22,10,'#7a808c','#aab0bc','#4a505c');r(24,108,34,3,'#7a808c');r(39,96,3,5,'#7a808c');
 bx(r,16,132,24,22,'#c0392b','#e05040','#8a281e');r(16,136,24,2,'#e8c030');r(16,148,24,2,'#e8c030');for(var k=0;k<4;k++)ln(r,18+k*6,138,24+k*6,148,'#e8d8b8');r(8+(t%2),124,2,16,'#6b4a2a');r(44-(t%2),124,2,16,'#6b4a2a');
@@ -724,3 +724,94 @@ r(0,140,320,40,'rgba(255,120,40,.10)');
 
 /* special backgrounds (Roman wall, Spanish Armada, Weimar Berlin): only the two side panels are drawn, like the Roman wall, and the middle is left clear */
 (function(){var D=window.GCSE_BORDERS&&window.GCSE_BORDERS.D;if(!D)return;[1,17,19,20].forEach(function(i){var f=D[i];if(!f)return;D[i]=function(r,t,W,H){var side=function(a,b,w,h,c){var x0=a,x1=a+w;if(x0<80)r(x0,b,Math.min(x1,80)-x0,h,c);if(x1>240)r(Math.max(x0,240),b,x1-Math.max(x0,240),h,c)};return f(side,t,W,H)}})})();
+
+/* Scene upgrades (Trench, Battlefield, Searchlights, Rock stage, Elizabeth Tower). Each wraps the original art and paints on top. */
+(function(){
+var G=window.GCSE_BORDERS;if(!G||!G.D||!G._u)return;
+var u=G._u,D=G.D,ci=u.ci,ln=u.ln,bx=u.bx;
+var NAVY='#0b1030';
+
+/* Trench: a sentry in a helmet behind the parapet, with a rifle and a periscope */
+var trench=D[10];
+D[10]=function(r,t){trench(r,t);
+  bx(r,31,98,16,8,'#4a5a3a','#60704a','#2a3420');            /* shoulders on the parapet */
+  ci(r,39,92,4,'#c9a57a');                                   /* face */
+  bx(r,33,84,12,7,'#4a5a3a','#6a7a50','#2a3420');            /* helmet */
+  r(31,89,16,2,'#2a3420');                                   /* helmet brim */
+  ln(r,46,101,62,93,'#1a1a14');ln(r,46,102,62,94,'#2a2a20'); /* rifle */
+  bx(r,61,84,5,20,'#555','#777','#222');                     /* periscope tube */
+  r(61,84,5,3,'#aab');                                       /* mirror */
+};
+
+/* Battlefield: a mounted rider in a red coat charging on the right, and blue musketeers in front of the pikes on the left */
+var battle=D[7];
+D[7]=function(r,t){battle(r,t);
+  var x=238,y=100,f=t%2,H='#2a1e12',HI='#5a4028',LO='#1a100a';
+  bx(r,x,y,28,11,H,HI,LO);                                   /* body */
+  bx(r,x+22,y-8,6,11,H,HI,LO);                               /* neck */
+  bx(r,x+24,y-14,9,7,H,HI,LO);                               /* head */
+  r(x+26,y-17,2,3,H);                                        /* ear */
+  r(x-4,y+2,5,3,H);                                          /* tail */
+  r(x+2,y+9,3,11-(f?3:0),LO);r(x+8,y+9,3,11,LO);r(x+17,y+9,3,11,LO);r(x+23,y+9,3,11-(f?0:3),LO); /* legs */
+  bx(r,x+8,y-14,10,14,'#c33','#e05040','#7a1a1a');           /* rider's coat */
+  ci(r,x+13,y-18,3,'#c9a57a');                               /* face */
+  bx(r,x+7,y-23,12,4,'#222','#444','#000');                  /* hat */
+  r(x+17,y-26,2,4,'#e8c030');                                /* plume */
+  ln(r,x+20,y-6,x+29,y-4,'#111');                            /* reins */
+  for(var k=0;k<3;k++){var mx=56+k*6;                        /* musketeers in blue */
+    bx(r,mx,118,5,12,'#2a3a7a','#4a5aa0','#111');ci(r,mx+2,115,2,'#c9a57a');r(mx-1,113,7,2,'#222')}
+};
+
+/* Searchlights: a Spitfire with a roundel, prop and canopy crossing the beams */
+var search=D[11];
+D[11]=function(r,t){search(r,t);
+  var cx=282,cy=22+Math.round(Math.sin(t/3)),c='#c8d0e0',hi='#e8eef8',ed='#5a6478';
+  for(var dy=-6;dy<=6;dy++){var hw=Math.round(18*Math.sqrt(Math.max(0,1-(dy*dy)/36)));r(cx-hw-1,cy+dy,hw*2+2,1,ed)}  /* wing outline */
+  for(var dy2=-6;dy2<=6;dy2++){var hw2=Math.round(18*Math.sqrt(Math.max(0,1-(dy2*dy2)/36)));r(cx-hw2,cy+dy2,hw2*2,1,c)}  /* wing */
+  bx(r,cx-18,cy-2,34,5,c,hi,ed);                             /* fuselage */
+  bx(r,cx+14,cy-1,5,3,c,hi,ed);                              /* nose */
+  ci(r,cx+20,cy,3,'#333');ci(r,cx+20,cy,1,'#999');           /* propeller disc */
+  r(cx+3,cy-4,6,2,'#9ad');                                   /* canopy */
+  bx(r,cx-24,cy-9,7,11,c,hi,ed);                             /* tail fin */
+  r(cx-25,cy-1,9,2,c);                                       /* tailplane */
+  ci(r,cx-6,cy+3,3,'#c33');ci(r,cx-6,cy+3,2,'#fff');ci(r,cx-6,cy+3,1,'#33c');  /* roundel */
+};
+
+/* Rock stage: a drum kit with shaded shells and a Union Jack on the right */
+var rock=D[12];
+D[12]=function(r,t){rock(r,t);
+  r(240,84,80,72,'#14001f');                                 /* clear the target */
+  ci(r,278,124,16,'#111');ci(r,278,124,14,'#e8e0d0');ci(r,278,124,13,'#d0c8b8');ci(r,278,124,4,'#c33');ci(r,276,121,2,'#fff');  /* bass drum */
+  ci(r,256,102,9,'#111');ci(r,256,102,7,'#c33');ci(r,254,100,2,'#e88');    /* left tom */
+  ci(r,300,102,10,'#111');ci(r,300,102,8,'#36f');ci(r,298,100,2,'#8af');   /* right tom */
+  ln(r,266,110,274,122,'#888');ln(r,267,110,275,122,'#888');ln(r,290,110,282,122,'#888');ln(r,291,110,283,122,'#888');  /* stands */
+  bx(r,248,120,70,8,'#222','#444','#111');                  /* riser */
+  r(240,22,30,18,'#1b2a6e');                                 /* Union Jack */
+  ln(r,240,22,270,40,'#fff');ln(r,241,22,271,40,'#fff');ln(r,270,22,240,40,'#fff');ln(r,269,22,239,40,'#fff');
+  ln(r,240,22,270,40,'#c33');ln(r,270,22,240,40,'#c33');
+  r(240,30,30,2,'#fff');r(255,22,2,18,'#fff');r(240,31,30,1,'#c33');r(256,22,1,18,'#c33');
+};
+
+/* London: the Elizabeth Tower (Big Ben is the bell inside it) */
+var london=D[13];
+D[13]=function(r,t){london(r,t);
+  var ST='#c9b78a',HI='#dcd0a8',SH='#a89868',DK='#4a3e28',FC='#f4f0e0',GD='#d4a84a',SP='#8a7a55',SL='#222';
+  r(16,0,24,164,NAVY);r(16,164,24,16,'#1a2a55');             /* clear the old tower; restore the water */
+  bx(r,21,22,14,6,SP,'#a09064',DK);bx(r,22,14,12,8,SP,'#a09064',DK);bx(r,24,8,8,6,SP,'#a09064',DK);  /* spire */
+  r(26,3,4,5,SP);r(27,0,2,3,GD);r(26,3,1,5,'#a09064');
+  bx(r,20,28,16,12,ST,HI,SH);                                /* belfry */
+  r(22,31,2,6,SL);r(27,31,2,6,SL);r(32,31,2,6,SL);           /* louvres */
+  bx(r,17,24,2,6,SP,'#a09064',DK);bx(r,37,24,2,6,SP,'#a09064',DK);  /* pinnacles */
+  bx(r,20,40,16,20,ST,HI,SH);                                /* clock stage */
+  bx(r,20,60,16,104,ST,HI,SH);                               /* shaft */
+  var cx=28,cy=50,R=9,dy,half;
+  for(dy=-R;dy<=R;dy++){half=Math.floor(Math.sqrt(R*R-dy*dy));r(cx-half,cy+dy,2*half,1,DK)}   /* clock rim */
+  for(dy=-R+2;dy<=R-2;dy++){half=Math.floor(Math.sqrt((R-2)*(R-2)-dy*dy));r(cx-half,cy+dy,2*half,1,FC)}  /* face */
+  [[0,-7],[0,7],[-7,0],[7,0]].forEach(function(p){r(cx+p[0],cy+p[1],1,1,DK)});  /* hour marks */
+  var a=t*0.5;
+  ln(r,cx,cy,cx+Math.round(Math.sin(a)*6),cy-Math.round(Math.cos(a)*6),SL);      /* minute hand */
+  ln(r,cx,cy,cx+Math.round(Math.sin(a/12)*4),cy-Math.round(Math.cos(a/12)*4),SL);/* hour hand */
+  r(22,92,3,12,DK);r(23,90,1,2,DK);r(31,92,3,12,DK);r(32,90,1,2,DK);            /* lancets */
+  r(22,116,3,12,DK);r(23,114,1,2,DK);r(31,116,3,12,DK);r(32,114,1,2,DK);
+};
+})();
