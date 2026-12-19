@@ -918,6 +918,16 @@ select{padding:.47rem .59rem;font-size:.82rem;border:1px solid var(--border2);bo
 <meta name="apple-mobile-web-app-title" content="Y12 History">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-y12-touch.png">
+<style id="xmas-css">
+#xmas{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;display:none}
+#xmas.on{display:block}
+#xmas .bulb{position:absolute;width:9px;height:12px;border-radius:50% 50% 45% 45%;box-shadow:0 0 8px currentColor;animation:xtw 2.4s ease-in-out infinite}
+#xmas .flake{position:absolute;top:-12px;background:#fff;border-radius:50%;opacity:.8;animation-name:xfall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes xtw{50%{opacity:.45}}
+@keyframes xfall{to{transform:translate3d(var(--dx,0),105vh,0)}}
+@media (prefers-reduced-motion:reduce){#xmas .flake,#xmas .bulb{animation:none}}
+</style>
+
 </head>
 <body>
 <div id="fd-toast"></div>
@@ -5709,5 +5719,27 @@ window.hbQuiz = function (n, st, days) {
 setTimeout(() => { try { if (localStorage.getItem(BDG_PFX + 'loaded')) { localStorage.removeItem(BDG_PFX + 'loaded'); bdgAward('portable'); } bdgCheck(false); bdgRenderHome(); } catch (e) {} }, 1500);
 
 </script>
+<div id="xmas" aria-hidden="true"></div>
+<script id="xmas-js">
+(function(){
+  var now=new Date(),from=new Date(2026,11,19),to=new Date(2027,0,5);
+  if(now<from||now>=to)return;
+  var L=document.getElementById('xmas');if(!L)return;
+  L.className='on';
+  var cols=['#f5c542','#e24b4a','#3b9e6a','#4a8fd9'];
+  for(var i=0;i*26<innerWidth+26;i++){
+    var b=document.createElement('span');b.className='bulb';
+    b.style.left=(i*26+6)+'px';b.style.top=(10+Math.round(Math.sin(i*0.7)*3))+'px';
+    b.style.background=cols[i%4];b.style.color=cols[i%4];b.style.animationDelay=((i%5)*0.4)+'s';
+    L.appendChild(b);
+  }
+  for(var k=0;k<45;k++){
+    var f=document.createElement('span');f.className='flake';var s=2+Math.random()*4;
+    f.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*18)+'s;--dx:'+Math.round(Math.random()*40-20)+'px';
+    L.appendChild(f);
+  }
+})();
+</script>
+
 </body>
 </html>
