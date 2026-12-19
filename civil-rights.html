@@ -4629,7 +4629,7 @@ setTimeout(() => { try { if (localStorage.getItem(BDG_PFX + 'loaded')) { localSt
 <div id="xmas" aria-hidden="true"></div>
 <script id="xmas-js">
 (function(){
-  var now=new Date(),from=new Date(2026,11,19),to=new Date(2027,0,5);
+  var now=new Date(),from=new Date(2026,11,19),to=new Date(2027,0,2);
   if(now<from||now>=to)return;
   var L=document.getElementById('xmas');if(!L)return;
   L.className='on';
@@ -4640,8 +4640,8 @@ setTimeout(() => { try { if (localStorage.getItem(BDG_PFX + 'loaded')) { localSt
     b.style.background=cols[i%4];b.style.color=cols[i%4];b.style.animationDelay=((i%5)*0.4)+'s';
     L.appendChild(b);
   }
-  for(var k=0;k<45;k++){
-    var f=document.createElement('span');f.className='flake';var s=2+Math.random()*4;
+  for(var k=0;k<90;k++){
+    var f=document.createElement('span');f.className='flake';var s=3+Math.random()*9;if(k%3===0){f.textContent='\u2744';f.style.color='#fff';f.style.fontSize=(s*2)+'px';f.style.lineHeight='1';f.style.background='none'}
     f.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*18)+'s;--dx:'+Math.round(Math.random()*40-20)+'px';
     L.appendChild(f);
   }
